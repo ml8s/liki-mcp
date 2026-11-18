@@ -13,24 +13,24 @@ help:
 test: test-counsel test-gateway ## Run all service tests
 
 test-counsel: ## Run counsel MCP tests
-	cd services/counsel-mcp && $(PYTHON) -m pytest tests -q
+	cd counsel && $(PYTHON) -m pytest tests -q
 
 test-gateway: ## Run product gateway MCP tests
-	cd services/gateway && $(PYTHON) -m pytest tests -q
+	cd gateway && $(PYTHON) -m pytest tests -q
 
 image-counsel: ## Build counsel MCP image
-	docker build -f services/counsel-mcp/Dockerfile \
+	docker build -f counsel/Dockerfile \
 		--build-arg GIT_SHA=$(GIT_SHA) \
 		--build-arg COMMIT=$(GIT_COMMIT) \
 		--build-arg BUILD_TIME=$(BUILD_TIME) \
-		-t $(IMAGE_REGISTRY)/liki-counsel:$(IMAGE_TAG) services/counsel-mcp
+		-t $(IMAGE_REGISTRY)/liki-counsel:$(IMAGE_TAG) counsel
 
-image-gateway: ## Build the Liki product MCP image
-	docker build -f services/gateway/Dockerfile \
+image-gateway: ## Build Liki product MCP image
+	docker build -f Dockerfile \
 		--build-arg GIT_SHA=$(GIT_SHA) \
 		--build-arg COMMIT=$(GIT_COMMIT) \
 		--build-arg BUILD_TIME=$(BUILD_TIME) \
-		-t $(IMAGE_REGISTRY)/liki-mcp:$(IMAGE_TAG) services/gateway
+		-t $(IMAGE_REGISTRY)/liki-mcp:$(IMAGE_TAG) .
 
-run-gateway: ## Run the Liki product MCP gateway locally
-	cd services/gateway && $(PYTHON) -m app.main
+run-gateway: ## Run unified Liki MCP locally
+	PYTHONPATH=. $(PYTHON) -m uvicorn main:app --host 127.0.0.1 --port 8087

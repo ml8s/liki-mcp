@@ -47,13 +47,13 @@
     "artifacts": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["agentgo", "mingli_engine", "mingli_counsel"],
+      "required": ["agentgo", "mingligo_engine", "mingli_counsel"],
       "properties": {
         "agentgo": {
           "type": "string",
           "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
         },
-        "mingli_engine": {
+        "mingligo_engine": {
           "type": "string",
           "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
         },
