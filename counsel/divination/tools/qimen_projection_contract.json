@@ -196,6 +196,28 @@
       "type": "string",
       "required": true
     },
+    "shi_gan_gong_wang_shuai": {
+      "kind": "object",
+      "path": "hour_stem_palace.wang_shuai",
+      "required": true,
+      "fields": {
+        "wuxing": {
+          "path": "wuxing",
+          "type": "string",
+          "required": true
+        },
+        "wang_shuai": {
+          "path": "wang_shuai",
+          "type": "string",
+          "required": true
+        },
+        "palace": {
+          "path": "gong",
+          "type": "string",
+          "required": true
+        }
+      }
+    },
     "ri_shi_relation": {
       "kind": "object",
       "path": "ri_shi_relation",

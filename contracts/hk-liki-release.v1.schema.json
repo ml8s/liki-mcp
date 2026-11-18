@@ -15,52 +15,27 @@
     "compatibility"
   ],
   "properties": {
-    "schema": {
-      "const": "hk-liki-release.v1"
-    },
-    "product": {
-      "const": "liki"
-    },
-    "source_commit": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{40}$"
-    },
+    "schema": {"const": "hk-liki-release.v1"},
+    "product": {"const": "liki"},
+    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "source_commits": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["mingli", "liki", "liki_web"],
+      "required": ["mingligo", "liki_skill", "liki_web", "agentgo"],
       "properties": {
-        "mingli": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        },
-        "liki": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        },
-        "liki_web": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        }
+        "mingligo": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "liki_skill": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "liki_web": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "agentgo": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
       }
     },
     "artifacts": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["agentgo", "mingligo_engine", "mingli_counsel"],
+      "required": ["agentgo", "mingligo_mcp"],
       "properties": {
-        "agentgo": {
-          "type": "string",
-          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
-        },
-        "mingligo_engine": {
-          "type": "string",
-          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
-        },
-        "mingli_counsel": {
-          "type": "string",
-          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
-        }
+        "agentgo": {"type": "string", "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"},
+        "mingligo_mcp": {"type": "string", "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"}
       }
     },
     "images": {
@@ -68,18 +43,9 @@
       "additionalProperties": false,
       "required": ["liki_mcp", "liki_expert", "liki_web"],
       "properties": {
-        "liki_mcp": {
-          "type": "string",
-          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
-        },
-        "liki_expert": {
-          "type": "string",
-          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
-        },
-        "liki_web": {
-          "type": "string",
-          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
-        }
+        "liki_mcp": {"type": "string", "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"},
+        "liki_expert": {"type": "string", "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"},
+        "liki_web": {"type": "string", "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"}
       }
     },
     "services": {
@@ -88,41 +54,42 @@
       "required": ["engine", "counsel", "product"],
       "properties": {
         "engine": {
-          "$ref": "#/$defs/publicService"
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["public_identity", "route"],
+          "properties": {
+            "public_identity": {"const": "hk.liki/engine"},
+            "route": {"const": "/engine/mcp"}
+          }
         },
         "counsel": {
-          "$ref": "#/$defs/publicService"
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["public_identity", "route"],
+          "properties": {
+            "public_identity": {"const": "hk.liki/counsel"},
+            "route": {"const": "/counsel/mcp"}
+          }
         },
         "product": {
-          "$ref": "#/$defs/publicService"
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["public_identity", "route"],
+          "properties": {
+            "public_identity": {"const": "hk.liki/liki"},
+            "route": {"const": "/mcp"}
+          }
         }
       }
     },
     "compatibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["mingli_capability_digest"],
+      "required": ["mingligo_capability_digest"],
       "properties": {
-        "mingli_capability_digest": {
+        "mingligo_capability_digest": {
           "type": "string",
           "pattern": "^sha256:[0-9a-f]{64}$"
-        }
-      }
-    }
-  },
-  "$defs": {
-    "publicService": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["public_identity", "route"],
-      "properties": {
-        "public_identity": {
-          "type": "string",
-          "pattern": "^hk\\.liki/[a-z][a-z0-9-]*$"
-        },
-        "route": {
-          "type": "string",
-          "pattern": "^/[a-z][a-z0-9-]*(/mcp)?$"
         }
       }
     }

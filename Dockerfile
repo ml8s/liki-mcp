@@ -1,14 +1,25 @@
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+
+ARG GIT_SHA=unknown
+ARG COMMIT=unknown
+ARG BUILD_TIME=unknown
+ARG PIP_INDEX_URL=https://pypi.org/simple
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    LIKI_BIND_HOST=0.0.0.0
-
-ENV LIKI_BIND_HOST=0.0.0.0
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_INDEX_URL=${PIP_INDEX_URL} \
+    LIKI_BIND_HOST=0.0.0.0 \
+    LIKI_GIT_SHA=${GIT_SHA}
 WORKDIR /app
-COPY requirements-counsel.txt requirements-gateway.txt /tmp/
-RUN python -m pip install --no-cache-dir -r /tmp/requirements-counsel.txt -r /tmp/requirements-gateway.txt \
+LABEL org.opencontainers.image.revision="${COMMIT}" \
+      org.opencontainers.image.created="${BUILD_TIME}" \
+      org.opencontainers.image.title="liki-mcp" \
+      org.opencontainers.image.description="Unified Liki MCP product service"
+
+COPY requirements.txt /tmp/requirements.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt \
  && python -m pip check
 
 COPY counsel /app/counsel
@@ -18,4 +29,4 @@ COPY main.py /app/main.py
 RUN useradd --uid 10001 --no-create-home liki
 USER 10001
 EXPOSE 8087
-CMD ["python", "-m", "uvicorn", "main:app", "--host", "${LIKI_BIND_HOST:-0.0.0.0}", "--port", "8087"]
+CMD ["sh", "-c", "exec python -m uvicorn main:app --host \"${LIKI_BIND_HOST:-0.0.0.0}\" --port \"${LIKI_BIND_PORT:-8087}\""]

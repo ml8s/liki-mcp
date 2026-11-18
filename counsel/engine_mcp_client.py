@@ -28,7 +28,7 @@ PROTOCOL_VERSION = "2026-07-28"
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
 HTTP_IDLE_TIMEOUT = float(os.environ.get("LIKI_HTTP_IDLE_TIMEOUT_SECONDS", "55"))
 
-CLIENT_INFO = {"name": "mingli-counsel", "version": build_id()}
+CLIENT_INFO = {"name": "liki-counsel", "version": build_id()}
 _HTTP_TRANSPORT: Callable[[urllib.request.Request, int], Any] | None = None
 
 _thread_local = threading.local()
@@ -52,11 +52,11 @@ class MCPError(Exception):
 
 
 def _endpoint() -> str:
-    url = os.environ.get("LIKI_ENGINE_MCP_URL", "").strip()
+    url = os.environ.get("MINGLIGO_MCP_URL", "").strip()
     if not url:
         raise MCPError(
-            "LIKI_ENGINE_MCP_URL is required (engine-mcp endpoint, "
-            "e.g. http://engine-mcp:8081/mcp)"
+            "MINGLIGO_MCP_URL is required (engine-mcp endpoint, "
+            "e.g. http://127.0.0.1:8081/mcp)"
         )
     return url.rstrip("/")
 
@@ -65,7 +65,7 @@ def _endpoint_parts() -> _Endpoint:
     raw = _endpoint()
     parsed = urllib.parse.urlsplit(raw)
     if parsed.scheme not in ("http", "https") or not parsed.hostname:
-        raise MCPError(f"LIKI_ENGINE_MCP_URL must be an http(s) URL: {raw}")
+        raise MCPError(f"MINGLIGO_MCP_URL must be an http(s) URL: {raw}")
     default_port = 443 if parsed.scheme == "https" else 80
     port = parsed.port or default_port
     path = parsed.path.rstrip("/") or ""

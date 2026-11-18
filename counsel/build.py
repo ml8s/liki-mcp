@@ -1,4 +1,4 @@
-"""Immutable build identity shared by Mingli MCP runtime surfaces."""
+"""Immutable build identity shared by Liki MCP runtime surfaces."""
 
 from __future__ import annotations
 

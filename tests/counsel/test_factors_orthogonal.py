@@ -14,7 +14,7 @@ SAMPLES = [
 
 
 def _engine_call(name: str, args: dict):
-    url = os.environ["LIKI_ENGINE_MCP_URL"]
+    url = os.environ["MINGLIGO_MCP_URL"]
     body = json.dumps({
         "jsonrpc": "2.0", "id": 1, "method": "tools/call",
         "params": {"name": name, "arguments": args, "_meta": {

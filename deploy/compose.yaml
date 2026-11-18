@@ -1,0 +1,26 @@
+services:
+  engine-mcp:
+    image: ${MINGLIGO_MCP_IMAGE:?MINGLIGO_MCP_IMAGE is required}
+    expose:
+      - "8081"
+    environment:
+      MINGLIGO_SERVER_NAME: ${MINGLIGO_SERVER_NAME:-hk.liki/engine}
+      MINGLIGO_SERVER_TITLE: ${MINGLIGO_SERVER_TITLE:-Liki Engine}
+      MINGLIGO_SERVER_URL: ${MINGLIGO_SERVER_URL:-https://github.com/ml8s}
+    restart: unless-stopped
+
+  liki-mcp:
+    image: ${LIKI_MCP_IMAGE:?LIKI_MCP_IMAGE is required}
+    expose:
+      - "8087"
+    environment:
+      LIKI_BIND_HOST: 0.0.0.0
+      LIKI_GIT_SHA: ${LIKI_GIT_SHA:-unknown}
+      LIKI_MCP_SERVER_NAME: ${LIKI_MCP_SERVER_NAME:-hk.liki/liki}
+      LIKI_COUNSEL_SERVER_NAME: ${LIKI_COUNSEL_SERVER_NAME:-hk.liki/counsel}
+      LIKI_UPSTREAM_ENGINE_URL: http://127.0.0.1:8081/mcp
+      LIKI_UPSTREAM_COUNSEL_URL: http://127.0.0.1:8087/counsel/mcp
+      LIKI_PAYWALL_ENABLED: ${LIKI_PAYWALL_ENABLED:-false}
+    depends_on:
+      - engine-mcp
+    restart: unless-stopped

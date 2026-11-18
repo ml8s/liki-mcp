@@ -21,8 +21,8 @@ def test_docker_runtime_uses_configured_bind_host():
     dockerfile = (pathlib.Path(__file__).resolve().parents[2] / "Dockerfile").read_text(
         encoding="utf-8"
     )
-    assert 'ENV LIKI_BIND_HOST=0.0.0.0' in dockerfile
-    assert '--host' in dockerfile and '"${LIKI_BIND_HOST:-0.0.0.0}"' in dockerfile
+    assert 'LIKI_BIND_HOST=0.0.0.0' in dockerfile
+    assert '--host \\"${LIKI_BIND_HOST:-0.0.0.0}\\"' in dockerfile
     assert '--host", "0.0.0.0' not in dockerfile
 from counsel.engine_mcp_client import MCPError as EngineMCPError  # noqa: E402
 from counsel.mcp_tool_adapter import add_contract_tool  # noqa: E402
@@ -569,7 +569,7 @@ def test_engine_mcp_client_sends_protocol_headers_only(monkeypatch):
         requests.append(request)
         return response()
 
-    monkeypatch.setenv("LIKI_ENGINE_MCP_URL", "http://engine-mcp:8085/mcp/")
+    monkeypatch.setenv("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp/")
     monkeypatch.setattr(engine_mcp_client, "_HTTP_TRANSPORT", urlopen)
 
     engine_mcp_client.server_info(retries=0)
@@ -608,7 +608,7 @@ def test_engine_client_records_terminal_status_metrics(monkeypatch):
                 }
             }).encode()
 
-    monkeypatch.setenv("LIKI_ENGINE_MCP_URL", "http://engine-mcp:8085/mcp")
+    monkeypatch.setenv("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp")
     monkeypatch.setattr(
         engine_mcp_client,
         "_HTTP_TRANSPORT",
@@ -688,19 +688,19 @@ def test_counsel_mcp_does_not_advertise_change_streams():
 
 
 def test_engine_endpoint_requires_explicit_url(monkeypatch):
-    monkeypatch.delenv("LIKI_ENGINE_MCP_URL", raising=False)
-    with pytest.raises(EngineMCPError, match="LIKI_ENGINE_MCP_URL"):
+    monkeypatch.delenv("MINGLIGO_MCP_URL", raising=False)
+    with pytest.raises(EngineMCPError, match="MINGLIGO_MCP_URL"):
         engine_mcp_client._endpoint()
 
 
 def test_lifespan_fails_fast_without_engine_url(monkeypatch):
-    """Startup must reject an empty LIKI_ENGINE_MCP_URL before touching any domain."""
-    monkeypatch.delenv("LIKI_ENGINE_MCP_URL", raising=False)
+    """Startup must reject an empty MINGLIGO_MCP_URL before touching any domain."""
+    monkeypatch.delenv("MINGLIGO_MCP_URL", raising=False)
     test_app = _make_app()
 
     async def enter_lifespan():
         async with test_app.router.lifespan_context(test_app):
             pass
 
-    with pytest.raises(RuntimeError, match="LIKI_ENGINE_MCP_URL"):
+    with pytest.raises(RuntimeError, match="MINGLIGO_MCP_URL"):
         asyncio.run(enter_lifespan())

@@ -50,8 +50,8 @@ def _add_natal_tools(server: MCPServer) -> None:
 def create_counsel_root_mcp() -> MCPServer:
     """Create the neutral aggregate counsel surface for domain consumers."""
     server = MCPServer(
-        name=os.environ.get("MINGLI_COUNSEL_SERVER_NAME", "hk.liki/counsel"),
-        title=os.environ.get("MINGLI_COUNSEL_SERVER_TITLE", "Liki Counsel"),
+        name=os.environ.get("LIKI_COUNSEL_SERVER_NAME", "hk.liki/counsel"),
+        title=os.environ.get("LIKI_COUNSEL_SERVER_TITLE", "Liki Counsel"),
         description="断语引擎：八字/紫微本命、起名、六爻与奇门能力聚合。",
         version=build_id(),
         instructions=(

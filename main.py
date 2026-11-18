@@ -10,6 +10,8 @@ service and is routed at the edge to `hk.liki/engine`.
 """
 
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 import uvicorn
 from starlette.applications import Starlette
@@ -19,10 +21,20 @@ from counsel.counsel_mcp import _make_app as make_counsel_app
 from gateway.gateway import create_app as create_gateway_app
 
 
+gateway_app = create_gateway_app()
+counsel_app = make_counsel_app()
+
+
+@asynccontextmanager
+async def lifespan(_: Starlette) -> AsyncIterator[None]:
+    """Run the mounted MCP session manager's own Starlette lifespan."""
+    async with counsel_app.router.lifespan_context(counsel_app):
+        yield
+
+
 def create_app() -> Starlette:
-    gateway_app = create_gateway_app()
-    counsel_app = make_counsel_app()
     return Starlette(
+        lifespan=lifespan,
         routes=[
             Mount("/counsel", app=counsel_app),
             Mount("/", app=gateway_app),

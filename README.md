@@ -1,22 +1,23 @@
 # Liki MCP
 
-This repository contains the deployable MCP services for Liki:
+This repository contains the deployable Liki MCP product service:
 
-- `services/gateway`: the Liki product aggregate MCP.
-- `services/counsel-mcp`: the judgment/counsel MCP.
+- `/mcp`: the `hk.liki/liki` product aggregate.
+- `/counsel/mcp`: the `hk.liki/counsel` judgment surface.
 
-The deterministic fact engine is independently built from `mingligo`.
+It consumes the independently built `mingligo-mcp` fact service over MCP.
+The product identity is supplied by deployment and is never owned by
+MingliGo.
 
 ## Local checks
 
 ```bash
-make test-counsel
-make test-gateway
+make test
 ```
 
 ## Local deployment
 
-Set `MINGLIGO_MCP_IMAGE` to the pinned MingliGo MCP image, then:
+Set `MINGLIGO_MCP_IMAGE` and `LIKI_MCP_IMAGE` to digest-pinned OCI images:
 
 ```bash
 docker compose -f deploy/compose.yaml up -d

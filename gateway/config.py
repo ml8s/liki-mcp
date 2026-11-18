@@ -224,14 +224,19 @@ def load_config() -> GatewayConfig:
         server_version=_env("LIKI_GIT_SHA", "unknown"),
         engine=UpstreamConfig(
             name="engine",
-            url=_env("LIKI_UPSTREAM_ENGINE_URL", "http://engine-mcp:8081/mcp"),
+            url=_env("LIKI_UPSTREAM_ENGINE_URL", "http://127.0.0.1:8081/mcp"),
             timeout_seconds=float(
                 _env("LIKI_UPSTREAM_ENGINE_TIMEOUT_SECONDS", "35")
             ),
         ),
         counsel=UpstreamConfig(
             name="counsel",
-            url=_env("LIKI_UPSTREAM_COUNSEL_URL", "http://counsel-mcp:8086/mcp"),
+            url=_env(
+                "LIKI_UPSTREAM_COUNSEL_URL",
+                "http://127.0.0.1:"
+                + _env("LIKI_BIND_PORT", "8087")
+                + "/counsel/mcp",
+            ),
             timeout_seconds=float(
                 _env("LIKI_UPSTREAM_COUNSEL_TIMEOUT_SECONDS", "35")
             ),
