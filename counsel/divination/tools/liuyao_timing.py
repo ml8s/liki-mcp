@@ -1,4 +1,4 @@
-"""六爻应期计划投影；策略来自 JSON 表，只整理 engine 事实。"""
+"""六爻应期计划投影；策略来自 JSON 表，只整理 MingliGo 事实。"""
 
 import json
 from functools import lru_cache

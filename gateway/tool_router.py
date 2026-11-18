@@ -25,12 +25,21 @@ RETIRED_TOOLS = {
 }
 
 
+def configured_upstream(config: GatewayConfig, upstream_name: str) -> Any:
+    """Map the public upstream label to its owning service configuration."""
+    if upstream_name == "engine":
+        return config.mingligo
+    if upstream_name == "counsel":
+        return config.counsel
+    raise ValueError(f"unknown upstream: {upstream_name}")
+
+
 async def upstream_tools_list(
     config: GatewayConfig,
     upstream_name: str,
 ) -> list[dict[str, Any]]:
     """Return every paginated tool descriptor exposed by one upstream."""
-    upstream_config = getattr(config, upstream_name)
+    upstream_config = configured_upstream(config, upstream_name)
     cursor = None
     tools: list[dict[str, Any]] = []
 
@@ -109,7 +118,7 @@ async def handle_tools_call(config: GatewayConfig, request_id: Any, params: dict
     except ProtocolError as error:
         return jsonrpc_error(request_id, error.code, error.message)
 
-    upstream_config = getattr(config, upstream_name)
+    upstream_config = configured_upstream(config, upstream_name)
     try:
         async with upstream_session(
             upstream_config,

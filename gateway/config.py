@@ -185,7 +185,7 @@ class GatewayConfig:
     server_name: str
     server_title: str
     server_version: str
-    engine: UpstreamConfig
+    mingligo: UpstreamConfig
     counsel: UpstreamConfig
     exposed_tools: dict[str, str]
     forbidden_tools: frozenset[str]
@@ -222,11 +222,11 @@ def load_config() -> GatewayConfig:
         server_name=_env("LIKI_MCP_SERVER_NAME", "hk.liki/liki"),
         server_title=_env("LIKI_MCP_SERVER_TITLE", "Liki MCP"),
         server_version=_env("LIKI_GIT_SHA", "unknown"),
-        engine=UpstreamConfig(
+        mingligo=UpstreamConfig(
             name="engine",
             url=_env("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp"),
             timeout_seconds=float(
-                _env("LIKI_UPSTREAM_ENGINE_TIMEOUT_SECONDS", "35")
+                _env("MINGLIGO_MCP_TIMEOUT_SECONDS", "35")
             ),
         ),
         counsel=UpstreamConfig(

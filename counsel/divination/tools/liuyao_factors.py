@@ -1,4 +1,4 @@
-"""六爻 case 因子投影；搬运 engine 事实并做解释层级组织，不新增命理判断。"""
+"""六爻 case 因子投影；搬运 MingliGo 事实并做解释层级组织，不新增命理判断。"""
 
 from pydantic import TypeAdapter, ValidationError
 
@@ -17,7 +17,7 @@ def project_factors(
     chart: dict,
     analysis: dict,
 ) -> dict:
-    """把 engine chart/analysis 投影为稳定解释上下文。"""
+    """把 MingliGo chart/analysis 投影为稳定解释上下文。"""
     if not isinstance(casting, dict):
         raise ValueError("casting must be an object")
     if not isinstance(chart, dict):

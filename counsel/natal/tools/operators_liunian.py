@@ -163,7 +163,7 @@ def _liu_handler_flow_star(op: str, args: list, base: dict, gender: str, chart: 
 
 def _liu_handler_banhe(op: str, args: list, base: dict, gender: str, chart: dict, ctx: dict,
                        current_year: int, const: dict, ln: dict, nz: str, ss_year: str, star_keys: tuple, target: str) -> int:
-    """读取 engine 三合半合原子事实；旺支规则不在 Python 复算。"""
+    """读取 MingliGo 三合半合原子事实；旺支规则不在 Python 复算。"""
     if len(args) < 2:
         raise FactorEvaluateError(f"半合需至少 2 参 [来源/地支,...]，实得 {len(args)}: {args}")
     branches = set()

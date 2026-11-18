@@ -19,7 +19,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError, create_model
 
-from counsel.engine_mcp_client import MCPError as EngineMCPError
+from counsel.mingligo_client import MCPError as MingligoMCPError
 from counsel.metrics import observe_tool_request
 from counsel.natal.tools.errors import LikiToolError
 
@@ -45,8 +45,8 @@ def _metric_status(error: BaseException | None) -> str:
             return "invalid_arguments"
         if message.startswith("invalid_result:"):
             return "invalid_result"
-        if message.startswith("engine_dependency_failed:"):
-            return "engine_dependency_failed"
+        if message.startswith("mingligo_dependency_failed:"):
+            return "mingligo_dependency_failed"
         return "tool_failed"
     return "unhandled_exception"
 
@@ -135,7 +135,7 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
 
     ``invoke`` 是类型化纯函数，签名为 ``(**kwargs) -> Any``：边界先做入参
     校验（contract.input），以关键字实参直通调用（不做二次 dict 拆包），
-    再做输出校验（contract.output，对齐 engine registry 的 encodeOutput）
+    再做输出校验（contract.output，对齐 MingliGo wire DTO 的 output validation）
     后才作为工具结果发布。
     """
 
@@ -153,8 +153,8 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
                 result = await anyio.to_thread.run_sync(lambda: invoke(**arguments))
             except (ValueError, LikiToolError) as exc:
                 raise ToolError(f"tool_failed: {exc}") from exc
-            except EngineMCPError as exc:
-                raise ToolError(f"engine_dependency_failed: {exc}") from exc
+            except MingligoMCPError as exc:
+                raise ToolError(f"mingligo_dependency_failed: {exc}") from exc
             if output is not None:
                 try:
                     output.validate_python(result)

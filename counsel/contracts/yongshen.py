@@ -72,7 +72,7 @@ class YongShenGeJuContext(BaseModel):
 
 
 class YongShenFactsEvidence(BaseModel):
-    """Engine facts evidence record."""
+    """MingliGo facts evidence record."""
 
     model_config = ConfigDict(extra="forbid")
     source: Literal["facts"] = Field(description="证据来源。")

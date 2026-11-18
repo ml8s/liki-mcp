@@ -246,7 +246,7 @@ def _resolved_yongshen():
     from counsel.natal.tools.yongshen import resolve_yongshen
 
     input_path = (
-        Path(__file__).resolve().parents[2] / "tests" / "counsel_engine_wire_inputs"
+        Path(__file__).resolve().parents[2] / "tests" / "counsel_mingligo_wire_inputs"
         / "wire_inputs" / "bazi_chart_1990.json"
     )
     subject = json.loads(input_path.read_text(encoding="utf-8"))["input"]["subject"]

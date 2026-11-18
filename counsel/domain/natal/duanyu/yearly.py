@@ -57,7 +57,7 @@ def yearly_range(
     validate_pan: bool = True,
     include_gated: bool = False,
 ) -> dict:
-    """流年断语（年粒度）；输入是 engine series 同款 start/count 口径。"""
+    """流年断语（年粒度）；输入是 MingliGo series 同款 start/count 口径。"""
     resolved_rules = resolve_rule_selection(rules)
     if domains is None:
         domains = default_scene_domains(rules)

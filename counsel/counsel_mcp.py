@@ -15,7 +15,7 @@ from starlette.middleware import Middleware
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-from counsel import engine_mcp_client  # noqa: E402
+from counsel import mingligo_client  # noqa: E402
 from counsel.counsel_servers import create_counsel_root_mcp  # noqa: E402
 from counsel.http_middleware import (
     BodyLimitMiddleware,
@@ -79,18 +79,18 @@ def _make_app():
         try:
             timeout = float(os.environ.get("LIKI_READYZ_TIMEOUT_SECONDS", "1"))
 
-            def discover_engine():
-                return engine_mcp_client.server_info(
+            def discover_mingligo():
+                return mingligo_client.server_info(
                     retries=0,
                     timeout=timeout,
                 )
 
-            await anyio.to_thread.run_sync(discover_engine)
-        except (OSError, TimeoutError, ValueError, engine_mcp_client.MCPError):
+            await anyio.to_thread.run_sync(discover_mingligo)
+        except (OSError, TimeoutError, ValueError, mingligo_client.MCPError):
             return JSONResponse(
                 {
                     "status": "unavailable",
-                    "reason": "engine_dependency_unreachable",
+                    "reason": "mingligo_dependency_unreachable",
                 },
                 status_code=503,
             )

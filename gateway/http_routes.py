@@ -18,7 +18,7 @@ async def readyz(_: Request) -> JSONResponse:
     config = load_config()
     try:
         async with upstream_session(
-            config.engine,
+            config.mingligo,
             client_name=config.server_name,
             client_version=config.server_version,
         ) as session:

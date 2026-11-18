@@ -1,4 +1,4 @@
-"""Typed wire model for the engine ``bazi_chart`` output used as tool input."""
+"""Typed wire model for the MingliGo ``bazi_chart`` output used as tool input."""
 
 
 from typing import Annotated, Literal
@@ -15,7 +15,7 @@ DateString = Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 
 class BaziPillar(BaseModel):
-    """One 干支 pillar from the engine chart."""
+    """One 干支 pillar from the MingliGo chart."""
 
     model_config = ConfigDict(extra="allow")
     gan: Gan = Field(description="天干。")
@@ -24,7 +24,7 @@ class BaziPillar(BaseModel):
 
 
 class BaziDaYunRootRef(BaseModel):
-    """One 通根 reference attached by the engine full chart."""
+    """One 通根 reference attached by the MingliGo full chart."""
 
     model_config = ConfigDict(extra="allow")
     source: str = Field(description="通根来源。")
@@ -72,7 +72,7 @@ class BaziDaYun(BaseModel):
 
 
 class BaziChart(BaseModel):
-    """The engine ``bazi_chart`` output accepted by bazi-domain tools."""
+    """The MingliGo ``bazi_chart`` output accepted by bazi-domain tools."""
 
     model_config = ConfigDict(extra="allow")
     nian: BaziPillar = Field(description="年柱。")

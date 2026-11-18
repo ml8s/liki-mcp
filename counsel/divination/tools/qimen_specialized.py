@@ -1,4 +1,4 @@
-"""奇门专占上下文投影；核心匹配由 engine 提供，本层只补固定呈现字段。"""
+"""奇门专占上下文投影；核心匹配由 MingliGo 提供，本层只补固定呈现字段。"""
 
 
 from counsel.divination.tools.qimen_projection_common import (
@@ -81,7 +81,7 @@ def _tianwang_rows(chart: dict) -> list[dict]:
 
 
 def project(projection: str, source, chart: dict):
-    """Project engine-owned specialized facts with fixed presentation fields."""
+    """Project MingliGo-owned specialized facts with fixed presentation fields."""
     if projection == "geng_ge":
         return _geng_levels(chart)
     if projection == "geng_ge_levels":

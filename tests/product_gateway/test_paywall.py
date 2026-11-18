@@ -40,7 +40,7 @@ def _gateway_config(aipay: AipayConfig) -> GatewayConfig:
         server_name="liki-mcp",
         server_title="LIKI product MCP",
         server_version="0.1.0",
-        engine=UpstreamConfig(
+        mingligo=UpstreamConfig(
             name="engine",
             url="http://engine:8081/mcp",
             timeout_seconds=35,

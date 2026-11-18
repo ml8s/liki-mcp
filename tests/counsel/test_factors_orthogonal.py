@@ -13,7 +13,7 @@ SAMPLES = [
 ]
 
 
-def _engine_call(name: str, args: dict):
+def _mingligo_call(name: str, args: dict):
     url = os.environ["MINGLIGO_MCP_URL"]
     body = json.dumps({
         "jsonrpc": "2.0", "id": 1, "method": "tools/call",

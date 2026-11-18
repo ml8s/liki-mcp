@@ -5,7 +5,7 @@ This one service exposes the Liki-owned MCP surfaces:
 - `/counsel/mcp`: judgment/counsel MCP
 - `/mcp`: Liki product aggregate MCP
 
-The deterministic engine MCP remains the independently deployable MingliGo
+The deterministic MingliGo MCP remains the independently deployable MingliGo
 service and is routed at the edge to `hk.liki/engine`.
 """
 

@@ -5,7 +5,7 @@
   "mcpServers": [
     {
       "name": "engine",
-      "endpointEnv": "LIKI_ENGINE_URL"
+      "endpointEnv": "MINGLIGO_MCP_URL"
     },
     {
       "name": "counsel",

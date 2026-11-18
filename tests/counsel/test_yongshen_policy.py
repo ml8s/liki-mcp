@@ -14,7 +14,7 @@ from counsel.natal.tools.operators_liunian import _flow_element_in_selected  # n
 from counsel.natal.tools.yongshen import load_policy, resolve_yongshen, validate_policy  # noqa: E402
 from counsel.natal.tools.yongshen.context import MISSING  # noqa: E402
 
-WIRE_INPUTS = ROOT / "tests" / "counsel_engine_wire_inputs"
+WIRE_INPUTS = ROOT / "tests" / "counsel_mingligo_wire_inputs"
 
 
 
@@ -345,7 +345,7 @@ def test_factor_evaluation_never_resolves_yongshen_implicitly():
     assert factors["官杀为忌"] == PredicateState.UNKNOWN
 
 
-def test_liunian_jishen_uses_selected_not_engine_fuyi():
+def test_liunian_jishen_uses_selected_not_mingligo_fuyi():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
     selected = resolve_yongshen(full)
     base = {"selected_yongshen": selected}

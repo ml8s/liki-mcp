@@ -1,4 +1,4 @@
-"""Typed wire model for the canonical engine Ziwei chart."""
+"""Typed wire model for the canonical MingliGo Ziwei chart."""
 
 
 from typing import Annotated, Literal

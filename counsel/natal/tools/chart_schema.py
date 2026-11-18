@@ -82,7 +82,7 @@ class NatalChartModel(BaseModel):
         actual = tuple(p.ming for p in self.ziwei.shi_er_gong)
         if actual != PALACES:
             raise ValueError(
-                f"ziwei.shi_er_gong 必须按 engine 宫位闭集从命宫顺布: {PALACES}。"
+                f"ziwei.shi_er_gong 必须按 MingliGo 宫位闭集从命宫顺布: {PALACES}。"
             )
         daxian_palaces = [s.ming_gong for s in self.ziwei_daxian]
         if len(set(daxian_palaces)) != DAXIAN_COUNT:

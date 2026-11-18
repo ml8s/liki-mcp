@@ -204,7 +204,7 @@ def _gated_assertion_ids(
 
 
 def _analyze_liunian(natal_chart: dict, args: dict, validate_pan: bool = True) -> dict:
-    """natal_liunian_query 主体：输入是 engine series 的 start/count 口径。"""
+    """natal_liunian_query 主体：输入是 MingliGo series 的 start/count 口径。"""
     selected_pairs = _require_life_topics(args["life_topics"])
     routes = _load_routes()
     start, count = args["start_year"], args["year_count"]

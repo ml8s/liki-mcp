@@ -1,7 +1,7 @@
 """Build the factor-matching index from canonical Ziwei palaces.
 
 This is counsel's internal projection: the canonical chart remains
-subject + bazi + shi_er_gong; engine does not publish a duplicate flat fact list.
+subject + bazi + shi_er_gong; MingliGo does not publish a duplicate flat fact list.
 """
 
 

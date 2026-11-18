@@ -25,7 +25,7 @@ DongYaoPositions = Annotated[
 ]
 
 class LiuyaoCoinConvention(BaseModel):
-    """Engine's fixed coin scoring convention."""
+    """MingliGo's fixed coin scoring convention."""
 
     model_config = ConfigDict(extra="forbid")
     heads: Literal[3] = Field(serialization_alias="正", validation_alias="正", description="正面记 3。")
@@ -403,7 +403,7 @@ class LiuyaoEvidence(BaseModel):
 
 
 class LiuyaoAnalysisTimingCandidate(BaseModel):
-    """Raw engine timing candidate before policy projection."""
+    """Raw MingliGo timing candidate before policy projection."""
 
     model_config = ConfigDict(extra="forbid")
     id: Annotated[str, Field(min_length=1, description="应期候选 ID。")]

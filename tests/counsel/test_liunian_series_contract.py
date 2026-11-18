@@ -1,4 +1,4 @@
-"""Engine liunian series keys must match the factors layer without aliases."""
+"""MingliGo liunian series keys must match the factors layer without aliases."""
 
 from counsel.natal.tools.charts import (
     _bazi_liunian_range,  # noqa: E402

@@ -1,7 +1,7 @@
 """语义守卫原语：跨工具复用的 fail-closed 检查。
 
 形状守卫（多了/少了/类型/枚举/越界）属于契约模型本身（Pydantic
-Field/Literal/union + engine DTO schema），不在本模块重复。这里只收敛
+Field/Literal/union + MingliGo DTO schema），不在本模块重复。这里只收敛
 跨工具重复的语义组合守卫。
 
 错误消息是契约的一部分：由 counsel/tests/test_guards.py 钉住，改动

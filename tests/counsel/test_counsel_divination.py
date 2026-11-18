@@ -3,7 +3,7 @@
 import asyncio
 
 from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
-from counsel.divination.tools.divination_rpc import engine_data  # noqa: E402
+from counsel.divination.tools.divination_rpc import mingligo_data  # noqa: E402
 
 LIUYAO_ARGS = {
     "event": {
@@ -55,10 +55,10 @@ def test_liuyao_ask_returns_self_contained_reading():
     assert all("applies" not in item for item in got["condition_candidates"])
 
 
-def test_liuyao_ask_coins_uses_raw_outcomes_and_engine_normalization():
-    """Guard the full counsel -> engine coins contract, not mocked projections."""
+def test_liuyao_ask_coins_uses_raw_outcomes_and_mingligo_normalization():
+    """Guard the full counsel -> MingliGo coins contract, not mocked projections."""
     srv = create_counsel_root_mcp()
-    qigua = engine_data("liuyao_qigua", {
+    qigua = mingligo_data("liuyao_qigua", {
         "origin": {"mode": "coins", "rounds": LIUYAO_COINS_ROUNDS},
         "casting_context": {
             "standard_time": "2026-10-01T10:00:00+08:00",

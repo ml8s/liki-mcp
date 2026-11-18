@@ -20,7 +20,7 @@ _OP_NAMES = frozenset({
 
 
 def _ten_god_states_from_natal_chart(chart: dict) -> dict:
-    """直读 engine 十神状态，按十神名建立机械索引。"""
+    """直读 MingliGo 十神状态，按十神名建立机械索引。"""
     full = chart.get("bazi", {}) or {}
     return {
         item.get("shi_shen", ""): item
@@ -30,7 +30,7 @@ def _ten_god_states_from_natal_chart(chart: dict) -> dict:
 
 
 def _ten_god_state(base, ten: str) -> Optional[dict]:
-    """取某十神（支持大类聚合）的 engine 状态。
+    """取某十神（支持大类聚合）的 MingliGo 状态。
 
     大类（比劫/食伤/财星/官杀/印星）聚合成员状态：布尔取任一，count 求和。
     """
@@ -56,7 +56,7 @@ def _ten_god_state(base, ten: str) -> Optional[dict]:
 
 
 def _element_states_from_natal_chart(chart: dict) -> dict:
-    """直读 engine 五行状态，按五行名建立机械索引。"""
+    """直读 MingliGo 五行状态，按五行名建立机械索引。"""
     full = chart.get("bazi", {}) or {}
     return {
         item.get("wuxing", ""): item
@@ -556,7 +556,7 @@ def _base_ctx_from_natal_chart(chart: dict) -> dict:
     steps = chart.get("dayun_steps") or da_yun.get("steps", [])
     if chart_da_yun.get("steps") and full_steps:
         # canonical bazi.da_yun 已含 rooted
-        # 按干支匹配补（不依赖 index 对齐——engine 若调整 steps 顺序也不会错位）。
+        # 按干支匹配补（不依赖 index 对齐——MingliGo 若调整 steps 顺序也不会错位）。
         full_rooted = {
             (s.get("gan"), s.get("zhi")): s.get("rooted", False)
             for s in full_steps
@@ -603,7 +603,7 @@ def _op(op: str, args, gender: str, chart: dict,
 
 
 def _target_lu_branches(chart: dict, tens: list[str]) -> set[str]:
-    """读取 engine 已计算的十干禄原子事实。"""
+    """读取 MingliGo 已计算的十干禄原子事实。"""
     target = set(tens)
     if not target:
         return set()

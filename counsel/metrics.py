@@ -43,8 +43,8 @@ _BUCKETS = (
 _LOCK = threading.Lock()
 _tool_counters: dict[tuple[str, str, str], _Counter] = {}
 _tool_histograms: dict[tuple[str, str, str], _Histogram] = {}
-_engine_counters: dict[tuple[str, str], _Counter] = {}
-_engine_histograms: dict[tuple[str, str], _Histogram] = {}
+_mingligo_counters: dict[tuple[str, str], _Counter] = {}
+_mingligo_histograms: dict[tuple[str, str], _Histogram] = {}
 _http_counters: dict[tuple[str, str, str], _Counter] = {}
 _http_histograms: dict[tuple[str, str, str], _Histogram] = {}
 
@@ -52,13 +52,13 @@ _http_histograms: dict[tuple[str, str, str], _Histogram] = {}
 def reset_metrics() -> None:
     """Clear all process metrics; intended for tests only."""
     global _tool_counters, _tool_histograms
-    global _engine_counters, _engine_histograms
+    global _mingligo_counters, _mingligo_histograms
     global _http_counters, _http_histograms
     with _LOCK:
         _tool_counters = {}
         _tool_histograms = {}
-        _engine_counters = {}
-        _engine_histograms = {}
+        _mingligo_counters = {}
+        _mingligo_histograms = {}
         _http_counters = {}
         _http_histograms = {}
 
@@ -87,11 +87,11 @@ def observe_tool_request(tool: str, domain: str, status: str, duration: float) -
         histogram.observe(duration)
 
 
-def observe_engine_request(method: str, status: str, duration: float) -> None:
+def observe_mingligo_request(method: str, status: str, duration: float) -> None:
     with _LOCK:
-        counter = _engine_counters.setdefault((method, status), _Counter())
+        counter = _mingligo_counters.setdefault((method, status), _Counter())
         counter.value += 1
-        histogram = _engine_histograms.setdefault(
+        histogram = _mingligo_histograms.setdefault(
             (method, status), _Histogram.create(_BUCKETS)
         )
         histogram.observe(duration)
@@ -156,18 +156,18 @@ def render_metrics() -> bytes:
             )
             for key, histogram in _tool_histograms.items()
         }
-        engine_counters = {
+        mingligo_counters = {
             key: _Counter(value=counter.value)
-            for key, counter in _engine_counters.items()
+            for key, counter in _mingligo_counters.items()
         }
-        engine_histograms = {
+        mingligo_histograms = {
             key: _Histogram(
                 buckets=histogram.buckets,
                 counts=dict(histogram.counts),
                 sum=histogram.sum,
                 count=histogram.count,
             )
-            for key, histogram in _engine_histograms.items()
+            for key, histogram in _mingligo_histograms.items()
         }
         http_counters = {
             key: _Counter(value=counter.value)
@@ -197,15 +197,15 @@ def render_metrics() -> bytes:
             ("tool", "domain", "status"),
         ),
         *_render_counter(
-            "liki_counsel_engine_requests_total",
-            "Counsel engine RPCs by method and terminal status.",
-            engine_counters,
+            "liki_counsel_mingligo_requests_total",
+            "MingliGo upstream RPCs by method and terminal status.",
+            mingligo_counters,
             ("method", "status"),
         ),
         *_render_histogram(
-            "liki_counsel_engine_request_duration_seconds",
-            "Counsel engine RPC duration in seconds.",
-            engine_histograms,
+            "liki_counsel_mingligo_request_duration_seconds",
+            "MingliGo upstream RPC duration in seconds.",
+            mingligo_histograms,
             ("method", "status"),
         ),
         *_render_counter(

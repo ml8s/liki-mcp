@@ -109,7 +109,7 @@ def set_path(target: dict, key: str, value: Any) -> None:
 
 
 def enrich_facts(chart: dict, policy: dict) -> dict:
-    """把 engine 事实合并成解释器可读的纯数据视图（不做命理判断）。"""
+    """把 MingliGo 事实合并成解释器可读的纯数据视图（不做命理判断）。"""
     fu_yi = chart.get("fu_yi") or {}
     tiao_hou = chart.get("tiao_hou") or {}
     ge_ju = chart.get("ge_ju") or {}

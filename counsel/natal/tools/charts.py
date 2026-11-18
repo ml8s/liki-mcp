@@ -1,6 +1,6 @@
-"""Counsel 内部使用的 engine 排盘 RPC helper。"""
+"""Counsel 内部使用的 MingliGo 排盘 RPC helper。"""
 
-from counsel.engine_mcp_client import MCPError, call
+from counsel.mingligo_client import MCPError, call
 
 RPCError = MCPError
 MAX_LIUNIAN_BATCH = 50
@@ -23,7 +23,7 @@ def _series_items(tool: str, data: object) -> list:
     root = _SERIES_ROOTS.get(tool)
     if root and isinstance(data, dict) and isinstance(data.get(root), list):
         return data[root]
-    raise RPCError(f"{tool}: engine series response must contain {root}")
+    raise RPCError(f"{tool}: MingliGo series response must contain {root}")
 
 
 _CURRENT_YEAR_LONGITUDE = 120.0
@@ -95,22 +95,22 @@ def _ziwei_liunian_range(subject: dict, start_lunar_year: int, count: int) -> li
 
 def _liunian_range_items(tool: str, result: object, count: int) -> list[dict]:
     if not isinstance(result, dict):
-        raise RPCError(f"{tool}: engine response must be an object")
+        raise RPCError(f"{tool}: MingliGo response must be an object")
     data = result.get("data", result)
     if not isinstance(data, dict):
-        raise RPCError(f"{tool}: engine response data must be an object")
+        raise RPCError(f"{tool}: MingliGo response data must be an object")
     root = _SERIES_ROOTS.get(tool, "liu_nian")
     items = data.get(root)
     if items is None and count == 1:
         items = [data]
     if not isinstance(items, list) or len(items) != count:
         actual = "non-array" if not isinstance(items, list) else str(len(items))
-        raise RPCError(f"{tool}: engine response expected {count} items, got {actual}")
+        raise RPCError(f"{tool}: MingliGo response expected {count} items, got {actual}")
     if any(not isinstance(item, dict) for item in items):
-        raise RPCError(f"{tool}: engine response items must be objects")
+        raise RPCError(f"{tool}: MingliGo response items must be objects")
     required = {"gan", "zhi"} if tool == "bazi_liupan" else {"zhi"}
     for index, item in enumerate(items):
         if any(not item.get(field) for field in required):
             missing = sorted(field for field in required if not item.get(field))
-            raise RPCError(f"{tool}: engine item {index} missing {missing}")
+            raise RPCError(f"{tool}: MingliGo item {index} missing {missing}")
     return items

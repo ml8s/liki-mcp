@@ -1,7 +1,7 @@
-"""统一 MCP 引擎客户端。
+"""MingliGo upstream MCP client.
 
-counsel-mcp 通过标准 Streamable HTTP MCP 调用 engine-mcp。公开部署经 Caddy
-剥离 /engine 前缀；容器内直接使用 engine-mcp 的 MCP endpoint。
+counsel-mcp calls MingliGo over standard Streamable HTTP MCP. Edge deployments
+strip the public /engine prefix; containers use the MingliGo /mcp endpoint.
 
 暴露统一工具调用接口：`call(method, params)` 返回 `{"data": <MCP 工具结果>}`，
 方法名自动做点号 → MCP 工具名映射（bazi.chart → bazi_chart）。
@@ -20,10 +20,10 @@ from typing import Any
 from urllib.error import HTTPError
 
 from counsel.build import build_id
-from counsel.metrics import observe_engine_request
+from counsel.metrics import observe_mingligo_request
 
-MCP_TIMEOUT = int(os.environ.get("LIKI_ENGINE_MCP_TIMEOUT_SECONDS", "30"))
-MAX_RETRIES = int(os.environ.get("LIKI_ENGINE_MCP_MAX_RETRIES", "2"))
+MCP_TIMEOUT = int(os.environ.get("MINGLIGO_MCP_TIMEOUT_SECONDS", "30"))
+MAX_RETRIES = int(os.environ.get("MINGLIGO_MCP_MAX_RETRIES", "2"))
 PROTOCOL_VERSION = "2026-07-28"
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
 HTTP_IDLE_TIMEOUT = float(os.environ.get("LIKI_HTTP_IDLE_TIMEOUT_SECONDS", "55"))
@@ -55,7 +55,7 @@ def _endpoint() -> str:
     url = os.environ.get("MINGLIGO_MCP_URL", "").strip()
     if not url:
         raise MCPError(
-            "MINGLIGO_MCP_URL is required (engine-mcp endpoint, "
+            "MINGLIGO_MCP_URL is required (MingliGo MCP endpoint, "
             "e.g. http://127.0.0.1:8081/mcp)"
         )
     return url.rstrip("/")
@@ -129,7 +129,7 @@ def _version_key(version: str) -> tuple[int, ...]:
         key = tuple(int(part) for part in version.split("."))
         return key + (0,) * (4 - len(key))
     except ValueError as error:
-        raise MCPError(f"engine version is invalid: {version}") from error
+        raise MCPError(f"MingliGo version is invalid: {version}") from error
 
 
 def _meta() -> dict:
@@ -169,7 +169,7 @@ def _effective_retries(method: str, params: dict, retries: int) -> int:
     """Constrain generic retries by the semantic idempotency of a tool.
 
     Auto qigua is a server-side random event. A retryable transport response
-    cannot tell whether the engine already cast a hexagram, so counsel must not
+    cannot tell whether MingliGo already cast a hexagram, so counsel must not
     silently cast another one. Explicit coins/yaos inputs remain retryable.
     """
     origin = params.get("origin") if method == "liuyao_qigua" else None
@@ -269,11 +269,11 @@ def _post(
             status = "transport_or_protocol_error"
         raise
     finally:
-        observe_engine_request(method, status, time.monotonic() - started)
+        observe_mingligo_request(method, status, time.monotonic() - started)
 
 
 def call(method: str, params: dict, retries: int = MAX_RETRIES) -> dict:
-    """调用 engine MCP 工具；返回 {"data": <工具结果>}。"""
+    """调用 MingliGo MCP 工具；返回 {"data": <工具结果>}。"""
     tool = method
     retries = _effective_retries(method, params, retries)
     result = _post("tools/call", tool, {"name": tool, "arguments": params}, retries)
@@ -281,11 +281,11 @@ def call(method: str, params: dict, retries: int = MAX_RETRIES) -> dict:
     text = content[0].get("text", "") if content else ""
     if result.get("isError"):
         raise MCPError(f"{method}: {text or result}")
-    # Structured content is the canonical and only tool result; the engine
+    # Structured content is the canonical and only tool result; MingliGo
     # answers structured-only and errors arrive as text tool errors above.
     data = result.get("structuredContent")
     if data is None:
-        raise MCPError(f"{method}: engine result missing structuredContent")
+        raise MCPError(f"{method}: MingliGo result missing structuredContent")
     return {"data": data}
 
 

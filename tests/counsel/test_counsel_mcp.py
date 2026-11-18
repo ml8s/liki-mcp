@@ -7,7 +7,7 @@ import pathlib
 from typing import Any
 
 import pytest  # noqa: E402
-from counsel import engine_mcp_client  # noqa: E402
+from counsel import mingligo_client  # noqa: E402
 from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS  # noqa: E402
 from counsel.contracts.schema import ToolContract  # noqa: E402
 from counsel.counsel_mcp import (  # noqa: E402
@@ -24,7 +24,7 @@ def test_docker_runtime_uses_configured_bind_host():
     assert 'LIKI_BIND_HOST=0.0.0.0' in dockerfile
     assert '--host \\"${LIKI_BIND_HOST:-0.0.0.0}\\"' in dockerfile
     assert '--host", "0.0.0.0' not in dockerfile
-from counsel.engine_mcp_client import MCPError as EngineMCPError  # noqa: E402
+from counsel.mingligo_client import MCPError as MingligoMCPError  # noqa: E402
 from counsel.mcp_tool_adapter import add_contract_tool  # noqa: E402
 from counsel.metrics import observe_tool_request, render_metrics, reset_metrics  # noqa: E402
 from mcp import Client  # noqa: E402
@@ -369,7 +369,7 @@ def _probe_contract(name: str, description: str = "test known failure mapping") 
     ("exception", "code"),
     [
         (ValueError("candidate name is invalid"), "tool_failed"),
-        (EngineMCPError("engine unavailable"), "engine_dependency_failed"),
+        (MingligoMCPError("MingliGo unavailable"), "mingligo_dependency_failed"),
     ],
 )
 def test_known_tool_failures_preserve_reason_over_mcp_protocol(exception, code):
@@ -458,36 +458,36 @@ def test_counsel_mcp_http_surface():
     assert status == 404
 
 
-def test_readyz_reports_engine_dependency(monkeypatch):
+def test_readyz_reports_mingligo_dependency(monkeypatch):
     def unavailable(retries=0, timeout=None):
-        raise EngineMCPError("engine unavailable")
+        raise MingligoMCPError("MingliGo unavailable")
 
-    monkeypatch.setattr(engine_mcp_client, "server_info", unavailable)
+    monkeypatch.setattr(mingligo_client, "server_info", unavailable)
     status, raw = _http_request("/readyz")
     assert status == 503
     document = json.loads(raw)
     assert document["status"] == "unavailable"
-    assert document["reason"] == "engine_dependency_unreachable"
-    assert "engine unavailable" not in raw.decode("utf-8")
+    assert document["reason"] == "mingligo_dependency_unreachable"
+    assert "MingliGo unavailable" not in raw.decode("utf-8")
 
     def available(retries=0, timeout=None):
         assert retries == 0
         assert 0 < timeout <= 1
         return {"name": "hk.liki/engine", "version": "test"}
 
-    monkeypatch.setattr(engine_mcp_client, "server_info", available)
+    monkeypatch.setattr(mingligo_client, "server_info", available)
     status, raw = _http_request("/readyz")
     assert status == 200
     document = json.loads(raw)
     assert document["status"] == "ready"
-    assert "engine_version" not in document
+    assert "mingligo_version" not in document
 
 
-def test_healthz_remains_live_when_engine_dependency_is_down(monkeypatch):
+def test_healthz_remains_live_when_mingligo_dependency_is_down(monkeypatch):
     monkeypatch.setattr(
-        engine_mcp_client,
+        mingligo_client,
         "server_info",
-        lambda **_: (_ for _ in ()).throw(EngineMCPError("engine unavailable")),
+        lambda **_: (_ for _ in ()).throw(MingligoMCPError("MingliGo unavailable")),
     )
     status, raw = _http_request("/healthz")
     assert status == 200
@@ -498,7 +498,7 @@ def test_readyz_rejects_invalid_timeout_configuration(monkeypatch):
     monkeypatch.setenv("LIKI_READYZ_TIMEOUT_SECONDS", "not-a-number")
     status, raw = _http_request("/readyz")
     assert status == 503
-    assert json.loads(raw)["reason"] == "engine_dependency_unreachable"
+    assert json.loads(raw)["reason"] == "mingligo_dependency_unreachable"
 
 
 def test_metrics_route_is_always_on():
@@ -519,7 +519,7 @@ def test_metrics_route_renders_low_cardinality_counters(monkeypatch):
     assert 'tool="bazi_yongshen",domain="bazi",status="success"' in text
     assert "# TYPE liki_counsel_tool_requests_total counter" in text
     assert "# TYPE liki_counsel_tool_request_duration_seconds histogram" in text
-    assert "# TYPE liki_counsel_engine_requests_total counter" in text
+    assert "# TYPE liki_counsel_mingligo_requests_total counter" in text
 
 
 def test_counsel_mcp_rejects_oversized_request_body(monkeypatch):
@@ -548,7 +548,7 @@ def test_counsel_mcp_counts_actual_request_bytes_even_with_small_content_length(
     assert json.loads(raw)["error"]["code"] == "payload_too_large"
 
 
-def test_engine_mcp_client_sends_protocol_headers_only(monkeypatch):
+def test_mingligo_client_sends_protocol_headers_only(monkeypatch):
     requests = []
 
     class response:
@@ -570,9 +570,9 @@ def test_engine_mcp_client_sends_protocol_headers_only(monkeypatch):
         return response()
 
     monkeypatch.setenv("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp/")
-    monkeypatch.setattr(engine_mcp_client, "_HTTP_TRANSPORT", urlopen)
+    monkeypatch.setattr(mingligo_client, "_HTTP_TRANSPORT", urlopen)
 
-    engine_mcp_client.server_info(retries=0)
+    mingligo_client.server_info(retries=0)
 
     assert len(requests) == 1
     assert {header.lower() for header, _ in requests[0].header_items()} == {
@@ -582,7 +582,7 @@ def test_engine_mcp_client_sends_protocol_headers_only(monkeypatch):
         "mcp-protocol-version",
     }
 
-def test_engine_client_records_terminal_status_metrics(monkeypatch):
+def test_mingligo_client_records_terminal_status_metrics(monkeypatch):
     timeouts = []
 
     class response:
@@ -610,16 +610,16 @@ def test_engine_client_records_terminal_status_metrics(monkeypatch):
 
     monkeypatch.setenv("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp")
     monkeypatch.setattr(
-        engine_mcp_client,
+        mingligo_client,
         "_HTTP_TRANSPORT",
         lambda _request, timeout: (timeouts.append(timeout), response())[1],
     )
     reset_metrics()
-    engine_mcp_client.server_info(retries=0, timeout=0.25)
+    mingligo_client.server_info(retries=0, timeout=0.25)
     text = render_metrics().decode("utf-8")
     assert timeouts == [0.25]
     assert 'method="server/discover",status="success"' in text
-    assert "liki_counsel_engine_request_duration_seconds" in text
+    assert "liki_counsel_mingligo_request_duration_seconds" in text
 
 
 def test_counsel_mcp_is_public_without_locking_health():
@@ -687,13 +687,13 @@ def test_counsel_mcp_does_not_advertise_change_streams():
     assert get[0] == 405
 
 
-def test_engine_endpoint_requires_explicit_url(monkeypatch):
+def test_mingligo_endpoint_requires_explicit_url(monkeypatch):
     monkeypatch.delenv("MINGLIGO_MCP_URL", raising=False)
-    with pytest.raises(EngineMCPError, match="MINGLIGO_MCP_URL"):
-        engine_mcp_client._endpoint()
+    with pytest.raises(MingligoMCPError, match="MINGLIGO_MCP_URL"):
+        mingligo_client._endpoint()
 
 
-def test_lifespan_fails_fast_without_engine_url(monkeypatch):
+def test_lifespan_fails_fast_without_mingligo_url(monkeypatch):
     """Startup must reject an empty MINGLIGO_MCP_URL before touching any domain."""
     monkeypatch.delenv("MINGLIGO_MCP_URL", raising=False)
     test_app = _make_app()
