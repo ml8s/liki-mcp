@@ -10,12 +10,18 @@ SKILLS_DIR ?= $(abspath ../liki/skills)
 AGENTGO_DIR ?= $(abspath ../agentgo)
 GO ?= go
 
-.PHONY: help test test-counsel test-gateway test-unified test-expert test-release image-mcp image-expert validate-expert run
+.PHONY: help check test test-counsel test-gateway test-unified test-expert test-release gate image-mcp image-expert validate-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
 
+check: ## Static checks: compile sources and verify dependency parity
+	$(PYTHON) -m compileall -q counsel gateway main.py scripts
+	$(PYTHON) scripts/check_dependency_parity.py
+
 test: test-counsel test-gateway test-unified test-expert test-release ## Run all service tests
+
+gate: check test ## Full source gate: static checks and service tests
 
 test-counsel: ## Run counsel MCP tests
 	PYTHONPATH=. $(PYTHON) -m pytest tests/counsel -q
