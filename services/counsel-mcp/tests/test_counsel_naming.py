@@ -9,7 +9,7 @@ from app.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from mcp import Client
 
 GOLDEN = (
-    Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[1]
     / "tests"
     / "golden"
     / "counsel_naming_baseline.json"

@@ -2,7 +2,7 @@ import copy
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 TOOLS = Path(__file__).resolve().parents[1] / "app" / "natal" / "tools"
 
 from app.natal.tools.factor_semantics import PredicateState  # noqa: E402
@@ -12,7 +12,7 @@ from app.natal.tools.operators_liunian import _flow_element_in_selected  # noqa:
 from app.natal.tools.yongshen import load_policy, resolve_yongshen, validate_policy  # noqa: E402
 from app.natal.tools.yongshen.context import MISSING  # noqa: E402
 
-WIRE_INPUTS = ROOT / "engine" / "internal" / "mcpcontract" / "testdata" / "wire_inputs"
+WIRE_INPUTS = ROOT / "tests" / "engine_wire_inputs"
 
 
 def _bazi_chart_fixture(name: str) -> dict:

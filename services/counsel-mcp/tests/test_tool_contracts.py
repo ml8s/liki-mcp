@@ -12,7 +12,7 @@ import pytest
 from app.contracts import COUNSEL_TOOLS, NATAL_TOOLS
 from pydantic import ValidationError
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+SERVICE_ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = {contract.name: contract for contract in COUNSEL_TOOLS}
 NATAL_FUNCTIONS = {c.name: c.input_schema for c in NATAL_TOOLS}
 OPAQUE_CONDITIONALS = ("if", "then", "else", "not")
@@ -245,7 +245,7 @@ def _resolved_yongshen():
     from app.natal.tools.yongshen import resolve_yongshen
 
     input_path = (
-        REPO_ROOT / "engine" / "internal" / "mcpcontract" / "testdata"
+        SERVICE_ROOT / "tests" / "engine_wire_inputs"
         / "wire_inputs" / "bazi_chart_1990.json"
     )
     subject = json.loads(input_path.read_text(encoding="utf-8"))["input"]["subject"]
@@ -322,7 +322,7 @@ def test_natal_tools_have_closed_args():
 
 def test_natal_topic_enum_is_generated_from_topic_routes():
     routes = json.loads(
-        (REPO_ROOT / "counsel/app/natal/tools/topic_routes.json").read_text(encoding="utf-8")
+        (SERVICE_ROOT / "app" / "natal" / "tools" / "topic_routes.json").read_text(encoding="utf-8")
     )
     expected = list(routes["life_topics"])
     for name in ("natal_query", "natal_liunian_query"):
@@ -334,7 +334,7 @@ def test_natal_topic_routes_are_valid_and_unambiguous():
     from app.natal.tools.factor_constants import load_constants
 
     routes_doc = json.loads(
-        (REPO_ROOT / "counsel/app/natal/tools/topic_routes.json").read_text(encoding="utf-8")
+        (SERVICE_ROOT / "app" / "natal" / "tools" / "topic_routes.json").read_text(encoding="utf-8")
     )
     routes = routes_doc["life_topics"]
     domain_config = load_constants()["命理域"]
