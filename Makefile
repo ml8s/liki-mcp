@@ -1,4 +1,6 @@
 PYTHON ?= python3
+PIP_INDEX_URL ?= https://pypi.tuna.tsinghua.edu.cn/simple
+PIP_DEFAULT_TIMEOUT ?= 60
 IMAGE_REGISTRY ?= liki-local
 IMAGE_TAG ?= local
 GIT_COMMIT ?= $(shell git rev-parse HEAD)
@@ -35,6 +37,8 @@ image-mcp: ## Build the unified Liki MCP image
 		--build-arg GIT_SHA=$(GIT_SHA) \
 		--build-arg COMMIT=$(GIT_COMMIT) \
 		--build-arg BUILD_TIME=$(BUILD_TIME) \
+		--build-arg PIP_INDEX_URL=$(PIP_INDEX_URL) \
+		--build-arg PIP_DEFAULT_TIMEOUT=$(PIP_DEFAULT_TIMEOUT) \
 		-t $(IMAGE_REGISTRY)/liki-mcp:$(IMAGE_TAG) .
 
 $(SKILLS_DIR)/liki/SKILL.md:
