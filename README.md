@@ -20,5 +20,10 @@ make test
 Set `MINGLIGO_MCP_IMAGE` and `LIKI_MCP_IMAGE` to digest-pinned OCI images:
 
 ```bash
-docker compose -f deploy/compose.yaml up -d
+cp deploy/.env.example deploy/.env
+# Replace both @sha256:000... values with immutable image digests.
+docker compose --env-file deploy/.env -f deploy/compose.yaml up -d
+curl http://127.0.0.1:8080/engine/mcp
+curl http://127.0.0.1:8080/counsel/mcp
+curl http://127.0.0.1:8080/mcp
 ```

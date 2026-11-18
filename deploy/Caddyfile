@@ -1,0 +1,21 @@
+{
+	admin off
+}
+
+:8080 {
+	handle_path /engine/* {
+		reverse_proxy mingligo-mcp:8081
+	}
+
+	handle_path /counsel/* {
+		reverse_proxy liki-mcp:8087
+	}
+
+	handle /mcp* {
+		reverse_proxy liki-mcp:8087
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}

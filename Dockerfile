@@ -18,8 +18,8 @@ LABEL org.opencontainers.image.revision="${COMMIT}" \
       org.opencontainers.image.title="liki-mcp" \
       org.opencontainers.image.description="Unified Liki MCP product service"
 
-COPY requirements.txt /tmp/requirements.txt
-RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt \
+COPY requirements.lock /tmp/requirements.lock
+RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock \
  && python -m pip check
 
 COPY counsel /app/counsel
