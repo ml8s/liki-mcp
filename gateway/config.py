@@ -224,7 +224,7 @@ def load_config() -> GatewayConfig:
         server_version=_env("LIKI_GIT_SHA", "unknown"),
         engine=UpstreamConfig(
             name="engine",
-            url=_env("LIKI_UPSTREAM_ENGINE_URL", "http://127.0.0.1:8081/mcp"),
+            url=_env("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp"),
             timeout_seconds=float(
                 _env("LIKI_UPSTREAM_ENGINE_TIMEOUT_SECONDS", "35")
             ),

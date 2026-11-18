@@ -18,7 +18,7 @@ services:
       LIKI_GIT_SHA: ${LIKI_GIT_SHA:-unknown}
       LIKI_MCP_SERVER_NAME: ${LIKI_MCP_SERVER_NAME:-hk.liki/liki}
       LIKI_COUNSEL_SERVER_NAME: ${LIKI_COUNSEL_SERVER_NAME:-hk.liki/counsel}
-      LIKI_UPSTREAM_ENGINE_URL: http://127.0.0.1:8081/mcp
+      MINGLIGO_MCP_URL: http://engine-mcp:8081/mcp
       LIKI_UPSTREAM_COUNSEL_URL: http://127.0.0.1:8087/counsel/mcp
       LIKI_PAYWALL_ENABLED: ${LIKI_PAYWALL_ENABLED:-false}
     depends_on:

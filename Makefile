@@ -6,18 +6,21 @@ GIT_SHA ?= $(shell git rev-parse --short=12 HEAD)
 BUILD_TIME ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 SKILLS_DIR ?= $(abspath ../liki/skills)
 
-.PHONY: help test test-counsel test-gateway test-release image-mcp image-expert run
+.PHONY: help test test-counsel test-gateway test-unified test-release image-mcp image-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
 
-test: test-counsel test-gateway ## Run all service tests
+test: test-counsel test-gateway test-unified test-release ## Run all service tests
 
 test-counsel: ## Run counsel MCP tests
 	PYTHONPATH=. $(PYTHON) -m pytest tests/counsel -q
 
 test-gateway: ## Run product gateway MCP tests
 	PYTHONPATH=. $(PYTHON) -m pytest tests/product_gateway -q
+
+test-unified: ## Run unified process composition tests
+	PYTHONPATH=. $(PYTHON) -m pytest tests/test_unified_service.py -q
 
 test-release: ## Run release contract tests
 	$(PYTHON) -m unittest discover -s scripts/release -p 'test_*.py'

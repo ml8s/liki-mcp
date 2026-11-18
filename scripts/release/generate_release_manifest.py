@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import pathlib
 import re
@@ -12,10 +11,6 @@ import re
 
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 IMAGE_RE = re.compile(r"^[^@]+@sha256:[0-9a-f]{64}$")
-
-
-def digest_document(path: pathlib.Path) -> str:
-    return f"sha256:{hashlib.sha256(path.read_bytes()).hexdigest()}"
 
 
 def check_sha(value: str, name: str) -> str:
@@ -35,6 +30,7 @@ def main() -> int:
     parser.add_argument("--source-commit", required=True, help="liki-mcp Git commit")
     parser.add_argument("--mingligo-capability", required=True, type=pathlib.Path)
     parser.add_argument("--mingligo-commit", required=True)
+    parser.add_argument("--liki-mcp-commit", required=True)
     parser.add_argument("--liki-skill-commit", required=True)
     parser.add_argument("--liki-web-commit", required=True)
     parser.add_argument("--agentgo-commit", required=True)
@@ -44,21 +40,23 @@ def main() -> int:
     parser.add_argument("--liki-web-image", required=True)
     args = parser.parse_args()
     capability = json.loads(args.mingligo_capability.read_text(encoding="utf-8"))
-    if capability.get("schema") != "mingligo-capability.v1":
-        raise SystemExit("MingliGo capability schema must be mingligo-capability.v1")
+    if capability.get("kind") != "mingligo-capability":
+        raise SystemExit("MingliGo artifact kind must be mingligo-capability")
     if capability.get("project") != "mingligo":
         raise SystemExit("MingliGo capability project must be mingligo")
     if set(capability.get("images", {})) != {"engine"}:
         raise SystemExit("MingliGo capability must contain only the engine image")
     engine_image = capability["images"]["engine"]
+    document_source_commit = check_sha(args.source_commit, "source commit")
     document = {
-        "schema": "hk-liki-release.v1",
+        "kind": "hk-liki-release",
         "product": "liki",
-        "source_commit": check_sha(args.source_commit, "source commit"),
+        "source_commit": document_source_commit,
         "source_commits": {
             "mingligo": check_sha(args.mingligo_commit, "mingligo commit"),
             "liki_skill": check_sha(args.liki_skill_commit, "liki skill commit"),
             "liki_web": check_sha(args.liki_web_commit, "liki web commit"),
+            "liki_mcp": check_sha(args.liki_mcp_commit, "liki mcp commit"),
             "agentgo": check_sha(args.agentgo_commit, "agentgo commit"),
         },
         "artifacts": {
@@ -74,9 +72,6 @@ def main() -> int:
             "engine": {"public_identity": "hk.liki/engine", "route": "/engine/mcp"},
             "counsel": {"public_identity": "hk.liki/counsel", "route": "/counsel/mcp"},
             "product": {"public_identity": "hk.liki/liki", "route": "/mcp"},
-        },
-        "compatibility": {
-            "mingligo_capability_digest": digest_document(args.mingligo_capability)
         },
     }
     if check_sha(capability.get("source_commit", ""), "capability source commit") != document["source_commits"]["mingligo"]:
