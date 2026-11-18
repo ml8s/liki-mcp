@@ -42,6 +42,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --require-hashes -r requirements.lock --require-hashes -r requirements-dev.lock
       - run: make test
+      - run: make validate-expert SKILLS_DIR=../liki/skills AGENTGO_DIR=../agentgo
       - run: make image-mcp IMAGE_REGISTRY=liki-review IMAGE_TAG=ci
       - run: docker build -t localhost/agentgo-local/agentgo:v1.0.0 ../agentgo
       - run: make image-expert IMAGE_REGISTRY=liki-review IMAGE_TAG=ci BASE_IMAGE=localhost/agentgo-local/agentgo:v1.0.0
