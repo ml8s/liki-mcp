@@ -26,10 +26,6 @@ from counsel.metrics import render_metrics  # noqa: E402
 logger = logging.getLogger(__name__)
 
 
-def _bind_host() -> str:
-    return os.environ.get("LIKI_BIND_HOST", "127.0.0.1")
-
-
 def _prewarm_caches() -> None:
     """Eagerly load read-only data tables so the first request skips lazy init.
 
@@ -173,9 +169,3 @@ def _make_app():
 
 
 app = _make_app()
-
-if __name__ == "__main__":
-    import uvicorn
-
-    os.environ.setdefault("LIKI_BIND_HOST", "127.0.0.1")
-    uvicorn.run(app, host=_bind_host(), port=8086)
