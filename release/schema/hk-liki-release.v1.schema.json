@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hk.liki/schemas/hk-liki-release.v1.json",
+  "title": "hk.liki release manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "product",
+    "source_commit",
+    "source_commits",
+    "artifacts",
+    "images",
+    "services",
+    "compatibility"
+  ],
+  "properties": {
+    "schema": {
+      "const": "hk-liki-release.v1"
+    },
+    "product": {
+      "const": "liki"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_commits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mingli", "liki", "liki_web"],
+      "properties": {
+        "mingli": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "liki": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "liki_web": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentgo", "mingli_engine", "mingli_counsel"],
+      "properties": {
+        "agentgo": {
+          "type": "string",
+          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
+        },
+        "mingli_engine": {
+          "type": "string",
+          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
+        },
+        "mingli_counsel": {
+          "type": "string",
+          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["liki_mcp", "liki_expert", "liki_web"],
+      "properties": {
+        "liki_mcp": {
+          "type": "string",
+          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
+        },
+        "liki_expert": {
+          "type": "string",
+          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
+        },
+        "liki_web": {
+          "type": "string",
+          "pattern": "^[^@]+@sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "counsel", "product"],
+      "properties": {
+        "engine": {
+          "$ref": "#/$defs/publicService"
+        },
+        "counsel": {
+          "$ref": "#/$defs/publicService"
+        },
+        "product": {
+          "$ref": "#/$defs/publicService"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mingli_capability_digest"],
+      "properties": {
+        "mingli_capability_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "publicService": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["public_identity", "route"],
+      "properties": {
+        "public_identity": {
+          "type": "string",
+          "pattern": "^hk\\.liki/[a-z][a-z0-9-]*$"
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^/[a-z][a-z0-9-]*(/mcp)?$"
+        }
+      }
+    }
+  }
+}

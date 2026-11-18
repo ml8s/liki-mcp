@@ -1,0 +1,37 @@
+services:
+  counsel-mcp:
+    build:
+      context: ../../services/counsel-mcp
+      dockerfile: Dockerfile
+    environment:
+      MINGLI_COUNSEL_SERVER_NAME: ${MINGLI_COUNSEL_SERVER_NAME:-hk.liki/counsel}
+      LIKI_ENGINE_MCP_URL: ${LIKI_ENGINE_MCP_URL:-http://mingligo-mcp:8081/mcp}
+    expose:
+      - "8086"
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: ../../services/gateway
+      dockerfile: Dockerfile
+    environment:
+      LIKI_MCP_SERVER_NAME: ${LIKI_MCP_SERVER_NAME:-hk.liki/liki}
+      LIKI_UPSTREAM_ENGINE_URL: ${LIKI_UPSTREAM_ENGINE_URL:-http://mingligo-mcp:8081/mcp}
+      LIKI_UPSTREAM_COUNSEL_URL: ${LIKI_UPSTREAM_COUNSEL_URL:-http://counsel-mcp:8086/mcp}
+    expose:
+      - "8087"
+    depends_on:
+      - counsel-mcp
+    restart: unless-stopped
+
+  mingligo-mcp:
+    image: ${MINGLIGO_MCP_IMAGE:?MINGLIGO_MCP_IMAGE is required}
+    entrypoint: ["/usr/local/bin/mingligo-mcp", "--addr", ":8081"]
+    environment:
+      MINGLI_SERVER_NAME: ${MINGLI_ENGINE_SERVER_NAME:-local/mingligo-mcp}
+    expose:
+      - "8081"
+    restart: unless-stopped
+
+networks:
+  default:
