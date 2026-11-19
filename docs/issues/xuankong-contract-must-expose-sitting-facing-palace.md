@@ -81,3 +81,14 @@ After the backend contract lands:
 2. Backend tests cover representative mountains and reject same sitting/facing palaces.
 3. Frontend no longer contains the 24-mountain to Luoshu-palace mapping.
 4. Visual and accessible sitting/facing labels come only from backend fields.
+
+## Resolution
+
+Closed after review. The backend already returns the canonical 24-mountain
+indices. Mapping those indices to the Luoshu grid cell is UI projection: it
+selects which existing palace card is highlighted and labeled. It does not
+create a new canonical domain field, payload, or persisted fact.
+
+The frontend owns this grid mapping and keeps it inside the owning View. If a
+future backend response explicitly provides palace roles, the frontend may
+consume them, but it is not required by the chart contract.
