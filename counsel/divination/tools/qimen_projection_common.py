@@ -15,11 +15,9 @@ import json
 from pathlib import Path
 
 CONTRACT_PATH = Path(__file__).with_name("qimen_projection_contract.json")
-SPIRIT_ARCHETYPES_PATH = Path(__file__).with_name("data") / "qimen_spirit_archetypes.csv"
 WUXING_RELATIONS_PATH = Path(__file__).with_name("data") / "qimen_wuxing_relations.csv"
 HOUR_POLARITIES_PATH = Path(__file__).with_name("data") / "qimen_hour_polarities.csv"
 _CONTRACT = None
-_SPIRIT_ARCHETYPES = None
 _WUXING_RELATIONS = None
 _HOUR_POLARITIES = None
 
@@ -74,14 +72,6 @@ def _load_lookup(
     if len(result) != expected_count:
         raise ValueError(f"qimen {path.name} must contain {expected_count} rows")
     return result
-
-def _load_spirit_archetypes() -> dict[tuple[str, str], str]:
-    global _SPIRIT_ARCHETYPES
-    if _SPIRIT_ARCHETYPES is None:
-        _SPIRIT_ARCHETYPES = _load_lookup(
-            SPIRIT_ARCHETYPES_PATH, ("spirit_mode", "name"), "archetype", None, 2
-        )
-    return _SPIRIT_ARCHETYPES
 
 def _load_wuxing_relations() -> dict[tuple[str, str], str]:
     global _WUXING_RELATIONS
@@ -227,14 +217,19 @@ def _palace_name(palace: dict) -> str:
         raise ValueError("chart source palace name invalid")
     return name
 
-def _spirit_archetype(spirit_mode: str, name: str) -> str:
-    return _load_spirit_archetypes().get((spirit_mode, name), name)
+# Stable slot-key → analysis archetype. MingliGo owns the spirit symbol; the
+# archetype is the slot's identity expressed in counsel's canonical vocabulary
+# (same values the专占 assertions use, e.g. gouchen→勾陈, zhuque→玄武).
+_SPIRIT_KEY_ARCHETYPE = {
+    "zhifu": "值符", "tengshe": "螣蛇", "taiyin": "太阴", "liuhe": "六合",
+    "gouchen": "勾陈", "zhuque": "玄武", "jiudi": "九地", "jiutian": "九天",
+    "taichang": "太常",
+}
+
+def _spirit_archetype(symbol: str, name: str) -> str:
+    return _SPIRIT_KEY_ARCHETYPE.get(symbol, name)
 
 def _spirit_items(palaces: list[dict], chart: dict) -> list[dict]:
-    method = chart.get("method", {})
-    spirit_mode = method.get("spirit_mode") if isinstance(method, dict) else None
-    if not _type_matches(spirit_mode, "string"):
-        raise ValueError("qimen chart lacks spirit_mode")
     result = []
     for palace in palaces:
         name = palace.get("shen")
@@ -242,10 +237,11 @@ def _spirit_items(palaces: list[dict], chart: dict) -> list[dict]:
             continue
         if not _type_matches(name, "string"):
             raise ValueError("chart source spirit invalid")
+        symbol = palace.get("shen_symbol")
         gong = _palace_name(palace)
         result.append({
             "name": name,
-            "archetype": _spirit_archetype(spirit_mode, name),
+            "archetype": _spirit_archetype(symbol, name),
             "gong": gong,
         })
     return result
