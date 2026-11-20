@@ -50,14 +50,14 @@ def build_palace_facts(ziwei: dict) -> list[dict]:
                 add(name, "brightness", brightness, star_name, brightness)
                 if "紫微主星" in groups:
                     add(name, "brightness", "紫微主星", star_name, brightness)
-                if brightness in {"庙", "旺"}:
-                    add(name, "brightness", "庙旺", star_name, brightness)
-                elif brightness == "陷":
-                    add(name, "brightness", "落陷", star_name, brightness)
+                group = star.get("liang_du_group")
+                if group in {"庙旺", "落陷"}:
+                    add(name, "brightness", group, star_name, brightness)
 
-        if major_count == 0:
+        major_state = palace.get("zhu_xing_state")
+        if major_state == "无主星":
             add(name, "special", "无主星", "", "true")
-        elif major_count == 1:
+        elif major_state == "唯一主星":
             for star in palace.get("xing_yao") or []:
                 if "紫微主星" in _star_groups(star):
                     add(name, "special", "唯一主星", star.get("ming") or "", "true")
