@@ -82,6 +82,7 @@ def build_atomic_facts(bazi: dict) -> dict:
     ge_ju = bazi.get("ge_ju") or {}
     guan_sha = bazi.get("guan_sha") or {}
     cai_ku = bazi.get("cai_ku") or {}
+    derived = bazi.get("derived") or {}
     return {
         "day_master_element": gan_wuxing.get(ri.get("gan") or "", ""),
         "day_master_stem": ri.get("gan") or "",
@@ -95,7 +96,7 @@ def build_atomic_facts(bazi: dict) -> dict:
         "officer_killing_cleaned": bool(guan_sha.get("qu_qing")),
         "wealth_tomb_present": bool(cai_ku.get("xian")),
         "wealth_star_in_tomb": bool(cai_ku.get("xing_ru_ku")),
-        "spouse_palace_state": _spouse_palace_state(bazi),
-        "day_branch_type": _day_branch_type(bazi),
+        "spouse_palace_state": derived.get("spouse_palace_state") or _spouse_palace_state(bazi),
+        "day_branch_type": derived.get("day_branch_type") or _day_branch_type(bazi),
         "year_officer_killing": _stem_ten_god(nian) in {"正官", "七杀"},
     }
