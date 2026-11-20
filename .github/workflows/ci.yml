@@ -46,7 +46,10 @@ jobs:
       - run: make gate
       - run: make validate-expert
       - run: make image-mcp IMAGE_REGISTRY=liki-review IMAGE_TAG=ci
-      - run: |
-          AGENTGO_SHA="$(git -C dependencies/agentgo rev-parse --short=12 HEAD)"
-          docker build -t "localhost/agentgo-local/agentgo:$AGENTGO_SHA" dependencies/agentgo
-      - run: make image-expert IMAGE_REGISTRY=liki-review IMAGE_TAG=ci BASE_IMAGE="localhost/agentgo-local/agentgo:$AGENTGO_SHA"
+      - id: agentgo-image
+        run: |
+          sha="$(git -C dependencies/agentgo rev-parse --short=12 HEAD)"
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          docker build -t "localhost/agentgo-local/agentgo:$sha" dependencies/agentgo
+      - run: make image-expert IMAGE_REGISTRY=liki-review IMAGE_TAG=ci BASE_IMAGE="localhost/agentgo-local/agentgo:${{ steps.agentgo-image.outputs.sha }}"
