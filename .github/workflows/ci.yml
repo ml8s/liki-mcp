@@ -43,6 +43,7 @@ jobs:
       - run: make gate
       - run: make validate-expert SKILLS_DIR=../liki/skills AGENTGO_DIR=../agentgo
       - run: make image-mcp IMAGE_REGISTRY=liki-review IMAGE_TAG=ci
-      - run: AGENTGO_SHA="$(git -C ../agentgo rev-parse --short=12 HEAD)"
-        docker build -t "localhost/agentgo-local/agentgo:$AGENTGO_SHA" ../agentgo
+      - run: |
+          AGENTGO_SHA="$(git -C ../agentgo rev-parse --short=12 HEAD)"
+          docker build -t "localhost/agentgo-local/agentgo:$AGENTGO_SHA" ../agentgo
       - run: make image-expert IMAGE_REGISTRY=liki-review IMAGE_TAG=ci BASE_IMAGE="localhost/agentgo-local/agentgo:$AGENTGO_SHA"
