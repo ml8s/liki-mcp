@@ -31,7 +31,7 @@ jobs:
           cache: true
       - name: Start the MingliGo reference MCP
         run: |
-          go build -o /tmp/mingligo-mcp ./examples/mingligo-mcp
+          go build -C dependencies/mingligo -o /tmp/mingligo-mcp ./examples/mingligo-mcp
           (/tmp/mingligo-mcp --addr 127.0.0.1:18081 > mingligo-mcp.log 2>&1 &)
           for _ in $(seq 1 60); do
             curl -fsS http://127.0.0.1:18081/health && exit 0
