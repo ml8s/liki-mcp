@@ -9,41 +9,43 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MINGLIGO_MCP_URL: http://127.0.0.1:18081/mcp
+      LIKI_SKILLS_DIR: ${{ github.workspace }}/dependencies/liki/skills
+      AGENTGO_DIR: ${{ github.workspace }}/dependencies/agentgo
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ml8s/mingligo
-          path: ../mingligo
+          path: dependencies/mingligo
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ml8s/agentgo
-          path: ../agentgo
+          path: dependencies/agentgo
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ml8s/liki
-          path: ../liki
+          path: dependencies/liki
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
-          go-version-file: ../mingligo/go.mod
+          go-version-file: dependencies/mingligo/go.mod
           cache: true
       - name: Start the MingliGo reference MCP
         run: |
-          (cd ../mingligo && go run ./examples/mingligo-mcp --addr 127.0.0.1:18081 > mingligo-mcp.log 2>&1 &)
+          (cd dependencies/mingligo && go run ./examples/mingligo-mcp --addr 127.0.0.1:18081 > mingligo-mcp.log 2>&1 &)
           for _ in $(seq 1 30); do
             curl -fsS http://127.0.0.1:18081/health && exit 0
             sleep 1
           done
-          cat ../mingligo/mingligo-mcp.log
+          cat dependencies/mingligo/mingligo-mcp.log
           exit 1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - run: python -m pip install --require-hashes -r requirements.lock --require-hashes -r requirements-dev.lock
       - run: make gate
-      - run: make validate-expert SKILLS_DIR=../liki/skills AGENTGO_DIR=../agentgo
+      - run: make validate-expert SKILLS_DIR="$LIKI_SKILLS_DIR" AGENTGO_DIR="$AGENTGO_DIR"
       - run: make image-mcp IMAGE_REGISTRY=liki-review IMAGE_TAG=ci
       - run: |
-          AGENTGO_SHA="$(git -C ../agentgo rev-parse --short=12 HEAD)"
-          docker build -t "localhost/agentgo-local/agentgo:$AGENTGO_SHA" ../agentgo
+          AGENTGO_SHA="$(git -C dependencies/agentgo rev-parse --short=12 HEAD)"
+          docker build -t "localhost/agentgo-local/agentgo:$AGENTGO_SHA" dependencies/agentgo
       - run: make image-expert IMAGE_REGISTRY=liki-review IMAGE_TAG=ci BASE_IMAGE="localhost/agentgo-local/agentgo:$AGENTGO_SHA"
