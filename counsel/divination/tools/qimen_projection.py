@@ -19,27 +19,24 @@ from counsel.divination.tools.qimen_projection_common import (  # noqa: F401
 from counsel.divination.tools.qimen_specialized import project as project_specialized_context
 
 
-def _load_ji_xiong_table() -> dict:
-    """门/星吉凶固有属性表（唯一工具源：data/qimen_men_star_ji_xiong.json；
-    skills 的 bamen.md/jiuxing.md 为领域参考与经典依据说明，不参与投影）。"""
-    import json
-    from functools import lru_cache
-    from pathlib import Path
-
-    @lru_cache
-    def _load():
-        path = Path(__file__).with_name("data") / "qimen_men_star_ji_xiong.json"
-        return json.loads(path.read_text(encoding="utf-8"))
-
-    return _load()
+def _ji_xiong_index(chart: dict, field: str, key: str) -> dict[str, str]:
+    """Index MingliGo's inherent men/xing ji-xiong facts from the chart."""
+    rows = chart.get(field)
+    if not isinstance(rows, list):
+        raise ValueError(f"qimen chart lacks {field}")
+    return {
+        row[key]: row.get("ji_xiong", "")
+        for row in rows
+        if isinstance(row, dict) and row.get(key)
+    }
 
 
-def _door_ji_xiong(door: str) -> str:
-    return _load_ji_xiong_table().get("men", {}).get(door, {}).get("ji_xiong", "")
+def _door_ji_xiong(chart: dict, door: str) -> str:
+    return _ji_xiong_index(chart, "men_ji_xiong", "men").get(door, "")
 
 
-def _star_ji_xiong(star: str) -> str:
-    return _load_ji_xiong_table().get("xing", {}).get(star, {}).get("ji_xiong", "")
+def _star_ji_xiong(chart: dict, star: str) -> str:
+    return _ji_xiong_index(chart, "xing_ji_xiong", "xing").get(star, "")
 
 
 def _project_root_field(chart: dict, name: str, spec: dict):
@@ -99,7 +96,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
                     "star": star,
                     "gong": gong,
                     "heaven_gan": symbol.get("gan"),
-                    "ji_xiong": _star_ji_xiong(star),
+                    "ji_xiong": _star_ji_xiong(chart, star),
                 }, runtime_fields))
         return result
 
@@ -107,7 +104,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
         return [
             _project_fields({
                 "door": palace.get("men"), "gong": _palace_name(palace),
-                "ji_xiong": _door_ji_xiong(palace.get("men")),
+                "ji_xiong": _door_ji_xiong(chart, palace.get("men")),
             }, runtime_fields)
             for palace in source if palace.get("men") is not None
         ]
@@ -185,7 +182,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
         result = []
         for palace in source:
             gong = _palace_name(palace)
-            direction = _palace_direction(gong)
+            direction = _palace_direction(chart, gong)
             if direction == "center":
                 continue
             result.append({"gong": gong, "direction": direction})
@@ -227,7 +224,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
                     "symbol": symbol,
                     "gong": gong,
                     "domain": _palace_domain(chart, gong),
-                    "direction": _palace_direction(gong),
+                    "direction": _palace_direction(chart, gong),
                     "spirit": self_palace.get("shen"),
                     "door": self_palace.get("men"),
                     "wang_shuai": next((
@@ -251,8 +248,8 @@ def _project_stable_factors(source, chart: dict, spec: dict):
                 raise ValueError("chart source gan interaction palace invalid")
             result.append({
                 "name": item.get("name"), "gong": gong,
-                "range": _palace_range(gong),
-                "direction": _palace_direction(gong),
+                "range": _palace_range(chart, gong),
+                "direction": _palace_direction(chart, gong),
                 "heaven_gan": item.get("tian_pan_gan"),
                 "earth_gan": item.get("di_pan_gan"),
                 "auspicious": item.get("auspicious"),

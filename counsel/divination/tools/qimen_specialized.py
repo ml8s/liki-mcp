@@ -3,7 +3,7 @@
 
 from counsel.divination.tools.qimen_projection_common import (
     _hour_polarity,
-    _load_palace_person,
+    _palace_person,
     _palace_direction,
     _palace_domain,
     _palace_range,
@@ -27,7 +27,7 @@ def _geng_levels(chart: dict) -> list[dict]:
         result.append({
             "level": row.get("level"),
             "gong": gong,
-            "direction": _palace_direction(gong),
+            "direction": _palace_direction(chart, gong),
             "door": row.get("door"),
             "earth_gan": row.get("earth_gan"),
         })
@@ -37,7 +37,7 @@ def _geng_levels(chart: dict) -> list[dict]:
 def _lost_rows(chart: dict) -> list[dict]:
     return [{
         "gong": row.get("gong"),
-        "direction": _palace_direction(row.get("gong")),
+        "direction": _palace_direction(chart, row.get("gong")),
         "domain": _palace_domain(chart, row.get("gong")),
         "door": row.get("door"),
         "wang_shuai": row.get("wang_shuai"),
@@ -52,9 +52,9 @@ def _thief_rows(chart: dict) -> list[dict]:
             "role": row.get("role"),
             "thief_symbol": row.get("symbol"),
             "gong": gong,
-            "direction": _palace_direction(gong),
+            "direction": _palace_direction(chart, gong),
             "domain": _palace_domain(chart, gong),
-            "person_image": _load_palace_person()[gong],
+            "person_image": _palace_person(chart, gong),
             "wang_shuai": row.get("wang_shuai"),
             "lucky_pattern": bool(row.get("lucky_ge_ju_names")),
             "lucky_ge_ju_names": row.get("lucky_ge_ju_names", []),
@@ -70,10 +70,10 @@ def _tianwang_rows(chart: dict) -> list[dict]:
             "kind": row.get("kind"),
             "gan": row.get("gan"),
             "gong": gong,
-            "direction": _palace_direction(gong),
-            "range": _palace_range(gong),
+            "direction": _palace_direction(chart, gong),
+            "range": _palace_range(chart, gong),
             "hour_gong": hour_gong,
-            "hour_direction": _palace_direction(hour_gong),
+            "hour_direction": _palace_direction(chart, hour_gong),
             "relation_to_hour": row.get("relation_to_hour"),
             "hour_polarity": _hour_polarity(chart),
         })

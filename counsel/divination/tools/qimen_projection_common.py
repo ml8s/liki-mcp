@@ -1,11 +1,13 @@
 """奇门投影共享表加载与机械取值 helper。
 
-本层把 MingliGo `qimen.chart` 的盘面事实投影为稳定字段，数据分三类：
-- 通用术数常识（方位/时干阴阳/五行生克）：非 MingliGo 数据，各层可各自持有，
-  由 `tests/test_qimen_projection_tables.py` 一致性绑定到 luoshu/干支/五行权威源，防漂移。
-- 奇门投影规则（内外盘 `gong_domains` / 宫位高低 `palace_ranges` / 方位呈现）：
-  对 MingliGo 已给事实（`yin_dun`/`gong`/`wuxing`）施加固定布局规则，属投影层职责。
-- 解读性知识（门星吉凶本质/神将原型/宫象人物）：属判断/解读层，保留在 counsel。
+本层把 MingliGo `qimen.chart` 的盘面事实投影为稳定字段。
+
+命理领域事实（宫位方位/人物/高低/内外盘、门星吉凶与宜事）由 MingliGo 权威持有，
+随 chart 的 `gong_profiles`/`men_ji_xiong`/`xing_ji_xiong` 输出；本层只读，不再自带表。
+
+仍在本层持有的表：
+- 时干阴阳 / 五行生克：MingliGo 未作为字段输出（ganzhi 提供函数），此处保留查表。
+- 神将原型（流派映射）：属应用层适配配置。
 """
 
 import csv
@@ -15,18 +17,10 @@ from pathlib import Path
 CONTRACT_PATH = Path(__file__).with_name("qimen_projection_contract.json")
 SPIRIT_ARCHETYPES_PATH = Path(__file__).with_name("data") / "qimen_spirit_archetypes.csv"
 WUXING_RELATIONS_PATH = Path(__file__).with_name("data") / "qimen_wuxing_relations.csv"
-GONG_DOMAINS_PATH = Path(__file__).with_name("data") / "qimen_gong_domains.csv"
-GONG_DIRECTIONS_PATH = Path(__file__).with_name("data") / "qimen_gong_directions.csv"
-GONG_RANGES_PATH = Path(__file__).with_name("data") / "qimen_gong_ranges.csv"
-GONG_PERSON_PATH = Path(__file__).with_name("data") / "qimen_gong_person.csv"
 HOUR_POLARITIES_PATH = Path(__file__).with_name("data") / "qimen_hour_polarities.csv"
 _CONTRACT = None
 _SPIRIT_ARCHETYPES = None
 _WUXING_RELATIONS = None
-_GONG_DOMAINS = None
-_GONG_DIRECTIONS = None
-_GONG_RANGES = None
-_GONG_PERSON = None
 _HOUR_POLARITIES = None
 
 
@@ -100,43 +94,6 @@ def _load_wuxing_relations() -> dict[tuple[str, str], str]:
             25,
         )
     return _WUXING_RELATIONS
-
-def _load_gong_domains() -> dict[tuple[bool, str], str]:
-    global _GONG_DOMAINS
-    if _GONG_DOMAINS is None:
-        _GONG_DOMAINS = _load_lookup(
-            GONG_DOMAINS_PATH,
-            ("yin_dun", "gong"),
-            "domain",
-            {"inner", "outer", "center"},
-            18,
-            lambda yin_dun, gong: (yin_dun.lower() == "true", gong),
-        )
-    return _GONG_DOMAINS
-
-def _load_palace_ranges() -> dict[str, str]:
-    global _GONG_RANGES
-    if _GONG_RANGES is None:
-        _GONG_RANGES = _load_lookup(
-            GONG_RANGES_PATH, ("gong",), "range", {"low", "high"}, 9
-        )
-    return _GONG_RANGES
-
-def _load_gong_directions() -> dict[str, str]:
-    global _GONG_DIRECTIONS
-    if _GONG_DIRECTIONS is None:
-        _GONG_DIRECTIONS = _load_lookup(
-            GONG_DIRECTIONS_PATH, ("gong",), "direction", None, 9
-        )
-    return _GONG_DIRECTIONS
-
-def _load_palace_person() -> dict[str, str]:
-    global _GONG_PERSON
-    if _GONG_PERSON is None:
-        _GONG_PERSON = _load_lookup(
-            GONG_PERSON_PATH, ("gong",), "person_image", None, 8
-        )
-    return _GONG_PERSON
 
 def _load_hour_polarities() -> dict[str, str]:
     global _HOUR_POLARITIES
@@ -293,30 +250,49 @@ def _spirit_items(palaces: list[dict], chart: dict) -> list[dict]:
         })
     return result
 
-def _yin_dun(chart: dict) -> bool:
-    natal_chart = chart.get("pan")
-    value = natal_chart.get("yin_dun") if isinstance(natal_chart, dict) else None
-    if not isinstance(value, bool):
-        raise ValueError("qimen chart lacks yin_dun")
-    return value
+def _gong_profile_index(chart: dict) -> dict[str, dict]:
+    """Index MingliGo's per-palace facts (direction/person/range/domain).
+
+    These are classical fixed attributes — MingliGo owns them as domain facts;
+    counsel only reads them from the chart output.
+    """
+    profiles = chart.get("gong_profiles")
+    if not isinstance(profiles, list):
+        raise ValueError("qimen chart lacks gong_profiles")
+    index = {}
+    for item in profiles:
+        if isinstance(item, dict) and item.get("gong"):
+            index[item["gong"]] = item
+    return index
+
+def _gong_profile(chart: dict, gong: str) -> dict:
+    profile = _gong_profile_index(chart).get(gong)
+    if profile is None:
+        raise ValueError(f"qimen gong profile missing: {gong}")
+    return profile
 
 def _palace_domain(chart: dict, gong: str) -> str:
-    domain = _load_gong_domains().get((_yin_dun(chart), gong))
+    domain = _gong_profile(chart, gong).get("domain")
     if domain is None:
         raise ValueError(f"qimen palace domain missing: {gong}")
     return domain
 
-def _palace_range(gong: str) -> str:
-    palace_range = _load_palace_ranges().get(gong)
+def _palace_range(chart: dict, gong: str) -> str:
+    palace_range = _gong_profile(chart, gong).get("range")
     if palace_range is None:
         raise ValueError(f"qimen palace range missing: {gong}")
     return palace_range
 
-def _palace_direction(gong: str) -> str | None:
-    direction = _load_gong_directions().get(gong)
+def _palace_direction(chart: dict, gong: str) -> str:
+    direction = _gong_profile(chart, gong).get("direction")
     if direction is None:
         raise ValueError(f"qimen palace direction missing: {gong}")
-    return direction
+    # MingliGo/luoshu names the center palace "中"; counsel's stable factor
+    # contract uses "center" to mark it for omission. Normalize at this boundary.
+    return "center" if direction == "中" else direction
+
+def _palace_person(chart: dict, gong: str) -> str:
+    return _gong_profile(chart, gong).get("person", "")
 
 def _palace_wuxing(chart: dict, gong: str) -> str:
     for item in chart.get("gong_wang_shuai", []):
