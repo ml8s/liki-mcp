@@ -10,7 +10,7 @@ SKILLS_DIR ?= $(abspath ../liki/skills)
 AGENTGO_DIR ?= $(abspath ../agentgo)
 GO ?= go
 
-.PHONY: help ci check test-unit test test-counsel test-gateway test-unified test-boundaries test-expert test-release gate test-local image-mcp image-expert validate-expert run
+.PHONY: help ci check test-unit test-extra test test-counsel test-gateway test-unified test-boundaries test-expert test-release gate test-local image-mcp image-expert validate-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
@@ -19,13 +19,15 @@ ci: check test-unit ## CI-only checks with no service startup or cross-repo inte
 
 test-unit: test-gateway test-boundaries test-release ## Run repository-local unit and contract tests
 
+test-extra: test-counsel test-unified test-expert ## Run local checks that extend the CI subset
+
 check: ## Static checks: compile sources and verify dependency parity
 	$(PYTHON) -m compileall -q counsel gateway main.py scripts tests
 	$(PYTHON) scripts/check_dependency_parity.py
 
-test: test-counsel test-gateway test-unified test-boundaries test-expert test-release ## Run all service tests
+test: test-unit test-extra ## Run all service tests
 
-gate: check test ## Full source gate: static checks and service tests
+gate: ci test-extra ## Full source gate; always runs the CI subset first
 
 test-local: ## Run full local MCP gate with a local MingliGo reference service
 	./scripts/test-local.sh
