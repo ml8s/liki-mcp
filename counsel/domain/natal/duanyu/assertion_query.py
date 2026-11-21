@@ -141,11 +141,11 @@ def query(
         bazi = natal_chart["bazi"]
         result.update(
             {
-                "fu_yi": bazi["fu_yi"],
-                "tiao_hou": bazi["tiao_hou"],
-                "ge_ju": bazi["ge_ju"],
-                "element_states": bazi["wuxing_states"],
-                "ten_god_states": bazi["shi_shen_states"],
+                "fu_yi": bazi["yong_shen_evidence"]["fu_yi"],
+                "tiao_hou": bazi["yong_shen_evidence"]["tiao_hou"],
+                "ge_ju": bazi["yong_shen_evidence"]["ge_ju"],
+                "element_states": bazi["states"]["wuxing_states"],
+                "ten_god_states": bazi["states"]["shi_shen_states"],
             }
         )
     if resolved_current_year:

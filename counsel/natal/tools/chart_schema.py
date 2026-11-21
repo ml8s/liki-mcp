@@ -36,10 +36,7 @@ class _BaziPillarData(BaseModel):
 
 class _BaziModel(BaseModel):
     model_config = ConfigDict(extra="allow")
-    nian: _BaziPillarData
-    yue: _BaziPillarData
-    ri: _BaziPillarData
-    shi: _BaziPillarData
+    pillars: dict[str, _BaziPillarData]
 
 
 class _StarModel(BaseModel):

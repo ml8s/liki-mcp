@@ -24,7 +24,7 @@ def _ten_god_states_from_natal_chart(chart: dict) -> dict:
     full = chart.get("bazi", {}) or {}
     return {
         item.get("shi_shen", ""): item
-        for item in full.get("shi_shen_states", []) or []
+        for item in full.get("states",{}).get("shi_shen_states",[]) or []
         if isinstance(item, dict) and item.get("shi_shen")
     }
 
@@ -60,7 +60,7 @@ def _element_states_from_natal_chart(chart: dict) -> dict:
     full = chart.get("bazi", {}) or {}
     return {
         item.get("wuxing", ""): item
-        for item in full.get("wuxing_states", []) or []
+        for item in full.get("states",{}).get("wuxing_states",[]) or []
         if isinstance(item, dict) and item.get("wuxing")
     }
 
@@ -243,8 +243,9 @@ def _op_contains(ctx):
     if field == "shen_sha":
         names = []
         full = ctx.chart.get("bazi", {}) or {}
+        pillars = full.get("pillars", {}) or {}
         for pillar in const["四柱"]:
-            for item in (full.get(pillar) or {}).get("shen_sha", []) or []:
+            for item in (pillars.get(pillar) or {}).get("shen_sha", []) or []:
                 names.append(item.get("name") or item.get("xing"))
     elif field == "ge_ju":
         zw = ctx.chart.get("ziwei", {}) or {}
@@ -266,7 +267,7 @@ def _op_min_count(ctx):
 
 def _op_relation(ctx):
     relation_kind, group = ctx.args[0], ctx.args[1]
-    guan_xi_items = (ctx.chart.get("bazi", {}) or {}).get("guan_xi", [])
+    guan_xi_items = (ctx.chart.get("bazi", {}) or {}).get("relations", {}).get("guan_xi", [])
     return 1 if any(
         item.get("relation_kind") == relation_kind and item.get("group") == group
         for item in guan_xi_items if isinstance(item, dict)
@@ -565,21 +566,21 @@ def _base_ctx_from_natal_chart(chart: dict) -> dict:
             {**step, "rooted": step.get("rooted", full_rooted.get((step.get("gan"), step.get("zhi")), False))}
             for step in chart_da_yun["steps"]
         ]
-    fu_yi = full.get("fu_yi") or {}
+    fu_yi = full.get("yong_shen_evidence", {}).get("fu_yi") or {}
     selected_yongshen = chart.get("_selected_yongshen")
     if not isinstance(selected_yongshen, dict):
         selected_yongshen = {}
     atomic = _atomic_facts(chart)
-    day_pillar = full.get("ri") or {}
+    day_pillar = full.get("pillars", {}).get("ri") or {}
     ctx = {
         "ten_god_states": _ten_god_states_from_natal_chart(chart),
         "element_states": _element_states_from_natal_chart(chart),
         "wuxing": {
             "count": fu_yi.get("wuxing_count", {}) or {},
         },
-        "fu_yi": full.get("fu_yi") or {},
-        "tiao_hou": full.get("tiao_hou") or {},
-        "ge_ju": full.get("ge_ju") or {},
+        "fu_yi": fu_yi,
+        "tiao_hou": full.get("yong_shen_evidence", {}).get("tiao_hou") or {},
+        "ge_ju": full.get("yong_shen_evidence", {}).get("ge_ju") or {},
         "selected_yongshen": selected_yongshen,
         "day_master_element": atomic.get("day_master_element", ""),
         "ri_gan": atomic.get("day_master_stem", "") or day_pillar.get("gan", ""),
@@ -610,6 +611,6 @@ def _target_lu_branches(chart: dict, tens: list[str]) -> set[str]:
     full = chart.get("bazi", {}) or {}
     return {
         item.get("zhi", "")
-        for item in full.get("lu_roots", []) or []
+        for item in full.get("relations", {}).get("lu_roots", []) or []
         if isinstance(item, dict) and item.get("shi_shen") in target
     }

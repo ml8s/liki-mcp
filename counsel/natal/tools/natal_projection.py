@@ -24,8 +24,16 @@ def load_contract() -> dict:
     return _CONTRACT
 
 
+def _walk_path(obj, dotted: str):
+    for part in dotted.split("."):
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(part)
+    return obj
+
+
 def _pillar_extras(full: dict, pillar: str) -> dict:
-    p = full.get(pillar, {}) or {}
+    p = (full.get("pillars", {}) or {}).get(pillar, {}) or {}
     extras = {}
     contract = load_contract()
     pillar_suffix = contract["柱字段后缀"]
@@ -44,12 +52,11 @@ def _project_bazi_facts(natal_chart: dict) -> dict:
     facts = {}
     for pillar in contract["四柱"]:
         facts.update(_pillar_extras(bazi, pillar))
-    for source_key, fact_key in contract["八字字段映射"]["full"].items():
-        if source_key in bazi:
-            facts[fact_key] = bazi[source_key]
-    for source_key, fact_key in contract["八字字段映射"]["chart"].items():
-        if source_key in bazi:
-            facts[fact_key] = bazi[source_key]
+    for section in ("full", "chart"):
+        for source_path, fact_key in contract["八字字段映射"][section].items():
+            value = _walk_path(bazi, source_path)
+            if value is not None:
+                facts[fact_key] = value
     return facts
 
 
