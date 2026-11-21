@@ -67,9 +67,9 @@ def create(
         method=method,
     )
     chart = chart_result["chart"]
-    method_context = chart.get("method")
+    method_context = chart.get("pai_pan_fang_fa") or chart.get("method")
     if not isinstance(method_context, dict):
-        raise ValueError("qimen chart lacks method context")
+        raise ValueError("qimen chart lacks pai_pan_fang_fa context")
 
     if effective_school == "jinhan_yujing":
         factors = project_jinhan_factors(chart)
