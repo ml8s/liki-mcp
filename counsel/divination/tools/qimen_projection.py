@@ -2,7 +2,6 @@
 
 from counsel.divination.tools.qimen_projection_common import (  # noqa: F401
     _hour_polarity,
-    _load_wuxing_relations,
     _palace_direction,
     _palace_domain,
     _palace_name,
@@ -37,6 +36,18 @@ def _door_ji_xiong(chart: dict, door: str) -> str:
 
 def _star_ji_xiong(chart: dict, star: str) -> str:
     return _ji_xiong_index(chart, "xing_ji_xiong", "xing").get(star, "")
+
+
+def _gong_relation_index(chart: dict) -> dict[tuple[str, str], str]:
+    """Index MingliGo's palace five-element relation matrix from the chart."""
+    rows = chart.get("gong_relations")
+    if not isinstance(rows, list):
+        raise ValueError("qimen chart lacks gong_relations")
+    return {
+        (row["from"], row["to"]): row["relation"]
+        for row in rows
+        if isinstance(row, dict) and row.get("from") and row.get("to")
+    }
 
 
 def _project_root_field(chart: dict, name: str, spec: dict):
@@ -116,22 +127,13 @@ def _project_stable_factors(source, chart: dict, spec: dict):
         ]
 
     if projection in {"spirit_star_relations", "spirit_spirit_relations"}:
-        palace_wuxing = {}
-        for item in chart.get("gong_wang_shuai", []):
-            if isinstance(item, dict) and _type_matches(item.get("gong"), "string") \
-                    and _type_matches(item.get("wuxing"), "string"):
-                palace_wuxing[item["gong"]] = item["wuxing"]
-        relations = _load_wuxing_relations()
+        relations = _gong_relation_index(chart)
         spirits = _spirit_items(source, chart)
 
         def relation(left_gong: str, right_gong: str) -> str:
-            left = palace_wuxing.get(left_gong)
-            right = palace_wuxing.get(right_gong)
-            if not left or not right:
-                raise ValueError(f"chart source lacks palace wuxing: {left_gong}/{right_gong}")
-            key = (left, right)
+            key = (left_gong, right_gong)
             if key not in relations:
-                raise ValueError(f"qimen wuxing relation missing: {left}/{right}")
+                raise ValueError(f"qimen gong relation missing: {left_gong}/{right_gong}")
             return relations[key]
 
         if projection == "spirit_star_relations":
@@ -271,10 +273,10 @@ def _project_stable_factors(source, chart: dict, spec: dict):
                 raise ValueError("chart source door invalid")
             doors.append((door, _palace_name(palace)))
         result = []
+        gong_relations = _gong_relation_index(chart)
         for left in _spirit_items(source, chart):
             for door, door_gong in doors:
-                key = (_palace_wuxing(chart, left["gong"]), _palace_wuxing(chart, door_gong))
-                relation = _load_wuxing_relations()[key]
+                relation = gong_relations[(left["gong"], door_gong)]
                 result.append({
                     "spirit": left["archetype"], "spirit_gong": left["gong"],
                     "door": door, "door_gong": door_gong,

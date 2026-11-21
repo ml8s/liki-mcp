@@ -15,10 +15,8 @@ import json
 from pathlib import Path
 
 CONTRACT_PATH = Path(__file__).with_name("qimen_projection_contract.json")
-WUXING_RELATIONS_PATH = Path(__file__).with_name("data") / "qimen_wuxing_relations.csv"
 HOUR_POLARITIES_PATH = Path(__file__).with_name("data") / "qimen_hour_polarities.csv"
 _CONTRACT = None
-_WUXING_RELATIONS = None
 _HOUR_POLARITIES = None
 
 
@@ -72,18 +70,6 @@ def _load_lookup(
     if len(result) != expected_count:
         raise ValueError(f"qimen {path.name} must contain {expected_count} rows")
     return result
-
-def _load_wuxing_relations() -> dict[tuple[str, str], str]:
-    global _WUXING_RELATIONS
-    if _WUXING_RELATIONS is None:
-        _WUXING_RELATIONS = _load_lookup(
-            WUXING_RELATIONS_PATH,
-            ("source", "target"),
-            "relation",
-            {"same", "generates", "controls", "generated_by", "controlled_by"},
-            25,
-        )
-    return _WUXING_RELATIONS
 
 def _load_hour_polarities() -> dict[str, str]:
     global _HOUR_POLARITIES
