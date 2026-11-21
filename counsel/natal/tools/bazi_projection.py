@@ -58,8 +58,9 @@ def build_atomic_facts(bazi: dict) -> dict:
     shi = pillars.get("shi") or {}
     chang_sheng = _chang_sheng_lookup(bazi)
     ge_ju = bazi.get("yong_shen_evidence",{}).get("ge_ju") or {}
-    guan_sha = bazi.get("structure",{}).get("guan_sha") or {}
-    cai_ku = bazi.get("structure",{}).get("cai_ku") or {}
+    conclusions = bazi.get("conclusions") or {}
+    guan_sha = conclusions.get("guan_sha") or {}
+    cai_ku = conclusions.get("cai_ku") or {}
     structure = bazi.get("structure") or {}
     return {
         "day_master_element": gan_wuxing.get(ri.get("gan") or "", ""),
