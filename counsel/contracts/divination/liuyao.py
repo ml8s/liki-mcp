@@ -170,24 +170,30 @@ class LiuyaoYongShenView(BaseModel):
 
 
 class LiuyaoChart(BaseModel):
-    """Structural Liuyao chart."""
+    """Structural Liuyao chart — 按命理域聚合."""
 
     model_config = ConfigDict(extra="forbid")
     gua_name: str = Field(description="本卦名称。")
     bian_gua: str | None = Field(default=None, description="变卦名称。")
-    palace: str = Field(description="卦宫。")
-    palace_wuxing: str = Field(description="卦宫五行。")
-    lines: Annotated[list[LiuyaoLine], Field(min_length=6, max_length=6, description="初爻到上爻。")]
-    bian_lines: Annotated[list[LiuyaoLine], Field(max_length=6, description="动爻变爻。")]
-    ri_gan: str = Field(description="日辰天干。")
-    ri_zhi: str = Field(description="日辰地支。")
-    yue_gan: str = Field(description="月建天干。")
-    yue_zhi: str = Field(description="月建地支。")
+    gong: str = Field(description="卦宫。")
+    gong_wuxing: str = Field(description="卦宫五行。")
+    liu_yao: Annotated[list[LiuyaoLine], Field(min_length=6, max_length=6, description="本卦六爻。")]
+    bian_yao: Annotated[list[LiuyaoLine], Field(max_length=6, description="变卦六爻。")]
+    ri_chen_gan: str = Field(description="日辰天干。")
+    ri_chen_zhi: str = Field(description="日辰地支。")
+    yue_jian_gan: str = Field(description="月建天干。")
+    yue_jian_zhi: str = Field(description="月建地支。")
     xun_kong: Annotated[list[str], Field(min_length=2, max_length=2, description="旬空地支。")]
-    patterns: list[LiuyaoPattern] = Field(default_factory=list, description="盘面格局。")
-    yong_shen: LiuyaoYongShenView = Field(description="最终用神状态。")
+    ge_ju_ceng: "LiuyaoGeJuCeng" = Field(description="格局层。")
+    yong_shen: LiuyaoYongShenView = Field(description="用神。")
+    yong_shen_ceng: "LiuyaoYongShenCeng" = Field(description="用神层。")
+    shi_qi: "LiuyaoShiQi" = Field(description="应期层。")
+    dong_yao_guan_xi: "LiuyaoDongYaoGuanXi" = Field(description="动爻关系。")
+    fu_shen_ceng: "LiuyaoFuShenCeng" = Field(description="伏神层。")
+    zhi_guan_xi: "LiuyaoZhiGuanXi" = Field(description="地支关系。")
+    mao_dun_xin_hao: "LiuyaoMaoDunXinHao" = Field(description="矛盾信号。")
+    mu_ku_liu_pai: LiuyaoTombSchool = Field(description="墓库流派。")
     gua_ci: LiuyaoGuaCi | None = Field(default=None, description="卦爻辞。")
-    analysis: "LiuyaoAnalysis" = Field(description="判断层确定性分析事实。")
 
 
 class LiuyaoHiddenLine(BaseModel):
@@ -422,26 +428,6 @@ class LiuyaoTombSchool(BaseModel):
     school: str = Field(description="墓库流派。")
 
 
-class LiuyaoAnalysis(BaseModel):
-    """Judgment-layer facts derived beyond the displayed chart."""
-
-    model_config = ConfigDict(extra="forbid")
-    dong_yao_relations: list[LiuyaoMovingRelation] = Field(
-        default_factory=list,
-        validation_alias=AliasChoices("dong_yao_relations", "moving_relations"),
-    )
-    hidden_lines: list[LiuyaoHiddenLine] = Field(default_factory=list)
-    branch_relation_facts: list[LiuyaoBranchRelationFact] = Field(default_factory=list)
-    day_clash_facts: list[LiuyaoDayClashFact] = Field(default_factory=list)
-    moving_transformations: list[LiuyaoMovingTransformation] = Field(default_factory=list)
-    san_he_candidates: list[LiuyaoSanHeCandidate] = Field(default_factory=list)
-    timing_candidates: list[LiuyaoAnalysisTimingCandidate] = Field(default_factory=list)
-    yong_shen_force_chain: LiuyaoForceChain | None = None
-    yong_shen_candidates: list[LiuyaoYongshenCandidate] = Field(default_factory=list)
-    conflicts: list[DivinationConflict] = Field(default_factory=list)
-    tomb_school: LiuyaoTombSchool
-    reference_only_facts: list[LiuyaoReferenceOnlyFact] = Field(default_factory=list)
-
 
 class LiuyaoPolicy(BaseModel):
     """Unified case, evidence, timing, and condition guardrails."""
@@ -608,3 +594,53 @@ TOOL_LIUYAO_ASK = ToolContract(
     output=LiuyaoAskOutput,
     annotations={"readOnlyHint": True, "idempotentHint": True},
 )
+
+
+class LiuyaoShiQi(BaseModel):
+    """应期层。"""
+    model_config = ConfigDict(extra="forbid")
+    candidates: list[LiuyaoAnalysisTimingCandidate] = Field(default_factory=list)
+
+
+class LiuyaoYongShenCeng(BaseModel):
+    """用神层。"""
+    model_config = ConfigDict(extra="forbid")
+    force_chain: LiuyaoForceChain | None = None
+    candidates: list[LiuyaoYongshenCandidate] = Field(default_factory=list)
+
+
+class LiuyaoGeJuCeng(BaseModel):
+    """格局层。"""
+    model_config = ConfigDict(extra="forbid")
+    patterns: list[LiuyaoPattern] = Field(default_factory=list)
+    san_he_candidates: list[LiuyaoSanHeCandidate] = Field(default_factory=list)
+
+
+class LiuyaoDongYaoGuanXi(BaseModel):
+    """动爻关系层。"""
+    model_config = ConfigDict(extra="forbid")
+    relations: list[LiuyaoMovingRelation] = Field(default_factory=list)
+    transformations: list[LiuyaoMovingTransformation] = Field(default_factory=list)
+
+
+class LiuyaoFuShenCeng(BaseModel):
+    """伏神层。"""
+    model_config = ConfigDict(extra="forbid")
+    hidden_lines: list[LiuyaoHiddenLine] = Field(default_factory=list)
+
+
+class LiuyaoZhiGuanXi(BaseModel):
+    """地支关系层。"""
+    model_config = ConfigDict(extra="forbid")
+    relations: list[LiuyaoBranchRelationFact] = Field(default_factory=list)
+    day_clashes: list[LiuyaoDayClashFact] = Field(default_factory=list)
+
+
+class LiuyaoMaoDunXinHao(BaseModel):
+    """矛盾信号层。"""
+    model_config = ConfigDict(extra="forbid")
+    signals: list[DivinationConflict] = Field(default_factory=list)
+
+
+
+LiuyaoChart.model_rebuild()

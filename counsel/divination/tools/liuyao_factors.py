@@ -44,7 +44,7 @@ def project_factors(
             "flags": dict(line.get("flags", {})),
         }
 
-    lines = [project_line(line) for line in chart.get("lines", [])]
+    lines = [project_line(line) for line in chart.get("liu_yao", [])]
     yong_position = yong_shen.get("position")
     yong_line = next(
         (item for item in lines if item.get("position") == yong_position),
@@ -80,7 +80,7 @@ def project_factors(
 
     patterns = [
         _with_id(item, f"pattern-{index + 1}")
-        for index, item in enumerate(chart.get("patterns", []))
+        for index, item in enumerate((chart.get("ge_ju_ceng") or {}).get("patterns", []))
     ]
     moving_relations = [
         _with_id(item, f"moving-relation-{item.get('position')}")
