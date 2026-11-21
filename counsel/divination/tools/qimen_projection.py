@@ -19,7 +19,7 @@ from counsel.divination.tools.qimen_specialized import project as project_specia
 
 def _ji_xiong_index(chart: dict, field: str, key: str) -> dict[str, str]:
     """Index MingliGo's inherent men/xing ji-xiong facts from the chart."""
-    rows = chart.get(field)
+    rows = (chart.get("jiu_gong_gu_you") or {}).get(field)
     if not isinstance(rows, list):
         raise ValueError(f"qimen chart lacks {field}")
     return {
@@ -39,7 +39,7 @@ def _star_ji_xiong(chart: dict, star: str) -> str:
 
 def _gong_relation_index(chart: dict) -> dict[tuple[str, str], str]:
     """Index MingliGo's palace five-element relation matrix from the chart."""
-    rows = chart.get("gong_relations")
+    rows = (chart.get("jiu_gong_gu_you") or {}).get("gong_relations")
     if not isinstance(rows, list):
         raise ValueError("qimen chart lacks gong_relations")
     return {
@@ -229,7 +229,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
                     "spirit": self_palace.get("shen"),
                     "door": self_palace.get("men"),
                     "wang_shuai": next((
-                        row.get("wang_shuai") for row in chart.get("gong_wang_shuai", [])
+                        row.get("wang_shuai") for row in (chart.get("jiu_gong_ben_pan") or {}).get("gong_wang_shuai", [])
                         if isinstance(row, dict) and row.get("gong") == gong
                     ), None),
                     "star": star,

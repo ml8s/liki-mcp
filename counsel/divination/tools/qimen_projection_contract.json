@@ -2,13 +2,13 @@
   "fields": {
     "scope": {
       "kind": "scalar",
-      "path": "method.scope",
+      "path": "pai_pan_fang_fa.scope",
       "type": "string",
       "required": true
     },
     "school": {
       "kind": "scalar",
-      "path": "method.school",
+      "path": "pai_pan_fang_fa.school",
       "type": "string",
       "required": true
     },
@@ -89,7 +89,7 @@
     },
     "day_stem_palace": {
       "kind": "object",
-      "path": "ri_gan_gong",
+      "path": "gan_luo_gong.ri_gan_gong",
       "required": true,
       "fields": {
         "palace": {
@@ -140,7 +140,7 @@
     },
     "hour_stem_palace": {
       "kind": "object",
-      "path": "shi_gan_gong",
+      "path": "gan_luo_gong.shi_gan_gong",
       "required": true,
       "fields": {
         "palace": {
@@ -192,13 +192,13 @@
     "shi_gan_domain": {
       "kind": "scalar",
       "projection": "gong_domain",
-      "path": "shi_gan_gong.palace",
+      "path": "gan_luo_gong.shi_gan_gong.palace",
       "type": "string",
       "required": true
     },
     "shi_gan_gong_wang_shuai": {
       "kind": "object",
-      "path": "shi_gan_gong.wang_shuai",
+      "path": "gan_luo_gong.shi_gan_gong.wang_shuai",
       "required": true,
       "fields": {
         "wuxing": {
@@ -220,7 +220,7 @@
     },
     "ri_shi_relation": {
       "kind": "object",
-      "path": "ri_shi_relation",
+      "path": "gan_luo_gong.ri_shi_relation",
       "required": true,
       "fields": {
         "zhu": {
@@ -254,7 +254,7 @@
     },
     "ge_ju": {
       "kind": "object_array",
-      "path": "ge_ju",
+      "path": "ge_ju.patterns",
       "required": true,
       "fields": {
         "name": {
@@ -277,7 +277,7 @@
     "gan_interactions": {
       "kind": "object_array",
       "projection": "gan_interactions",
-      "path": "gan_interaction",
+      "path": "ke_ying.gan_interaction",
       "required": true,
       "fields": {
         "name": {
@@ -320,7 +320,7 @@
     },
     "men_interactions": {
       "kind": "object_array",
-      "path": "men_interaction",
+      "path": "ke_ying.men_interaction",
       "required": true,
       "fields": {
         "name": {
@@ -342,7 +342,7 @@
     },
     "xing_interactions": {
       "kind": "object_array",
-      "path": "xing_interaction",
+      "path": "ke_ying.xing_interaction",
       "required": true,
       "fields": {
         "name": {
@@ -369,7 +369,7 @@
     },
     "xing_gong_wuxing": {
       "kind": "object_array",
-      "path": "xing_gong_wuxing",
+      "path": "ke_ying.xing_gong_wuxing",
       "required": true,
       "fields": {
         "star": {
@@ -401,13 +401,13 @@
     },
     "men_po": {
       "kind": "value_array",
-      "path": "men_po",
+      "path": "jiu_gong_ben_pan.men_po",
       "type": "string",
       "required": true
     },
     "men_zhi": {
       "kind": "value_array",
-      "path": "men_zhi",
+      "path": "jiu_gong_ben_pan.men_zhi",
       "type": "string",
       "required": true
     },
@@ -616,7 +616,7 @@
     },
     "kong_wang": {
       "kind": "object_array",
-      "path": "kong_wang_affected",
+      "path": "shen_sha.kong_wang_affected",
       "required": true,
       "fields": {
         "symbol": {
@@ -643,7 +643,7 @@
     },
     "ma_xing": {
       "kind": "object_array",
-      "path": "ma_xing_affected",
+      "path": "shen_sha.ma_xing_affected",
       "required": true,
       "fields": {
         "symbol": {
@@ -670,7 +670,7 @@
     },
     "gong_wang_shuai": {
       "kind": "object_array",
-      "path": "gong_wang_shuai",
+      "path": "jiu_gong_ben_pan.gong_wang_shuai",
       "required": true,
       "fields": {
         "gong": {
@@ -828,13 +828,13 @@
     },
     "zhi_fu_xing_gong": {
       "kind": "scalar",
-      "path": "zhi_fu_xing_gong",
+      "path": "fu_shi.zhi_fu_xing_gong",
       "type": "string",
       "required": true
     },
     "zhi_shi_men_gong": {
       "kind": "scalar",
-      "path": "zhi_shi_men_gong",
+      "path": "fu_shi.zhi_shi_men_gong",
       "type": "string",
       "required": true
     },
@@ -884,7 +884,7 @@
     "lost_facts": {
       "kind": "object_array",
       "projection": "lost_facts",
-      "path": "special_facts.lost_facts",
+      "path": "zhuan_zhan.lost_facts",
       "required": true,
       "fields": {
         "gong": {
@@ -920,7 +920,7 @@
     "geng_ge": {
       "kind": "object_array",
       "projection": "geng_ge",
-      "path": "special_facts.geng_ge",
+      "path": "zhuan_zhan.geng_ge",
       "required": true,
       "fields": {
         "level": {
@@ -955,21 +955,21 @@
     "geng_ge_levels": {
       "kind": "value_array",
       "projection": "geng_ge_levels",
-      "path": "special_facts.geng_ge",
+      "path": "zhuan_zhan.geng_ge",
       "type": "string",
       "required": true
     },
     "geng_ge_status": {
       "kind": "scalar",
       "projection": "geng_ge_status",
-      "path": "special_facts.geng_ge",
+      "path": "zhuan_zhan.geng_ge",
       "type": "string",
       "required": true
     },
     "thief_facts": {
       "kind": "object_array",
       "projection": "thief_facts",
-      "path": "special_facts.thief_facts",
+      "path": "zhuan_zhan.thief_facts",
       "required": true,
       "fields": {
         "role": {
@@ -1023,7 +1023,7 @@
     "tianwang_facts": {
       "kind": "object_array",
       "projection": "tianwang_facts",
-      "path": "special_facts.tianwang_facts",
+      "path": "zhuan_zhan.tianwang_facts",
       "required": true,
       "fields": {
         "kind": {

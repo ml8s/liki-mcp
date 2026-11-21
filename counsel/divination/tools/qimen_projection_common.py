@@ -3,7 +3,7 @@
 本层把 MingliGo `qimen.chart` 的盘面事实投影为稳定字段。
 
 命理领域事实（宫位方位/人物/高低/内外盘、门星吉凶与宜事）由 MingliGo 权威持有，
-随 chart 的 `gong_profiles`/`men_ji_xiong`/`xing_ji_xiong` 输出；本层只读，不再自带表。
+随 chart 的 `jiu_gong_gu_you.gong_profiles`/`men_ji_xiong`/`xing_ji_xiong` 输出；本层只读，不再自带表。
 
 仍在本层持有的表：
 - 时干阴阳 / 五行生克：MingliGo 未作为字段输出（ganzhi 提供函数），此处保留查表。
@@ -238,7 +238,7 @@ def _gong_profile_index(chart: dict) -> dict[str, dict]:
     These are classical fixed attributes — MingliGo owns them as domain facts;
     counsel only reads them from the chart output.
     """
-    profiles = chart.get("gong_profiles")
+    profiles = (chart.get("jiu_gong_gu_you") or {}).get("gong_profiles")
     if not isinstance(profiles, list):
         raise ValueError("qimen chart lacks gong_profiles")
     index = {}
