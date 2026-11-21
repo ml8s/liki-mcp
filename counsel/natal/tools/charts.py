@@ -59,8 +59,9 @@ def current_years(timezone: str) -> tuple[int, int]:
 
     bazi_item = bazi_items[0]
     ziwei_item = ziwei_items[0]
-    bazi_year = ((bazi_item.get("nian_jie") or {}).get("lichun_year")
-                 or bazi_item.get("year"))
+    bazi_lifa = bazi_item.get("li_fa_jie") or {}
+    bazi_year = ((bazi_lifa.get("nian_jie") or {}).get("lichun_year")
+                 or bazi_lifa.get("year"))
     if not bazi_year:
         raise ValueError("bazi_liupan 返回缺少 nian_jie.lichun_year")
     lunar_year = (ziwei_item.get("nian_jie") or {}).get("lunar_year")

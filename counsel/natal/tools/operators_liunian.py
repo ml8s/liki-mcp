@@ -300,8 +300,8 @@ def _liu_op(op: str, args, gender: str, chart: dict, ctx=None):
     common = dict(
         op=op, args=args, base=base, gender=gender, chart=chart, ctx=ctx,
         current_year=ctx.get("year", 0), const=const,
-        ln=ln, nz=ln.get("zhi", ""),
-        ss_year=ln.get("shi_shen", ""),
+        ln=ln, nz=(ln.get("liu_qi") or {}).get("zhi", ""),
+        ss_year=(ln.get("liu_qi") or {}).get("shi_shen", ""),
         star_keys=_target_stars(target, gender, const), target=target,
     )
     handler = _LIU_OP_HANDLERS.get(op)
@@ -360,7 +360,7 @@ def _source_value(src: str, ctx: dict, part: str) -> str:
     source = spec.get("源", "")
     if source == "流年":
         ln = ctx.get("liunian", {})
-        gan, zhi = ln.get("gan", ""), ln.get("zhi", "")
+        gan, zhi = (ln.get("liu_qi") or {}).get("gan", ""), (ln.get("liu_qi") or {}).get("zhi", "")
     elif source == "大运":
         gz = _current_dayun_gz(ctx)
         gan, zhi = gz[:1], gz[1:]
