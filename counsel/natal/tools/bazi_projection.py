@@ -23,13 +23,13 @@ def _main_hidden_ten_god(pillar: dict) -> str:
 def _chang_sheng_lookup(bazi: dict) -> dict[str, str]:
     return {
         item.get("index") or "": item.get("stage") or item.get("name") or ""
-        for item in bazi.get("structure",{}).get("chang_sheng") or []
+        for item in bazi.get("chang_sheng_view",{}).get("chang_sheng") or []
     }
 
 
 def _pillar_punishments(bazi: dict) -> dict[str, bool]:
     result = {"nian": False, "yue": False, "ri": False, "shi": False}
-    for relation in bazi.get("relations",{}).get("guan_xi") or []:
+    for relation in bazi.get("guan_xi",{}).get("guan_xi") or []:
         if relation.get("relation_kind") != "liu_xing":
             continue
         for member in relation.get("members") or []:
@@ -57,11 +57,10 @@ def build_atomic_facts(bazi: dict) -> dict:
     yue = pillars.get("yue") or {}
     shi = pillars.get("shi") or {}
     chang_sheng = _chang_sheng_lookup(bazi)
-    ge_ju = bazi.get("yong_shen_evidence",{}).get("ge_ju") or {}
+    ge_ju = bazi.get("yong_shen_qu_fa",{}).get("ge_ju") or {}
     conclusions = bazi.get("conclusions") or {}
     guan_sha = conclusions.get("guan_sha") or {}
     cai_ku = conclusions.get("cai_ku") or {}
-    structure = bazi.get("structure") or {}
     return {
         "day_master_element": gan_wuxing.get(ri.get("gan") or "", ""),
         "day_master_stem": ri.get("gan") or "",
@@ -75,7 +74,7 @@ def build_atomic_facts(bazi: dict) -> dict:
         "officer_killing_cleaned": bool(guan_sha.get("qu_qing")),
         "wealth_tomb_present": bool(cai_ku.get("xian")),
         "wealth_star_in_tomb": bool(cai_ku.get("xing_ru_ku")),
-        "spouse_palace_state": _required(structure, "spouse_palace_state"),
-        "day_branch_type": _required(structure, "day_branch_type"),
+        "spouse_palace_state": _required(bazi, "pei_ou_gong"),
+        "day_branch_type": _required(bazi, "ri_zhi_xiang"),
         "year_officer_killing": _stem_ten_god(nian) in {"正官", "七杀"},
     }
