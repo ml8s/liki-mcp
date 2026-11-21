@@ -39,34 +39,11 @@ def _pillar_punishments(bazi: dict) -> dict[str, bool]:
     return result
 
 
-def _spouse_palace_state(bazi: dict) -> str:
-    groups = [
-        ("冲", "liu_chong"),
-        ("合", "zhi_liu_he"),
-        ("刑", "liu_xing"),
-        ("害", "liu_hai"),
-    ]
-    for state, kind in groups:
-        for relation in bazi.get("relations",{}).get("guan_xi") or []:
-            if relation.get("relation_kind") != kind:
-                continue
-            if any(member.get("pillar") == "ri" for member in relation.get("members") or []):
-                return state
-    return "静"
-
-
-def _day_branch_type(bazi: dict) -> str:
-    names = {
-        item.get("name") or item.get("xing") or ""
-        for item in (bazi.get("pillars",{}).get("ri") or {}).get("shen_sha") or []
-    }
-    if "桃花" in names:
-        return "桃花"
-    if "驿马" in names:
-        return "驿马"
-    if (bazi.get("pillars",{}).get("ri") or {}).get("zhi") in {"辰", "戌", "丑", "未"}:
-        return "墓库"
-    return "无"
+def _required(structure: dict, key: str) -> str:
+    value = structure.get(key)
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"mingligo bazi.chart 缺少 structure.{key}（应由引擎产出，契约不允许本地重算）")
+    return value
 
 
 def build_atomic_facts(bazi: dict) -> dict:
@@ -97,7 +74,7 @@ def build_atomic_facts(bazi: dict) -> dict:
         "officer_killing_cleaned": bool(guan_sha.get("qu_qing")),
         "wealth_tomb_present": bool(cai_ku.get("xian")),
         "wealth_star_in_tomb": bool(cai_ku.get("xing_ru_ku")),
-        "spouse_palace_state": structure.get("spouse_palace_state") or _spouse_palace_state(bazi),
-        "day_branch_type": structure.get("day_branch_type") or _day_branch_type(bazi),
+        "spouse_palace_state": _required(structure, "spouse_palace_state"),
+        "day_branch_type": _required(structure, "day_branch_type"),
         "year_officer_killing": _stem_ten_god(nian) in {"正官", "七杀"},
     }
