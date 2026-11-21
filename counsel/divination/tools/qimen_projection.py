@@ -6,7 +6,6 @@ from counsel.divination.tools.qimen_projection_common import (  # noqa: F401
     _palace_domain,
     _palace_name,
     _palace_range,
-    _palace_wuxing,
     _project_fields,
     _project_source,
     _read_path,

@@ -276,14 +276,6 @@ def _palace_direction(chart: dict, gong: str) -> str:
 def _palace_person(chart: dict, gong: str) -> str:
     return _gong_profile(chart, gong).get("person", "")
 
-def _palace_wuxing(chart: dict, gong: str) -> str:
-    for item in chart.get("gong_wang_shuai", []):
-        if isinstance(item, dict) and item.get("gong") == gong:
-            wuxing = item.get("wuxing")
-            if _type_matches(wuxing, "string"):
-                return wuxing
-    raise ValueError(f"chart source lacks palace wuxing: {gong}")
-
 def _hour_polarity(chart: dict) -> str:
     natal_chart = chart.get("pan")
     stem = natal_chart.get("shi_gan") if isinstance(natal_chart, dict) else None
