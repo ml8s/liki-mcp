@@ -200,7 +200,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
         source_palaces = chart.get("pan", {}).get("gong_wei", [])
         star_states = {
             row.get("xing"): row.get("traditional_label")
-            for row in chart.get("xing_gong_wu_xing", [])
+            for row in chart.get("xing_gong_wuxing", [])
             if isinstance(row, dict)
         }
         result = []

@@ -123,7 +123,7 @@ def enrich_facts(chart: dict, policy: dict) -> dict:
         day_master_element = (chart.get("ri") or {}).get("gan_wuxing", "")
 
     elements: list[dict] = []
-    for item in chart.get("element_states") or []:
+    for item in chart.get("wuxing_states") or []:
         if not isinstance(item, dict):
             continue
         wuxing = item.get("wuxing", "")
@@ -152,7 +152,7 @@ def enrich_facts(chart: dict, policy: dict) -> dict:
         "ge_ju": ge_ju,
         "atomic_facts": atomic,
         "element_states": elements,
-        "ten_god_states": [item for item in (chart.get("ten_god_states") or []) if isinstance(item, dict)],
+        "ten_god_states": [item for item in (chart.get("shi_shen_states") or []) if isinstance(item, dict)],
         "wuxing_count": counts,
         "month_zhi": month_zhi,
         "day_master_stem": day_master_stem,

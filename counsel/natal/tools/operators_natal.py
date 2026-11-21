@@ -24,7 +24,7 @@ def _ten_god_states_from_natal_chart(chart: dict) -> dict:
     full = chart.get("bazi", {}) or {}
     return {
         item.get("shi_shen", ""): item
-        for item in full.get("ten_god_states", []) or []
+        for item in full.get("shi_shen_states", []) or []
         if isinstance(item, dict) and item.get("shi_shen")
     }
 
@@ -60,7 +60,7 @@ def _element_states_from_natal_chart(chart: dict) -> dict:
     full = chart.get("bazi", {}) or {}
     return {
         item.get("wuxing", ""): item
-        for item in full.get("element_states", []) or []
+        for item in full.get("wuxing_states", []) or []
         if isinstance(item, dict) and item.get("wuxing")
     }
 

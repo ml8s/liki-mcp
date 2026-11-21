@@ -89,7 +89,7 @@
     },
     "day_stem_palace": {
       "kind": "object",
-      "path": "day_stem_palace",
+      "path": "ri_gan_gong",
       "required": true,
       "fields": {
         "palace": {
@@ -140,7 +140,7 @@
     },
     "hour_stem_palace": {
       "kind": "object",
-      "path": "hour_stem_palace",
+      "path": "shi_gan_gong",
       "required": true,
       "fields": {
         "palace": {
@@ -192,13 +192,13 @@
     "shi_gan_domain": {
       "kind": "scalar",
       "projection": "gong_domain",
-      "path": "hour_stem_palace.palace",
+      "path": "shi_gan_gong.palace",
       "type": "string",
       "required": true
     },
     "shi_gan_gong_wang_shuai": {
       "kind": "object",
-      "path": "hour_stem_palace.wang_shuai",
+      "path": "shi_gan_gong.wang_shuai",
       "required": true,
       "fields": {
         "wuxing": {
@@ -369,7 +369,7 @@
     },
     "xing_gong_wuxing": {
       "kind": "object_array",
-      "path": "xing_gong_wu_xing",
+      "path": "xing_gong_wuxing",
       "required": true,
       "fields": {
         "star": {
