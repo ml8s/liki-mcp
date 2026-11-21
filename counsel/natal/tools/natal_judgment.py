@@ -36,7 +36,7 @@ def _build_natal_chart(subject: dict) -> dict:
             "subject": subject,
             "bazi": bazi,
             "ziwei": ziwei,
-            "ziwei_daxian": (ziwei.get("cycles") or {}).get("da_xian"),
+            "ziwei_daxian": (ziwei.get("da_xian") or {}).get("da_xian"),
         }
     )
     validate_natal_chart(natal_chart, action="internal factor snapshot")

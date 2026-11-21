@@ -249,7 +249,7 @@ def _op_contains(ctx):
                 names.append(item.get("name") or item.get("xing"))
     elif field == "ge_ju":
         zw = ctx.chart.get("ziwei", {}) or {}
-        names = [item.get("name") for item in (zw.get("ge_ju", []) or []) if item.get("name")]
+        names = [item.get("name") for item in ((zw.get("ge_ju") or {}).get("candidates", []) or []) if item.get("name")]
     else:
         items = _path_get(ctx.base, ctx.chart, field) or []
         names = [item.get("name") or item.get("xing") for item in items] if isinstance(items, list) else []
