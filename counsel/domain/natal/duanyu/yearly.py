@@ -25,7 +25,7 @@ def batch_liunian_data(natal_chart: dict, start: int, count: int) -> dict[int, d
     subject = natal_chart.get("subject") or {}
     bazi = natal_chart.get("bazi") or {}
     ziwei = natal_chart.get("ziwei") or {}
-    fetch_bazi = "ri" in bazi
+    fetch_bazi = bool((bazi.get("pillars") or {}).get("ri") or bazi.get("ri"))
     fetch_ziwei = bool(ziwei)
     years = {}
     year_range = range(start, start + count)

@@ -1,28 +1,10 @@
 {
   "servers": {
-    "engine": {
-      "tools": [
-        "bazhai_chart",
-        "bazhai_layout",
-        "bazi_bond",
-        "bazi_chart",
-        "bazi_liupan",
-        "city_info",
-        "huangli_days",
-        "liuyao_chart",
-        "liuyao_qigua",
-        "qimen_chart",
-        "subject_candidates",
-        "time_now",
-        "xuankong_chart",
-        "xuankong_liunian",
-        "ziwei_bond",
-        "ziwei_chart",
-        "ziwei_liupan"
-      ]
-    },
     "counsel": {
       "tools": [
+        "city_info",
+        "subject_candidates",
+        "time_now",
         "bazi_yongshen",
         "natal_query",
         "natal_liunian_query",

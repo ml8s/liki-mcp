@@ -238,9 +238,9 @@ def _gong_profile_index(chart: dict) -> dict[str, dict]:
     These are classical fixed attributes — MingliGo owns them as domain facts;
     counsel only reads them from the chart output.
     """
-    profiles = (chart.get("jiu_gong_gu_you") or {}).get("gong_profiles")
+    profiles = (chart.get("jiu_gong_gu_you") or {}).get("gong_xiang_yi")
     if not isinstance(profiles, list):
-        raise ValueError("qimen chart lacks gong_profiles")
+        raise ValueError("qimen chart lacks gong_xiang_yi")
     index = {}
     for item in profiles:
         if isinstance(item, dict) and item.get("gong"):
@@ -277,7 +277,7 @@ def _palace_person(chart: dict, gong: str) -> str:
     return _gong_profile(chart, gong).get("person", "")
 
 def _hour_polarity(chart: dict) -> str:
-    natal_chart = chart.get("pan")
+    natal_chart = chart.get("jiu_gong_pan")
     stem = natal_chart.get("shi_gan") if isinstance(natal_chart, dict) else None
     if not _type_matches(stem, "string"):
         raise ValueError("qimen chart lacks shi_gan")
@@ -287,7 +287,7 @@ def _hour_polarity(chart: dict) -> str:
     return polarity
 
 def _palace(chart: dict, gong: str) -> dict:
-    natal_chart = chart.get("pan", {})
+    natal_chart = chart.get("jiu_gong_pan", {})
     for row in natal_chart.get("gong_wei", []) if isinstance(natal_chart, dict) else []:
         if isinstance(row, dict) and _palace_name(row) == gong:
             return row

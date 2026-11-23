@@ -85,12 +85,20 @@ def _make_app():
                     timeout=timeout,
                 )
 
-            await anyio.to_thread.run_sync(discover_mingligo)
-        except (OSError, TimeoutError, ValueError, mingligo_client.MCPError):
+            info = await anyio.to_thread.run_sync(discover_mingligo)
+        except (OSError, TimeoutError, ValueError, mingligo_client.MingligoAPIError):
             return JSONResponse(
                 {
                     "status": "unavailable",
                     "reason": "mingligo_dependency_unreachable",
+                },
+                status_code=503,
+            )
+        if not info.get("ready", False):
+            return JSONResponse(
+                {
+                    "status": "unavailable",
+                    "reason": "mingligo_dependency_not_ready",
                 },
                 status_code=503,
             )
@@ -133,10 +141,10 @@ def _make_app():
 
     @asynccontextmanager
     async def lifespan(_app):
-        if not os.environ.get("MINGLIGO_MCP_URL", "").strip():
+        if not os.environ.get("MINGLIGO_API_URL", "").strip():
             raise RuntimeError(
-                "MINGLIGO_MCP_URL is required "
-                "(MingliGo MCP endpoint, e.g. http://127.0.0.1:8081/mcp)"
+                "MINGLIGO_API_URL is required "
+                "(MingliGo API endpoint, e.g. http://127.0.0.1:18082)"
             )
         await anyio.to_thread.run_sync(_prewarm_caches)
         async with root_app.router.lifespan_context(root_app):

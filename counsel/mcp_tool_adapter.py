@@ -19,7 +19,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError, create_model
 
-from counsel.mingligo_client import MCPError as MingligoMCPError
+from counsel.mingligo_client import MingligoAPIError
 from counsel.metrics import observe_tool_request
 from counsel.natal.tools.errors import LikiToolError
 
@@ -153,7 +153,7 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
                 result = await anyio.to_thread.run_sync(lambda: invoke(**arguments))
             except (ValueError, LikiToolError) as exc:
                 raise ToolError(f"tool_failed: {exc}") from exc
-            except MingligoMCPError as exc:
+            except MingligoAPIError as exc:
                 raise ToolError(f"mingligo_dependency_failed: {exc}") from exc
             if output is not None:
                 try:

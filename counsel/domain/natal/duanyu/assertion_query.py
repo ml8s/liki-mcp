@@ -144,8 +144,8 @@ def query(
                 "fu_yi": bazi["yong_shen_qu_fa"]["fu_yi"],
                 "tiao_hou": bazi["yong_shen_qu_fa"]["tiao_hou"],
                 "ge_ju": bazi["yong_shen_qu_fa"]["ge_ju"],
-                "element_states": bazi["wang_shuai"]["wuxing_states"],
-                "ten_god_states": bazi["wang_shuai"]["shi_shen_states"],
+                "element_states": bazi["wang_shuai"]["wuxing"],
+                "ten_god_states": bazi["wang_shuai"]["shi_shen"],
             }
         )
     if resolved_current_year:

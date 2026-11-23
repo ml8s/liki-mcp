@@ -16,7 +16,7 @@ def test_expose_contract_is_the_single_source():
     contract = json.loads(EXPOSE_CONFIG_PATH.read_text(encoding="utf-8"))["expose"]
     exposed = load_config().exposed_tools
 
-    assert set(contract) == {"engine", "counsel"}
+    assert set(contract) == {"counsel"}
     assert exposed == {
         name: server
         for server, tools in contract.items()

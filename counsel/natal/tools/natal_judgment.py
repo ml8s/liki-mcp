@@ -36,7 +36,7 @@ def _build_natal_chart(subject: dict) -> dict:
             "subject": subject,
             "bazi": bazi,
             "ziwei": ziwei,
-            "ziwei_daxian": (ziwei.get("da_xian") or {}).get("da_xian"),
+            "ziwei_daxian": ziwei.get("da_xian"),
         }
     )
     validate_natal_chart(natal_chart, action="internal factor snapshot")
@@ -47,7 +47,7 @@ def bazi_yongshen(subject: dict) -> dict:
     """Resolve subject -> Bazi chart -> unique yongshen decision."""
     subject = _validate_subject(subject, "subject")
     bazi = _bazi_chart(subject)
-    if "ri" not in bazi:
+    if not (bazi.get("pillars") or {}).get("ri"):
         raise ValueError("bazi.chart returned an invalid Bazi chart")
     return published_yongshen(resolve_yongshen(bazi))
 

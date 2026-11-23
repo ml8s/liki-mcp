@@ -3,15 +3,11 @@
 }
 
 :8080 {
-	handle_path /engine/* {
-		reverse_proxy mingligo-mcp:8081
+	handle /mingligo/api/* {
+		reverse_proxy mingligo-api:18082
 	}
 
-	handle_path /counsel/* {
-		reverse_proxy liki-mcp:8087
-	}
-
-	handle /mcp* {
+	handle /mcp /mcp/* {
 		reverse_proxy liki-mcp:8087
 	}
 

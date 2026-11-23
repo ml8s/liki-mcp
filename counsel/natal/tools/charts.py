@@ -1,8 +1,10 @@
 """Counsel 内部使用的 MingliGo 排盘 RPC helper。"""
 
-from counsel.mingligo_client import MCPError, call
+from counsel.mingligo_client import MingligoAPIError, call
 
-RPCError = MCPError
+# Domain code historically used this name; the transport is REST.
+RPCError = MingligoAPIError
+
 MAX_LIUNIAN_BATCH = 50
 
 def _bazi_chart(subject: dict) -> dict:
@@ -59,9 +61,9 @@ def current_years(timezone: str) -> tuple[int, int]:
 
     bazi_item = bazi_items[0]
     ziwei_item = ziwei_items[0]
-    bazi_lifa = bazi_item.get("li_fa_jie") or {}
-    bazi_year = ((bazi_lifa.get("nian_jie") or {}).get("lichun_year")
-                 or bazi_lifa.get("year"))
+    bazi_jie = bazi_item.get("jie_xian") or {}
+    bazi_year = ((bazi_jie.get("nian_jie") or {}).get("lichun_year")
+                 or (bazi_item.get("gong_li") or {}).get("year"))
     if not bazi_year:
         raise ValueError("bazi_liupan 返回缺少 nian_jie.lichun_year")
     lunar_year = (ziwei_item.get("nian_jie") or {}).get("lunar_year")
@@ -109,9 +111,10 @@ def _liunian_range_items(tool: str, result: object, count: int) -> list[dict]:
         raise RPCError(f"{tool}: MingliGo response expected {count} items, got {actual}")
     if any(not isinstance(item, dict) for item in items):
         raise RPCError(f"{tool}: MingliGo response items must be objects")
-    required = {"gan", "zhi"} if tool == "bazi_liupan" else {"zhi"}
     for index, item in enumerate(items):
-        if any(not item.get(field) for field in required):
-            missing = sorted(field for field in required if not item.get(field))
-            raise RPCError(f"{tool}: MingliGo item {index} missing {missing}")
+        liu_qi = item.get("liu_qi") or {}
+        required = ("gan", "zhi") if tool == "bazi_liupan" else ("zhi",)
+        missing = [field for field in required if not liu_qi.get(field)]
+        if missing:
+            raise RPCError(f"{tool}: MingliGo item {index} missing liu_qi.{missing}")
     return items

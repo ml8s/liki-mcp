@@ -7,10 +7,11 @@ The schemas a client sees come from the MCP server's `tools/list` response.
 """
 
 from counsel.contracts.divination import DIVINATION_TOOLS
+from counsel.contracts.input_helpers import INPUT_HELPER_TOOLS
 from counsel.contracts.naming import NAMING_TOOLS
 from counsel.contracts.natal import NATAL_TOOLS
 
-COUNSEL_TOOLS = NATAL_TOOLS + NAMING_TOOLS + DIVINATION_TOOLS
+COUNSEL_TOOLS = [*INPUT_HELPER_TOOLS, *NATAL_TOOLS, *NAMING_TOOLS, *DIVINATION_TOOLS]
 
 #: Counsel tool groups share their name with the skill package that documents them.
 TOOL_GROUPS = {
@@ -18,8 +19,6 @@ TOOL_GROUPS = {
     "naming": NAMING_TOOLS,
     "divination": DIVINATION_TOOLS,
 }
-
-
 
 
 __all__ = [

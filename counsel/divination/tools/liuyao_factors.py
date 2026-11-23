@@ -31,8 +31,8 @@ def project_factors(
 
     def project_line(line: dict) -> dict:
         return {
-            "position": line.get("position"),
-            "yao_value": line.get("yao_value"),
+            "position": line.get("yao_wei", line.get("position")),
+            "yao_value": line.get("yao_zhi", line.get("yao_value")),
             "gan_zhi": line.get("gan_zhi", ""),
             "wuxing": line.get("wuxing"),
             "liu_qin": line.get("liu_qin"),
@@ -40,12 +40,12 @@ def project_factors(
             "shi_ying": line.get("shi_ying", ""),
             "chang_sheng_yue": line.get("chang_sheng_yue"),
             "wang_shuai": line.get("wang_shuai"),
-            "ri_chen_relations": line.get("ri_chen_relations"),
-            "flags": dict(line.get("flags", {})),
+            "ri_chen_relations": line.get("ri_chen_guan_xi", line.get("ri_chen_relations")),
+            "flags": dict(line.get("xiang", line.get("flags", {}))),
         }
 
     lines = [project_line(line) for line in chart.get("liu_yao", [])]
-    yong_position = yong_shen.get("position")
+    yong_position = yong_shen.get("yao_wei", yong_shen.get("position"))
     yong_line = next(
         (item for item in lines if item.get("position") == yong_position),
         None,
@@ -80,7 +80,7 @@ def project_factors(
 
     patterns = [
         _with_id(item, f"pattern-{index + 1}")
-        for index, item in enumerate((chart.get("ge_ju_ceng") or {}).get("patterns", []))
+        for index, item in enumerate((chart.get("ge_ju") or {}).get("ge_ju_ming_xi", []))
     ]
     moving_relations = [
         _with_id(item, f"moving-relation-{item.get('position')}")
@@ -182,10 +182,11 @@ def project_factors(
         else:
             reference_only_facts.append({**fact, "reason": "无目标关联；仅作结构参考"})
 
+    ben_gua = chart.get("ben_gua") or {}
     reference.append({
         "id": "hexagram-name",
-        "source_ref": "chart.gua_name",
-        "fact": {"gua_name": chart.get("gua_name")},
+        "source_ref": "chart.ben_gua.gua_ming",
+        "fact": {"gua_name": ben_gua.get("gua_ming", "")},
         "conclusion_scope": "reference_not_primary_judgment",
     })
     for line in lines:
@@ -197,15 +198,14 @@ def project_factors(
         })
     gua_ci = chart.get("gua_ci")
     if gua_ci:
-        gua_ci = {
-            "name": gua_ci.get("name", ""),
-            "text": gua_ci.get("text", ""),
-            "yao_ci": gua_ci.get("yao_ci", []),
-        }
         reference.append({
             "id": "gua-ci",
             "source_ref": "chart.gua_ci",
-            "fact": gua_ci,
+            "fact": {
+                "gua_ming": gua_ci.get("gua_ming", ""),
+                "gua_ci": gua_ci.get("gua_ci", ""),
+                "yao_ci": gua_ci.get("yao_ci", []),
+            },
             "conclusion_scope": "reference_not_primary_judgment",
         })
 
@@ -234,7 +234,7 @@ def project_factors(
         "timing_candidates": analysis.get("timing_candidates", []),
         "yong_shen_force_chain": yong_shen_force_chain,
         "yong_shen_candidates": [
-            _with_id(item, f"yongshen-candidate-{item.get('position')}")
+            _with_id(item, f"yongshen-candidate-{item.get('yao_wei', item.get('position'))}")
             for item in analysis.get("yong_shen_candidates", [])
         ],
         "conflicts": conflicts,

@@ -82,9 +82,11 @@ def create(
         special = query(rule, factors) if rule is not None else None
         from counsel.divination.tools.qimen_judgment import evaluate as evaluate_judgments
         judgments = evaluate_judgments(factors)
+    method_scope = method_context.get("fan_chou", method_context.get("scope"))
+    method_school = method_context.get("liu_pai", method_context.get("school"))
     if (
-        method_context.get("scope") != factors.get("scope")
-        or method_context.get("school") != factors.get("school")
+        method_scope != factors.get("scope")
+        or method_school != factors.get("school")
     ):
         raise ValueError("qimen method context does not match factors")
 

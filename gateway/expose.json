@@ -1,24 +1,9 @@
 {
   "expose": {
-    "engine": [
-      "time_now",
-      "subject_candidates",
-      "city_info",
-      "huangli_days",
-      "liuyao_qigua",
-      "liuyao_chart",
-      "bazi_chart",
-      "ziwei_chart",
-      "bazi_liupan",
-      "ziwei_liupan",
-      "bazi_bond",
-      "ziwei_bond",
-      "bazhai_chart",
-      "bazhai_layout",
-      "xuankong_chart",
-      "xuankong_liunian"
-    ],
     "counsel": [
+      "time_now",
+      "city_info",
+      "subject_candidates",
       "bazi_yongshen",
       "natal_query",
       "natal_liunian_query",

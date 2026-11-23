@@ -29,15 +29,15 @@ def factors(
     analysis = {
         "dong_yao_relations": (chart.get("dong_yao_guan_xi") or {}).get("relations", []),
         "moving_transformations": (chart.get("dong_yao_guan_xi") or {}).get("transformations", []),
-        "hidden_lines": (chart.get("fu_shen_ceng") or {}).get("hidden_lines", []),
-        "branch_relation_facts": (chart.get("zhi_guan_xi") or {}).get("relations", []),
+        "hidden_lines": (chart.get("fu_shen") or {}).get("fu_shen_biao", []),
+        "branch_relation_facts": (chart.get("zhi_guan_xi") or {}).get("guan_xi", []),
         "day_clash_facts": (chart.get("zhi_guan_xi") or {}).get("day_clashes", []),
-        "san_he_candidates": (chart.get("ge_ju_ceng") or {}).get("san_he_candidates", []),
+        "san_he_candidates": (chart.get("ge_ju") or {}).get("san_he_candidates", []),
         "timing_candidates": (chart.get("shi_qi") or {}).get("candidates", []),
-        "yong_shen_force_chain": (chart.get("yong_shen_ceng") or {}).get("force_chain"),
-        "yong_shen_candidates": (chart.get("yong_shen_ceng") or {}).get("candidates", []),
+        "yong_shen_force_chain": (chart.get("yong_shen") or {}).get("liang_chain"),
+        "yong_shen_candidates": (chart.get("yong_shen") or {}).get("candidates", []),
         "conflicts": (chart.get("mao_dun_xin_hao") or {}).get("signals", []),
-        "tomb_school": chart.get("mu_ku_liu_pai"),
+        "tomb_school": (chart.get("fang_fa_kou_jing") or {}).get("mu_ku_liu_pai"),
     }
 
     factors = project_factors(

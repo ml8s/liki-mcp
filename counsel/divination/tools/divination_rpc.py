@@ -1,9 +1,11 @@
-"""问卦层的统一 MCP 引擎访问层。"""
+"""问卦层的统一 MingliGo 引擎访问层。"""
 
-# MCP 引擎客户端（counsel 统一走 MCP）
-from counsel.mingligo_client import MCPError, call  # noqa: E402
+# REST 引擎客户端（counsel 统一走 API）
+from counsel.mingligo_client import MingligoAPIError, call  # noqa: E402
 
-RPCError = MCPError
+# Domain code historically used this name; the transport is REST.
+RPCError = MingligoAPIError
+
 
 
 def mingligo_data(method: str, params: dict) -> dict:

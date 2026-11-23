@@ -30,51 +30,51 @@
   },
   "八字字段映射": {
     "full": {
-      "san_yuan_view.san_yuan": "三元",
       "shen_sha.tai_xi": "胎息",
       "shen_sha.san_qi_name": "三奇贵人",
       "guan_xi.gong_jia": "拱夹",
       "yong_shen_qu_fa.fu_yi": "fu_yi",
-      "chang_sheng_view.chang_sheng": "十二长生",
-      "li_fa_kou_jing.sheng_xiao": "生肖",
-      "li_fa_kou_jing.shen_sha_school": "神煞口径",
-      "guan_xi.lu_roots": "十干禄根",
-      "guan_xi.guan_xi": "命局关系集合",
-      "wang_shuai.shi_shen_states": "十神状态",
-      "wang_shuai.wuxing_states": "五行状态",
       "yong_shen_qu_fa.tiao_hou": "tiao_hou",
       "yong_shen_qu_fa.ge_ju": "ge_ju",
-      "li_fa_kou_jing.zi_shi_rule": "子时换日规则",
-      "guan_sha": "官杀取清",
-      "cai_ku": "财库",
-      "guan_xi.na_yin_rel": "纳音生克",
-      "li_fa_kou_jing.ri_xun": "日柱所在旬",
-      "li_fa_kou_jing.ri_xun_kong": "日柱旬空"
+      "san_yuan": "三元",
+      "chang_sheng": "十二长生",
+      "li_fa.sheng_xiao": "生肖",
+      "fang_fa_kou_jing.shen_sha_school": "神煞口径",
+      "guan_xi.lu_gen": "十干禄根",
+      "guan_xi.he_hui_chong_xing": "命局关系集合",
+      "wang_shuai.shi_shen": "十神状态",
+      "wang_shuai.wuxing": "五行状态",
+      "fang_fa_kou_jing.zi_shi_rule": "子时换日规则",
+      "yong_shen_qu_fa.guan_sha_qu_qing": "官杀取清",
+      "yong_shen_qu_fa.cai_ku": "财库",
+      "guan_xi.na_yin_guan_xi": "纳音生克",
+      "li_fa.ri_xun": "日柱所在旬",
+      "li_fa.ri_xun_kong": "日柱旬空"
     },
     "chart": {
       "da_yun": "大运",
-      "birth_year": "出生年"
+      "birth_year": "li_fa.birth_year"
     }
   },
   "紫微字段映射": {
     "ziwei": {
       "shi_er_gong": "十二宫",
-      "ju_shu": "局数",
-      "ju_shu_name": "局数名",
-      "nian_gan": "年干",
-      "nian_zhi": "太岁",
-      "shi_zhi": "时支",
-      "birth_year": "出生年",
-      "lunar_month": "排盘农历月",
-      "lunar_day": "排盘农历日",
-      "birth_lunar_month": "原始农历月",
-      "birth_is_leap": "原始闰月",
       "pai_pan_kou_jing.kou_jing": "排盘口径",
       "kong_gong_san_fang.kong_gong": "空宫借星",
-      "ge_ju.candidates": "格局候选",
       "kong_gong_san_fang.san_fang_si_zheng": "三方四正",
       "ming_zhu_shen_zhu.ming_zhu": "命主",
-      "ming_zhu_shen_zhu.shen_zhu": "身主"
+      "ming_zhu_shen_zhu.shen_zhu": "身主",
+      "pai_pan_kou_jing.ju_shu_ma": "局数",
+      "pai_pan_kou_jing.ju_shu": "局数名",
+      "li_fa_kou_jing.nian_gan": "年干",
+      "li_fa_kou_jing.nian_zhi": "太岁",
+      "li_fa_kou_jing.shi_zhi": "时支",
+      "li_fa_kou_jing.birth_year": "出生年",
+      "li_fa_kou_jing.lunar_month": "排盘农历月",
+      "li_fa_kou_jing.lunar_day": "排盘农历日",
+      "li_fa_kou_jing.birth_lunar_month": "原始农历月",
+      "li_fa_kou_jing.birth_is_leap": "原始闰月",
+      "ge_ju": "格局候选"
     },
     "natal_chart": {
       "ziwei_daxian": "大限"

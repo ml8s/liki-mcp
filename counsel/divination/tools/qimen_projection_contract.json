@@ -2,47 +2,47 @@
   "fields": {
     "scope": {
       "kind": "scalar",
-      "path": "pai_pan_fang_fa.scope",
+      "path": "pai_pan_fang_fa.fan_chou",
       "type": "string",
       "required": true
     },
     "school": {
       "kind": "scalar",
-      "path": "pai_pan_fang_fa.school",
+      "path": "pai_pan_fang_fa.liu_pai",
       "type": "string",
       "required": true
     },
     "jushu": {
       "kind": "scalar",
-      "path": "pan.jushu",
+      "path": "jiu_gong_pan.jushu",
       "type": "integer",
       "required": true
     },
     "yin_dun": {
       "kind": "boolean",
-      "path": "pan.yin_dun",
+      "path": "jiu_gong_pan.yin_dun",
       "required": true
     },
     "duty_star": {
       "kind": "scalar",
-      "path": "pan.zhi_fu_xing",
+      "path": "jiu_gong_pan.zhi_fu_xing",
       "type": "string",
       "required": true
     },
     "duty_door": {
       "kind": "scalar",
-      "path": "pan.zhi_shi_men",
+      "path": "jiu_gong_pan.zhi_shi_men",
       "type": "string",
       "required": true
     },
     "wu_bu_yu_shi": {
       "kind": "boolean",
-      "path": "pan.wu_bu_yu_shi",
+      "path": "jiu_gong_pan.wu_bu_yu_shi",
       "required": true
     },
     "pillars": {
       "kind": "object",
-      "path": "pan",
+      "path": "jiu_gong_pan",
       "required": true,
       "fields": {
         "ri_gan": {
@@ -93,7 +93,7 @@
       "required": true,
       "fields": {
         "palace": {
-          "path": "palace",
+          "path": "gong",
           "type": "string",
           "required": true
         },
@@ -144,7 +144,7 @@
       "required": true,
       "fields": {
         "palace": {
-          "path": "palace",
+          "path": "gong",
           "type": "string",
           "required": true
         },
@@ -192,7 +192,7 @@
     "shi_gan_domain": {
       "kind": "scalar",
       "projection": "gong_domain",
-      "path": "gan_luo_gong.shi_gan_gong.palace",
+      "path": "gan_luo_gong.shi_gan_gong.gong",
       "type": "string",
       "required": true
     },
@@ -254,7 +254,7 @@
     },
     "ge_ju": {
       "kind": "object_array",
-      "path": "ge_ju.patterns",
+      "path": "ge_ju.ge_ju_ming_xi",
       "required": true,
       "fields": {
         "name": {
@@ -277,7 +277,7 @@
     "gan_interactions": {
       "kind": "object_array",
       "projection": "gan_interactions",
-      "path": "ke_ying.gan_interaction",
+      "path": "ke_ying.gan_ke_ying",
       "required": true,
       "fields": {
         "name": {
@@ -320,7 +320,7 @@
     },
     "men_interactions": {
       "kind": "object_array",
-      "path": "ke_ying.men_interaction",
+      "path": "ke_ying.men_ke_ying",
       "required": true,
       "fields": {
         "name": {
@@ -329,7 +329,7 @@
           "required": true
         },
         "door": {
-          "path": "door",
+          "path": "men",
           "type": "string",
           "required": true
         },
@@ -342,7 +342,7 @@
     },
     "xing_interactions": {
       "kind": "object_array",
-      "path": "ke_ying.xing_interaction",
+      "path": "ke_ying.xing_ke_ying",
       "required": true,
       "fields": {
         "name": {
@@ -369,7 +369,7 @@
     },
     "xing_gong_wuxing": {
       "kind": "object_array",
-      "path": "ke_ying.xing_gong_wuxing",
+      "path": "ke_ying.xing_gong_guan_xi",
       "required": true,
       "fields": {
         "star": {
@@ -414,7 +414,7 @@
     "stars": {
       "kind": "object_array",
       "projection": "stars",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "star": {
@@ -442,7 +442,7 @@
     "doors": {
       "kind": "object_array",
       "projection": "doors",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "door": {
@@ -465,7 +465,7 @@
     "spirits": {
       "kind": "object_array",
       "projection": "spirits",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "name": {
@@ -488,7 +488,7 @@
     "spirit_star_relations": {
       "kind": "object_array",
       "projection": "spirit_star_relations",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "spirit": {
@@ -531,7 +531,7 @@
     "spirit_spirit_relations": {
       "kind": "object_array",
       "projection": "spirit_spirit_relations",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "spirit": {
@@ -579,7 +579,7 @@
     "spirit_door_relations": {
       "kind": "object_array",
       "projection": "spirit_door_relations",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "spirit": {
@@ -593,7 +593,7 @@
           "required": true
         },
         "door": {
-          "path": "door",
+          "path": "men",
           "type": "string",
           "required": true
         },
@@ -616,7 +616,7 @@
     },
     "kong_wang": {
       "kind": "object_array",
-      "path": "shen_sha.kong_wang_affected",
+      "path": "shen_sha.kong_wang_ying_xiang",
       "required": true,
       "fields": {
         "symbol": {
@@ -630,7 +630,7 @@
           "required": true
         },
         "branch": {
-          "path": "branch",
+          "path": "zhi",
           "type": "string",
           "required": true
         },
@@ -643,7 +643,7 @@
     },
     "ma_xing": {
       "kind": "object_array",
-      "path": "shen_sha.ma_xing_affected",
+      "path": "shen_sha.ma_xing_ying_xiang",
       "required": true,
       "fields": {
         "symbol": {
@@ -657,7 +657,7 @@
           "required": true
         },
         "branch": {
-          "path": "branch",
+          "path": "zhi",
           "type": "string",
           "required": true
         },
@@ -701,7 +701,7 @@
           "required": true
         },
         "branch": {
-          "path": "branch",
+          "path": "zhi",
           "type": "string",
           "required": true
         },
@@ -738,12 +738,12 @@
           "required": true
         },
         "kong_wang_branches": {
-          "path": "kong_wang_branches",
+          "path": "kong_wang_zhi",
           "type": "array",
           "required": true
         },
         "ma_xing_branch": {
-          "path": "ma_xing_branch",
+          "path": "ma_xing_zhi",
           "type": "string",
           "required": false,
           "nullable": true
@@ -801,7 +801,7 @@
           "nullable": true
         },
         "door": {
-          "path": "door",
+          "path": "men",
           "type": "string",
           "required": true,
           "nullable": true
@@ -841,7 +841,7 @@
     "gong_domains": {
       "kind": "object_array",
       "projection": "gong_domains",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "gong": {
@@ -859,7 +859,7 @@
     "gong_directions": {
       "kind": "object_array",
       "projection": "gong_directions",
-      "path": "pan.gong_wei",
+      "path": "jiu_gong_pan.gong_wei",
       "required": true,
       "fields": {
         "gong": {
@@ -877,7 +877,7 @@
     "hour_polarity": {
       "kind": "scalar",
       "projection": "hour_polarity",
-      "path": "pan.shi_gan",
+      "path": "jiu_gong_pan.shi_gan",
       "type": "string",
       "required": true
     },
@@ -904,7 +904,7 @@
           "required": true
         },
         "door": {
-          "path": "door",
+          "path": "men",
           "type": "string",
           "required": true,
           "nullable": true
@@ -940,7 +940,7 @@
           "nullable": true
         },
         "door": {
-          "path": "door",
+          "path": "men",
           "type": "string",
           "required": true,
           "nullable": true

@@ -22,15 +22,15 @@ def _subject() -> dict:
 def test_bazi_liunian_series_exposes_canonical_gan_zhi() -> None:
     items = _bazi_liunian_range(_subject(), 2026, 2)
     assert len(items) == 2
-    assert items[0]["gan"] and items[0]["zhi"]
-    assert items[1]["gan"] != items[0]["gan"] or items[1]["zhi"] != items[0]["zhi"]
+    assert items[0]["liu_qi"]["gan"] and items[0]["liu_qi"]["zhi"]
+    assert items[1]["liu_qi"]["gan"] != items[0]["liu_qi"]["gan"] or items[1]["liu_qi"]["zhi"] != items[0]["liu_qi"]["zhi"]
 
 
 def test_ziwei_liunian_series_exposes_canonical_gan_zhi() -> None:
     items = _ziwei_liunian_range(_subject(), 2026, 2)
     assert len(items) == 2
-    assert items[0]["zhi"]
-    assert items[1]["zhi"] != items[0]["zhi"]
+    assert items[0]["liu_qi"]["zhi"]
+    assert items[1]["liu_qi"]["zhi"] != items[0]["liu_qi"]["zhi"]
 
 
 def test_spouse_palace_value_has_annual_branch_cadence() -> None:
@@ -49,5 +49,5 @@ def test_spouse_palace_value_has_annual_branch_cadence() -> None:
             natal_context=context, factor_names={"流年配偶星值宫"},
         )
         if snapshot["八字"]["流年配偶星值宫"] == "命中":
-            hits.append(liunian["bazi"]["zhi"])
+            hits.append(liunian["bazi"]["liu_qi"]["zhi"])
     assert len(hits) == 1

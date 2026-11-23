@@ -123,7 +123,7 @@ def enrich_facts(chart: dict, policy: dict) -> dict:
         day_master_element = (chart.get("pillars",{}).get("ri") or {}).get("gan_wuxing", "")
 
     elements: list[dict] = []
-    for item in chart.get("wang_shuai",{}).get("wuxing_states") or []:
+    for item in chart.get("wang_shuai",{}).get("wuxing") or []:
         if not isinstance(item, dict):
             continue
         wuxing = item.get("wuxing", "")
@@ -144,7 +144,7 @@ def enrich_facts(chart: dict, policy: dict) -> dict:
     day_master_stem = atomic.get("day_master_stem", "") or (pillars.get("ri") or {}).get("gan", "")
     fu_yi = {
         **fu_yi,
-        "season": next((i.get("season", "") for i in chart.get("wang_shuai",{}).get("wuxing_states", []) if isinstance(i, dict) and i.get("wuxing") == day_master_element), ""),
+        "season": next((i.get("season", "") for i in chart.get("wang_shuai",{}).get("wuxing") or [] if isinstance(i, dict) and i.get("wuxing") == day_master_element), ""),
     }
 
     return {

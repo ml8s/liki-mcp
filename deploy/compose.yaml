@@ -30,6 +30,22 @@ services:
       timeout: 3s
       retries: 3
 
+  mingligo-api:
+    image: ${MINGLIGO_API_IMAGE:?MINGLIGO_API_IMAGE is required}
+    expose: ["18082"]
+    environment:
+      ADDR: :18082
+    restart: unless-stopped
+    <<: *container-security
+    read_only: true
+    networks:
+      - engine_internal
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/mingligo-api", "-healthcheck"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
   liki-mcp:
     image: ${LIKI_MCP_IMAGE:?LIKI_MCP_IMAGE is required}
     expose: ["8087"]
@@ -39,12 +55,12 @@ services:
       LIKI_GIT_SHA: ${LIKI_GIT_SHA:-unknown}
       LIKI_MCP_SERVER_NAME: ${LIKI_MCP_SERVER_NAME:-hk.liki/liki}
       LIKI_COUNSEL_SERVER_NAME: ${LIKI_COUNSEL_SERVER_NAME:-hk.liki/counsel}
-      MINGLIGO_MCP_URL: http://mingligo-mcp:8081/mcp
+      MINGLIGO_API_URL: http://mingligo-api:18082/mingligo/api
       LIKI_UPSTREAM_COUNSEL_URL: http://127.0.0.1:8087/counsel/mcp
       LIKI_PAYWALL_ENABLED: ${LIKI_PAYWALL_ENABLED:-false}
       LIKI_AIPAY_DB_PATH: /data/aipay.db
     depends_on:
-      mingligo-mcp:
+      mingligo-api:
         condition: service_started
     restart: unless-stopped
     <<: *container-security

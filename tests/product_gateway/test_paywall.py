@@ -40,19 +40,14 @@ def _gateway_config(aipay: AipayConfig) -> GatewayConfig:
         server_name="liki-mcp",
         server_title="LIKI product MCP",
         server_version="0.1.0",
-        mingligo=UpstreamConfig(
-            name="engine",
-            url="http://engine:8081/mcp",
-            timeout_seconds=35,
-        ),
         counsel=UpstreamConfig(
             name="counsel",
             url="http://counsel:8086/mcp",
             timeout_seconds=35,
         ),
         exposed_tools={
-            "time_now": "engine",
-            "subject_candidates": "engine",
+            "time_now": "counsel",
+            "subject_candidates": "counsel",
         },
         forbidden_tools=frozenset(),
         aipay=aipay,

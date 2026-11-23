@@ -185,7 +185,6 @@ class GatewayConfig:
     server_name: str
     server_title: str
     server_version: str
-    mingligo: UpstreamConfig
     counsel: UpstreamConfig
     exposed_tools: dict[str, str]
     forbidden_tools: frozenset[str]
@@ -199,8 +198,8 @@ def load_config() -> GatewayConfig:
         raise ValueError("expose must be an object")
     exposed: dict[str, str] = {}
     for server, tools in configured.items():
-        if server not in {"engine", "counsel"} or not isinstance(tools, list):
-            raise ValueError("expose server must be engine or counsel")
+        if server != "counsel" or not isinstance(tools, list):
+            raise ValueError("expose server must be counsel")
         for name in tools:
             exposed[str(name)] = server
 
@@ -222,13 +221,6 @@ def load_config() -> GatewayConfig:
         server_name=_env("LIKI_MCP_SERVER_NAME", "hk.liki/liki"),
         server_title=_env("LIKI_MCP_SERVER_TITLE", "Liki MCP"),
         server_version=_env("LIKI_GIT_SHA", "unknown"),
-        mingligo=UpstreamConfig(
-            name="engine",
-            url=_env("MINGLIGO_MCP_URL", "http://127.0.0.1:8081/mcp"),
-            timeout_seconds=float(
-                _env("MINGLIGO_MCP_TIMEOUT_SECONDS", "35")
-            ),
-        ),
         counsel=UpstreamConfig(
             name="counsel",
             url=_env(

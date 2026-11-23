@@ -2,15 +2,22 @@
 
 from contextlib import asynccontextmanager
 
-from tests.product_gateway.test_gateway import _call, _list_tools_result, upstream_tools
+from tests.product_gateway.test_gateway import (
+    COUNSEL_TOOLS,
+    _call,
+    _list_tools_result,
+)
 
 
 class FakeSession:
-    def __init__(self, upstream_name):
+    def __init__(self, upstream_name=None):
         self.upstream_name = upstream_name
 
     async def list_tools(self, params=None):
-        return _list_tools_result(upstream_tools()[self.upstream_name])
+        return _list_tools_result([
+            {"name": name, "inputSchema": {"type": "object"}}
+            for name in COUNSEL_TOOLS
+        ])
 
 
 @asynccontextmanager

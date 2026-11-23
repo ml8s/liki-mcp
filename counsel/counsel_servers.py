@@ -14,6 +14,20 @@ from counsel.natal.tools import natal_judgment as counsel  # noqa: E402
 _CONTRACTS = {contract.name: contract for contract in COUNSEL_TOOLS}
 
 
+def _add_input_helper_tools(server: MCPServer) -> None:
+    """Register only the subject-building facts needed by counsel callers."""
+    from counsel.mingligo_client import call
+
+    for contract in (
+        _CONTRACTS["time_now"],
+        _CONTRACTS["city_info"],
+        _CONTRACTS["subject_candidates"],
+    ):
+        _add_contract_tool(
+            server,
+            contract,
+            lambda name=contract.name, **arguments: call(name, arguments)["data"],
+        )
 
 
 def _add_natal_tools(server: MCPServer) -> None:
@@ -67,6 +81,7 @@ def create_counsel_root_mcp() -> MCPServer:
         # SDK from advertising listChanged or accepting listen streams.
         subscriptions=False,
     )
+    _add_input_helper_tools(server)
     _add_natal_tools(server)
     _add_naming_tools(server)
     _add_divination_tools(server, "liuyao")

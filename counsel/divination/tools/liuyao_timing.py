@@ -44,7 +44,7 @@ def project_timing_plan(factors: dict, *, limit: int = 6) -> dict:
             "id": candidate["id"],
             "mechanism": candidate.get("mechanism", ""),
             "position": candidate.get("position"),
-            "trigger_branch": candidate.get("trigger_branch"),
+            "trigger_branch": candidate.get("trigger_zhi", candidate.get("trigger_branch")),
             "window": candidate.get("window"),
             "basis": candidate.get("basis", []),
             "horizon": rules["default_horizon"],

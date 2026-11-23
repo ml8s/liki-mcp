@@ -55,9 +55,9 @@ def _fake_call(cst):
                 "data": {
                     "liu_nian": [
                         {
-                            "year": year,
-                            "nian": {"gan": gan, "zhi": zhi},
-                            "nian_jie": {"lichun_year": year},
+                            "liu_qi": {"gan": gan, "zhi": zhi},
+                            "gong_li": {"year": year},
+                            "jie_xian": {"nian_jie": {"lichun_year": year}},
                         }
                     ]
                 }

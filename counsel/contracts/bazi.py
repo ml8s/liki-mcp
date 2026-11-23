@@ -71,28 +71,30 @@ class BaziDaYun(BaseModel):
     steps: list[BaziDaYunStep] = Field(description="大运步骤。")
 
 
-class BaziChart(BaseModel):
-    """The MingliGo ``bazi_chart`` output accepted by bazi-domain tools."""
+class BaziPillars(BaseModel):
+    """四柱子域（MingliGo ``pillars``）。"""
 
     model_config = ConfigDict(extra="allow")
     nian: BaziPillar = Field(description="年柱。")
     yue: BaziPillar = Field(description="月柱。")
     ri: BaziPillar = Field(description="日柱。")
     shi: BaziPillar = Field(description="时柱。")
+
+
+class BaziChart(BaseModel):
+    """The MingliGo ``bazi_chart`` domain View (命理子域聚合)."""
+
+    model_config = ConfigDict(extra="allow")
+    pillars: BaziPillars = Field(description="四柱。")
     da_yun: BaziDaYun | None = Field(
         default=None,
         description="大运；极少数盘无大运时为 null。",
-    )
-    gender: Gender = Field(description="性别。")
-    birth_year: int = Field(description="出生公历年。", ge=1)
-    zi_shi_rule: str = Field(
-        default="",
-        description="子时换日规则说明。",
     )
 
 
 __all__ = [
     "BaziChart",
+    "BaziPillars",
     "BaziDaYun",
     "BaziDaYunRootRef",
     "BaziDaYunStep",

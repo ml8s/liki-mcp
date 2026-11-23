@@ -26,9 +26,7 @@ RETIRED_TOOLS = {
 
 
 def configured_upstream(config: GatewayConfig, upstream_name: str) -> Any:
-    """Map the public upstream label to its owning service configuration."""
-    if upstream_name == "engine":
-        return config.mingligo
+    """The product gateway exposes only the counsel judgment surface."""
     if upstream_name == "counsel":
         return config.counsel
     raise ValueError(f"unknown upstream: {upstream_name}")
@@ -61,13 +59,9 @@ async def upstream_tools_list(
 
 
 async def load_visible_tools(config: GatewayConfig) -> list[dict[str, Any]]:
-    engine_tools = await upstream_tools_list(config, "engine")
-    counsel_tools = await upstream_tools_list(config, "counsel")
     tools_by_name: dict[str, dict[str, Any]] = {}
-
     for upstream_name, tools in (
-        ("engine", engine_tools),
-        ("counsel", counsel_tools),
+        ("counsel", await upstream_tools_list(config, "counsel")),
     ):
         for tool in tools:
             name = tool["name"]

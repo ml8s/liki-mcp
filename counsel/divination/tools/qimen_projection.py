@@ -39,9 +39,9 @@ def _star_ji_xiong(chart: dict, star: str) -> str:
 
 def _gong_relation_index(chart: dict) -> dict[tuple[str, str], str]:
     """Index MingliGo's palace five-element relation matrix from the chart."""
-    rows = (chart.get("jiu_gong_gu_you") or {}).get("gong_relations")
+    rows = (chart.get("jiu_gong_gu_you") or {}).get("gong_guan_xi")
     if not isinstance(rows, list):
-        raise ValueError("qimen chart lacks gong_relations")
+        raise ValueError("qimen chart lacks gong_guan_xi")
     return {
         (row["from"], row["to"]): row["relation"]
         for row in rows
@@ -197,7 +197,7 @@ def _project_stable_factors(source, chart: dict, spec: dict):
     if projection == "symbol_palaces":
         if not isinstance(source, list):
             raise ValueError("chart source symbol array invalid")
-        source_palaces = chart.get("pan", {}).get("gong_wei", [])
+        source_palaces = chart.get("jiu_gong_pan", {}).get("gong_wei", [])
         star_states = {
             row.get("xing"): row.get("traditional_label")
             for row in chart.get("xing_gong_wuxing", [])

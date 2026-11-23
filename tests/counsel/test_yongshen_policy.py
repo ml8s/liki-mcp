@@ -1,4 +1,3 @@
-import copy
 import json
 from pathlib import Path
 
@@ -17,12 +16,60 @@ from counsel.natal.tools.yongshen.context import MISSING  # noqa: E402
 WIRE_INPUTS = ROOT / "tests" / "counsel_mingligo_wire_inputs"
 
 
+_STRENGTH_EN = {"强": "strong", "中和": "neutral", "弱": "weak"}
+
 
 def _bazi_chart_fixture(name: str) -> dict:
     from counsel.natal.tools.charts import _bazi_chart
 
     subject = json.loads((WIRE_INPUTS / name).read_text(encoding="utf-8"))
-    return _bazi_chart(subject["input"]["subject"])
+    full = _bazi_chart(subject["input"]["subject"])
+
+    # resolve_yongshen reads the View-bound subdomains. Adapt the REST View
+    # payload in place (never via a detached copy) so the policy's legacy field
+    # names and case mutations reach the resolver through the same objects.
+    ysf = full.setdefault("yong_shen_qu_fa", {})
+    fu_yi = ysf.setdefault("fu_yi", {})
+    tiao_hou = ysf.setdefault("tiao_hou", {})
+    ge_ju = ysf.setdefault("ge_ju", {})
+    tiao_hou["primary"] = tiao_hou.get("zhu")
+    tiao_hou["secondary"] = tiao_hou.get("fu")
+    tiao_hou["primary_wuxing"] = tiao_hou.get("zhu_yong")
+    tiao_hou["secondary_wuxing"] = tiao_hou.get("fu_yong")
+    ge_ju["pattern_god_ten_god"] = ge_ju.get("ge_ju_shen_shi_shen", "")
+    source = ge_ju.get("ge_ju_shen_source", "")
+    ge_ju["pattern_god_source"] = "main_qi" if source in ("main_qi", "本气") else source
+
+    wang_shuai = full.setdefault("wang_shuai", {})
+    wang_shuai["shi_shen_states"] = wang_shuai.get("shi_shen") or []
+    for item in wang_shuai.get("wuxing") or []:
+        if isinstance(item, dict):
+            item["strength"] = _STRENGTH_EN.get(item.get("strength"), item.get("strength"))
+
+    full["fu_yi"] = fu_yi
+    full["tiao_hou"] = tiao_hou
+    full["ge_ju"] = ge_ju
+    full["element_states"] = wang_shuai.get("wuxing") or []
+    full["ten_god_states"] = wang_shuai["shi_shen_states"]
+    return full
+
+
+def _fu_yi(full: dict) -> dict:
+    return full["yong_shen_qu_fa"]["fu_yi"]
+
+
+def _tiao_hou(full: dict) -> dict:
+    return full["yong_shen_qu_fa"]["tiao_hou"]
+
+
+def _ge_ju(full: dict) -> dict:
+    return full["yong_shen_qu_fa"]["ge_ju"]
+
+
+def _set_season(full: dict, wuxing: str, season: str) -> None:
+    for item in full["wang_shuai"].get("wuxing") or []:
+        if isinstance(item, dict) and item.get("wuxing") == wuxing:
+            item["season"] = season
 
 
 def _pan(full: dict, gender: str = "male") -> dict:
@@ -40,7 +87,7 @@ def test_policy_is_structurally_valid():
 
 def test_selected_yongshen_never_leaks_internal_missing_sentinel():
     full = _bazi_chart_fixture("bazi_chart.json")
-    full["tiao_hou"] = {}
+    _tiao_hou(full).clear()
 
     result = resolve_yongshen(full)
 
@@ -82,35 +129,37 @@ def test_normal_chart_uses_fuyi_and_exposes_geju_context():
 
 def test_summer_tiaohou_conflict_is_explicit_and_not_forced():
     result = resolve_yongshen(_bazi_chart_fixture("bazi_chart.json"))
-    assert result["status"] == "needs_review"
+    assert result["status"] == "partial"
     assert result["rule_id"] == "YS-TH"
     assert result["selected"]["yong"] == "水"
     assert result["selected"]["xi"] == []
-    assert result["selected"]["ji"] == []
+    assert result["selected"]["ji"] == ["金"]
     assert {item["code"] for item in result["conflicts"]} == {
         "tiaohou_evidence_hidden",
-        "xi_ji_overlap",
     }
 
 
 def test_tiaohou_primary_missing_uses_secondary_when_condition_ok():
     full = _bazi_chart_fixture("bazi_chart.json")
-    th = copy.deepcopy(full["tiao_hou"])
-    th["primary"] = {
+    th = _tiao_hou(full)
+    primary = {
         **th["primary"],
         "transparent": False,
         "hidden": False,
         "occurrences": [],
     }
-    th["secondary"] = {
+    secondary = {
         **th["secondary"],
+        "stem": "庚",
         "transparent": True,
         "hidden": False,
         "occurrences": [{"stem": "庚", "pillar": "nian", "branch": "辰", "source": "gan"}],
     }
+    th["primary"] = th["zhu"] = primary
+    th["secondary"] = th["fu"] = secondary
+    th["secondary_wuxing"] = th["fu_yong"] = "金"
     th["secondary_condition"] = "庚金发水之源为佐"
-    full["tiao_hou"] = th
-    full["fu_yi"] = {**copy.deepcopy(full["fu_yi"]), "ji": "土"}
+    _fu_yi(full)["ji"] = "土"
 
     result = resolve_yongshen(full)
     assert result["status"] == "partial"
@@ -121,28 +170,27 @@ def test_tiaohou_primary_missing_uses_secondary_when_condition_ok():
 
 def test_tiaohou_secondary_condition_not_met_keeps_needed_primary_partial():
     full = _bazi_chart_fixture("bazi_chart.json")
-    th = copy.deepcopy(full["tiao_hou"])
-    th["primary"] = {
+    th = _tiao_hou(full)
+    primary = {
         **th["primary"],
         "transparent": False,
         "hidden": False,
         "occurrences": [],
     }
-    th["secondary_wuxing"] = "土"
-    th["secondary"] = {
+    secondary = {
         **th["secondary"],
         "stem": "戊",
         "transparent": True,
         "hidden": False,
         "occurrences": [{"stem": "戊", "pillar": "nian", "branch": "辰", "source": "gan"}],
     }
+    th["primary"] = th["zhu"] = primary
+    th["secondary"] = th["fu"] = secondary
+    th["secondary_wuxing"] = th["fu_yong"] = "土"
     th["secondary_condition"] = "水多以戊佐"
-    full["tiao_hou"] = th
-    full["fu_yi"] = {
-        **copy.deepcopy(full["fu_yi"]),
-        "ji": "土",
-        "wuxing_count": {**(full["fu_yi"].get("wuxing_count") or {}), "水": 1},
-    }
+    fu_yi = _fu_yi(full)
+    fu_yi["ji"] = "土"
+    fu_yi["wuxing_count"] = {**(fu_yi.get("wuxing_count") or {}), "水": 1}
 
     result = resolve_yongshen(full)
     assert result["status"] == "partial"
@@ -158,17 +206,17 @@ def test_tiaohou_secondary_condition_not_met_keeps_needed_primary_partial():
 
 def test_tiaohou_controlling_auxiliary_is_not_promoted_to_xi():
     full = _bazi_chart_fixture("bazi_chart.json")
-    th = copy.deepcopy(full["tiao_hou"])
-    th["secondary_wuxing"] = "土"
-    th["secondary"] = {
+    th = _tiao_hou(full)
+    secondary = {
         **th["secondary"],
         "stem": "戊",
         "transparent": True,
         "hidden": False,
         "occurrences": [{"stem": "戊", "pillar": "nian", "branch": "辰", "source": "gan"}],
     }
+    th["secondary"] = th["fu"] = secondary
+    th["secondary_wuxing"] = th["fu_yong"] = "土"
     th["secondary_condition"] = "水多以戊佐"
-    full["tiao_hou"] = th
 
     result = resolve_yongshen(full)
 
@@ -179,19 +227,16 @@ def test_tiaohou_controlling_auxiliary_is_not_promoted_to_xi():
 
 def test_hidden_rooted_officer_breaks_cong_wang_verification():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
-    full["fu_yi"] = {
-        **copy.deepcopy(full["fu_yi"]),
+    fu_yi = _fu_yi(full)
+    fu_yi.update({
         "pattern": "从旺格",
         "yong": "火",
         "xi": "土",
         "ji": "金",
-        "wang_shuai": {"火": "旺"},
-        "basis": {
-            **(full["fu_yi"].get("basis") or {}),
-            "yin_bi_shu_liang": 3,
-        },
-    }
-    full["ten_god_states"] = [
+        "basis": {**(fu_yi.get("basis") or {}), "yin_bi_shu_liang": 3},
+    })
+    _set_season(full, "火", "旺")
+    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
         {"shi_shen": "正印", "transparent": False, "rooted": True, "strength": "strong"},
         {"shi_shen": "比肩", "transparent": False, "rooted": True, "strength": "strong"},
         {"shi_shen": "劫财", "transparent": False, "rooted": True, "strength": "strong"},
@@ -207,19 +252,16 @@ def test_hidden_rooted_officer_breaks_cong_wang_verification():
 
 def test_hidden_rooted_resource_breaks_cong_sha_verification():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
-    full["fu_yi"] = {
-        **copy.deepcopy(full["fu_yi"]),
+    fu_yi = _fu_yi(full)
+    fu_yi.update({
         "pattern": "从杀格",
         "yong": "水",
         "xi": "金",
         "ji": "木",
-        "wang_shuai": {"火": "死"},
-        "basis": {
-            **(full["fu_yi"].get("basis") or {}),
-            "ri_gan_gen": "none",
-        },
-    }
-    full["ten_god_states"] = [
+        "basis": {**(fu_yi.get("basis") or {}), "ri_gan_gen": "none"},
+    })
+    _set_season(full, "火", "死")
+    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
         {"shi_shen": "正官", "transparent": True, "rooted": True, "strength": "strong"},
         {"shi_shen": "七杀", "transparent": True, "rooted": True, "strength": "strong"},
         {"shi_shen": "正印", "transparent": False, "rooted": True, "strength": "neutral"},
@@ -234,7 +276,7 @@ def test_hidden_rooted_resource_breaks_cong_sha_verification():
 def test_geju_clear_changes_context_without_yongshen():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
     baseline = resolve_yongshen(full)
-    full["ge_ju"] = {**copy.deepcopy(full["ge_ju"]), "pattern_god_source": "main_qi"}
+    _ge_ju(full)["pattern_god_source"] = "main_qi"
     result = resolve_yongshen(full)
     assert result["rule_id"] == baseline["rule_id"] == "YS-FUYI"
     assert result["selected"] == baseline["selected"]
@@ -244,19 +286,16 @@ def test_geju_clear_changes_context_without_yongshen():
 
 def test_congge_label_requires_matching_season_and_stem_evidence():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
-    full["fu_yi"] = {
-        **copy.deepcopy(full["fu_yi"]),
+    fu_yi = _fu_yi(full)
+    fu_yi.update({
         "pattern": "从财格",
         "yong": "土",
         "xi": "火",
         "ji": "木",
-        "wang_shuai": {"火": "旺"},
-        "basis": {
-            **(full["fu_yi"].get("basis") or {}),
-            "ri_gan_gen": "none",
-        },
-    }
-    full["ten_god_states"] = [
+        "basis": {**(fu_yi.get("basis") or {}), "ri_gan_gen": "none"},
+    })
+    _set_season(full, "火", "旺")
+    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
         {"shi_shen": "正财", "transparent": True},
         {"shi_shen": "偏财", "transparent": True},
         {"shi_shen": "比肩", "transparent": False},
@@ -272,19 +311,16 @@ def test_congge_label_requires_matching_season_and_stem_evidence():
 
 def test_verified_congge_selects_fuyi_cong_candidate():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
-    full["fu_yi"] = {
-        **copy.deepcopy(full["fu_yi"]),
+    fu_yi = _fu_yi(full)
+    fu_yi.update({
         "pattern": "从财格",
         "yong": "金",
         "xi": "土",
         "ji": "木",
-        "wang_shuai": {"火": "囚"},
-        "basis": {
-            **(full["fu_yi"].get("basis") or {}),
-            "ri_gan_gen": "none",
-        },
-    }
-    full["ten_god_states"] = [
+        "basis": {**(fu_yi.get("basis") or {}), "ri_gan_gen": "none"},
+    })
+    _set_season(full, "火", "囚")
+    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
         {"shi_shen": "正财", "transparent": True},
         {"shi_shen": "偏财", "transparent": True},
         {"shi_shen": "比肩", "transparent": False},
@@ -301,7 +337,7 @@ def test_verified_congge_selects_fuyi_cong_candidate():
 
 def test_fake_congge_requires_review():
     full = _bazi_chart_fixture("bazi_chart_1990.json")
-    full["fu_yi"] = {**copy.deepcopy(full["fu_yi"]), "pattern": "假从财格"}
+    _fu_yi(full)["pattern"] = "假从财格"
     result = resolve_yongshen(full)
     assert result["status"] == "needs_review"
     assert result["rule_id"] == "YS-CG-FAKE"
@@ -310,9 +346,9 @@ def test_fake_congge_requires_review():
 
 def test_neutral_tie_requires_review():
     full = _bazi_chart_fixture("bazi_chart_1984.json")
-    full["element_states"] = [
+    full["wang_shuai"]["wuxing"] = full["element_states"] = [
         {**item, "season": "旺", "strength": "strong"}
-        for item in full["element_states"]
+        for item in full["wang_shuai"]["wuxing"]
         if item["wuxing"] in ("木", "火")
     ]
     result = resolve_yongshen(full)

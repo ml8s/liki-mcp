@@ -1,6 +1,8 @@
 """Projections for yongshen context, evidence, and the public decision."""
 
-from .context import candidate
+from typing import Any
+
+from .context import NO_CANDIDATE, NO_SECONDARY, candidate, materialize as tiao_hou_materialize
 
 PUBLISHED_FIELDS = (
     "selected",
@@ -60,12 +62,17 @@ def _fu_yi_evidence(facts: dict) -> dict:
     }
 
 
+def _secondary(value: Any) -> Any:
+    value = tiao_hou_materialize(value)
+    return NO_SECONDARY if value in ("", None, NO_CANDIDATE) else value
+
+
 def _tiao_hou_evidence(facts: dict, derived: dict) -> dict:
     tiao_hou = facts.get("tiao_hou") or {}
     return {
         "source": "tiao_hou",
-        "primary_wuxing": tiao_hou.get("primary_wuxing", ""),
-        "secondary_wuxing": candidate(tiao_hou.get("secondary_wuxing")),
+        "primary_wuxing": candidate(tiao_hou.get("primary_wuxing")),
+        "secondary_wuxing": _secondary(tiao_hou.get("secondary_wuxing")),
         "secondary_condition": tiao_hou.get("secondary_condition", ""),
         "condition_ok": derived.get("tiaohou_secondary_condition_ok", False),
         "secondary_usable": derived.get("tiaohou_secondary_usable", False),

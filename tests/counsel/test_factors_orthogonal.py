@@ -1,9 +1,5 @@
 """Canonical-chart factor consistency across counsel and direct evaluation."""
 
-import json
-import os
-import urllib.request
-
 import pytest
 
 SAMPLES = [
@@ -12,28 +8,6 @@ SAMPLES = [
     ("1999-12-31T16:30:00Z", "Asia/Shanghai", "male", 121.47),
 ]
 
-
-def _mingligo_call(name: str, args: dict):
-    url = os.environ["MINGLIGO_MCP_URL"]
-    body = json.dumps({
-        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
-        "params": {"name": name, "arguments": args, "_meta": {
-            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
-            "io.modelcontextprotocol/clientCapabilities": {},
-        }},
-    }).encode()
-    request = urllib.request.Request(url, data=body, headers={
-        "Content-Type": "application/json",
-        "Accept": "application/json, text/event-stream",
-        "MCP-Protocol-Version": "2026-07-28",
-        "Mcp-Method": "tools/call", "Mcp-Name": name,
-    })
-    with urllib.request.urlopen(request, timeout=8) as response:
-        result = json.loads(response.read())["result"]
-    payload = result.get("structuredContent")
-    if payload is None:
-        payload = json.loads(result["content"][0]["text"])
-    return payload
 
 
 def _subject(instant: str, timezone: str, gender: str, longitude: float) -> dict:
