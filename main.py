@@ -5,8 +5,8 @@ This one service exposes the Liki-owned MCP surfaces:
 - `/counsel/mcp`: judgment/counsel MCP
 - `/mcp`: Liki product aggregate MCP
 
-The deterministic MingliGo MCP remains the independently deployable MingliGo
-service and is routed at the edge to `hk.liki/engine`.
+MingliGo domain facts are consumed internally from `mingligo-api`; the retired
+MingliGo MCP example is not part of the Liki runtime.
 """
 
 import os

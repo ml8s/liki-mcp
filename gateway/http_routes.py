@@ -18,12 +18,6 @@ async def readyz(_: Request) -> JSONResponse:
     config = load_config()
     try:
         async with upstream_session(
-            config.mingligo,
-            client_name=config.server_name,
-            client_version=config.server_version,
-        ) as session:
-            await session.ping()
-        async with upstream_session(
             config.counsel,
             client_name=config.server_name,
             client_version=config.server_version,
