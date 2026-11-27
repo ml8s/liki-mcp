@@ -8,13 +8,14 @@ from counsel.build import build_id  # noqa: E402
 
 # 工具层为 app.* 绝对导入包（无 sys.path 注入）。
 from counsel.contracts import COUNSEL_TOOLS  # noqa: E402
+from counsel.runtime.policies import FREE_POLICY, SurfacePolicy
 from counsel.mcp_tool_adapter import add_contract_tool as _add_contract_tool  # noqa: E402
 from counsel.natal.tools import natal_judgment as counsel  # noqa: E402
 
 _CONTRACTS = {contract.name: contract for contract in COUNSEL_TOOLS}
 
 
-def _add_input_helper_tools(server: MCPServer) -> None:
+def _add_input_helper_tools(server: MCPServer, policy: SurfacePolicy) -> None:
     """Register only the subject-building facts needed by counsel callers."""
     from counsel.mingligo_client import call
 
@@ -23,6 +24,8 @@ def _add_input_helper_tools(server: MCPServer) -> None:
         _CONTRACTS["city_info"],
         _CONTRACTS["subject_candidates"],
     ):
+        if contract.name not in policy.allowed_tools:
+            continue
         _add_contract_tool(
             server,
             contract,
@@ -30,7 +33,7 @@ def _add_input_helper_tools(server: MCPServer) -> None:
         )
 
 
-def _add_natal_tools(server: MCPServer) -> None:
+def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
     """Register the aggregate natal surface.
 
     Bazi/ziwei is an internal technique side, not a separate MCP surface. The
@@ -41,6 +44,8 @@ def _add_natal_tools(server: MCPServer) -> None:
         "natal_query",
         "natal_liunian_query",
     ):
+        if name not in policy.allowed_tools:
+            continue
         contract = _CONTRACTS[name]
 
         def invoke_natal(_name=name, **arguments):
@@ -61,11 +66,11 @@ def _add_natal_tools(server: MCPServer) -> None:
         _add_contract_tool(server, contract, invoke_natal)
 
 
-def create_counsel_root_mcp() -> MCPServer:
-    """Create the neutral aggregate counsel surface for domain consumers."""
+def create_counsel_root_mcp(policy: SurfacePolicy = FREE_POLICY) -> MCPServer:
+    """Create one Counsel MCP surface from the shared tool implementations."""
     server = MCPServer(
-        name=os.environ.get("LIKI_COUNSEL_SERVER_NAME", "hk.liki/counsel"),
-        title=os.environ.get("LIKI_COUNSEL_SERVER_TITLE", "Liki Counsel"),
+        name=os.environ.get("COUNSEL_MCP_SERVER_NAME", "hk.liki/counsel"),
+        title=os.environ.get("COUNSEL_MCP_SERVER_TITLE", "Liki Counsel"),
         description="断语引擎：八字/紫微本命、起名、六爻与奇门能力聚合。",
         version=build_id(),
         instructions=(
@@ -81,26 +86,26 @@ def create_counsel_root_mcp() -> MCPServer:
         # SDK from advertising listChanged or accepting listen streams.
         subscriptions=False,
     )
-    _add_input_helper_tools(server)
-    _add_natal_tools(server)
-    _add_naming_tools(server)
-    _add_divination_tools(server, "liuyao")
-    _add_divination_tools(server, "qimen")
+    _add_input_helper_tools(server, policy)
+    _add_natal_tools(server, policy)
+    _add_naming_tools(server, policy)
+    _add_divination_tools(server, "liuyao", policy)
+    _add_divination_tools(server, "qimen", policy)
     return server
 
 
-def _add_divination_tools(server: MCPServer, domain: str) -> None:
+def _add_divination_tools(server: MCPServer, domain: str, policy: SurfacePolicy) -> None:
     """Register the one-shot ask capability for a divination technique."""
+    name = f"{domain}_ask"
+    if name not in policy.allowed_tools:
+        return
+
     if domain == "liuyao":
         from counsel.divination.tools.liuyao_ask import ask
     else:
         from counsel.divination.tools.qimen_ask import ask
 
-    _add_contract_tool(
-        server,
-        _CONTRACTS[f"{domain}_ask"],
-        ask,
-    )
+    _add_contract_tool(server, _CONTRACTS[name], ask)
 
 
 def _naming_check(**arguments):
@@ -119,7 +124,7 @@ def _naming_check(**arguments):
     }
 
 
-def _add_naming_tools(server: MCPServer) -> None:
+def _add_naming_tools(server: MCPServer, policy: SurfacePolicy) -> None:
     """Register surname matching, character pools, composition, and checks."""
     from counsel.naming import (
         compose_names,
@@ -149,4 +154,6 @@ def _add_naming_tools(server: MCPServer) -> None:
         "naming_check": _naming_check,
     }
     for name, implementation in implementations.items():
+        if name not in policy.allowed_tools:
+            continue
         _add_contract_tool(server, _CONTRACTS[name], implementation)

@@ -7,8 +7,12 @@
 		reverse_proxy mingligo-api:18082
 	}
 
-	handle /mcp /mcp/* {
-		reverse_proxy liki-mcp:8087
+	handle /free/mcp /free/mcp/* {
+		reverse_proxy counsel-mcp:8087
+	}
+
+	handle /pro/mcp /pro/mcp/* {
+		reverse_proxy counsel-mcp:8087
 	}
 
 	handle {

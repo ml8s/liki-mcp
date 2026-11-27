@@ -11,7 +11,7 @@ from counsel import mingligo_client  # noqa: E402
 from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS  # noqa: E402
 from counsel.contracts.schema import ToolContract  # noqa: E402
 from counsel.counsel_mcp import (  # noqa: E402
-    _make_app,
+    make_counsel_app,
     app,
     create_counsel_root_mcp,
 )
@@ -21,8 +21,8 @@ def test_docker_runtime_uses_configured_bind_host():
     dockerfile = (pathlib.Path(__file__).resolve().parents[2] / "Dockerfile").read_text(
         encoding="utf-8"
     )
-    assert 'LIKI_BIND_HOST=0.0.0.0' in dockerfile
-    assert '--host \\"${LIKI_BIND_HOST:-0.0.0.0}\\"' in dockerfile
+    assert 'COUNSEL_BIND_HOST=0.0.0.0' in dockerfile
+    assert '--host \\"${COUNSEL_BIND_HOST:-0.0.0.0}\\"' in dockerfile
     assert '--host", "0.0.0.0' not in dockerfile
 from counsel.mingligo_client import MingligoAPIError  # noqa: E402
 from counsel.mcp_tool_adapter import add_contract_tool  # noqa: E402
@@ -503,20 +503,20 @@ def test_healthz_remains_live_when_mingligo_dependency_is_down(monkeypatch):
 
 
 def test_readyz_rejects_invalid_timeout_configuration(monkeypatch):
-    monkeypatch.setenv("LIKI_READYZ_TIMEOUT_SECONDS", "not-a-number")
+    monkeypatch.setenv("COUNSEL_MCP_READYZ_TIMEOUT_SECONDS", "not-a-number")
     status, raw = _http_request("/readyz")
     assert status == 503
     assert json.loads(raw)["reason"] == "mingligo_dependency_unreachable"
 
 
 def test_metrics_route_is_always_on():
-    metrics_app = _make_app()
+    metrics_app = make_counsel_app()
     status, _raw = _http_request("/metrics", asgi_app=metrics_app)
     assert status == 200
 
 
 def test_metrics_route_renders_low_cardinality_counters(monkeypatch):
-    metrics_app = _make_app()
+    metrics_app = make_counsel_app()
     reset_metrics()
     observe_tool_request("bazi_yongshen", "bazi", "success", 0.01)
 
@@ -531,8 +531,8 @@ def test_metrics_route_renders_low_cardinality_counters(monkeypatch):
 
 
 def test_counsel_mcp_rejects_oversized_request_body(monkeypatch):
-    monkeypatch.setenv("LIKI_HTTP_MAX_BODY_BYTES", "16")
-    limited_app = _make_app()
+    monkeypatch.setenv("COUNSEL_MCP_HTTP_MAX_BODY_BYTES", "16")
+    limited_app = make_counsel_app()
     status, raw = _http_request(
         "/mcp",
         method="POST",
@@ -544,8 +544,8 @@ def test_counsel_mcp_rejects_oversized_request_body(monkeypatch):
 
 
 def test_counsel_mcp_counts_actual_request_bytes_even_with_small_content_length(monkeypatch):
-    monkeypatch.setenv("LIKI_HTTP_MAX_BODY_BYTES", "16")
-    limited_app = _make_app()
+    monkeypatch.setenv("COUNSEL_MCP_HTTP_MAX_BODY_BYTES", "16")
+    limited_app = make_counsel_app()
     status, raw = _http_raw_request(
         "/mcp",
         b"x" * 17,
@@ -627,14 +627,14 @@ def test_mingligo_client_records_terminal_status_metrics(monkeypatch):
 
 
 def test_counsel_mcp_is_public_without_locking_health():
-    public_app = _make_app()
+    public_app = make_counsel_app()
     status, _raw = _http_request("/healthz", asgi_app=public_app)
     assert status == 200
 
 
 def test_counsel_mcp_does_not_advertise_change_streams():
     """A static tool image must not invite clients to open listen streams."""
-    public_app = _make_app()
+    public_app = make_counsel_app()
 
     async def request_all():
         async with public_app.router.lifespan_context(public_app):
@@ -700,7 +700,7 @@ def test_mingligo_endpoint_requires_explicit_url(monkeypatch):
 def test_lifespan_fails_fast_without_mingligo_url(monkeypatch):
     """Startup must reject an empty MINGLIGO_API_URL before touching any domain."""
     monkeypatch.delenv("MINGLIGO_API_URL", raising=False)
-    test_app = _make_app()
+    test_app = make_counsel_app()
 
     async def enter_lifespan():
         async with test_app.router.lifespan_context(test_app):

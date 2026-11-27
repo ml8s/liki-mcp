@@ -1,11 +1,10 @@
 <h1 align="center">
-  <img src="assets/logo.svg" alt="Liki MCP logo" width="96" align="absmiddle">
-  Liki MCP
+  Liki MCP products
 </h1>
 
 <p align="center">
-  <strong>The production MCP runtime for Liki Astrology.</strong><br>
-  Grounded charts · Sourced judgments · Chinese naming · Liu Yao · Qi Men
+  <strong>Product runtimes maintained in the <code>liki-mcp</code> repository.</strong><br>
+  Current product: <code>counsel-mcp</code>
 </p>
 
 <p align="center">
@@ -16,163 +15,105 @@
   <a href="./README.zh.md"><img alt="中文" src="https://img.shields.io/badge/docs-中文-4A9E6B?style=flat-square"></a>
 </p>
 
-> **Looking for the assistant-facing product?** Install and use
-> [Liki Skill](https://github.com/ml8s/liki). This repository is the product
-> service behind it. For interactive charts, visit [liki.hk](https://liki.hk).
+## Naming contract
+
+`liki-mcp` is the repository name, not a deployed product. It can host one or
+more Liki product runtimes over time.
+
+| Layer | Name | Meaning |
+| --- | --- | --- |
+| Repository | `liki-mcp` | Source repository and ownership boundary |
+| Current product | `counsel-mcp` | The only deployed MCP product today |
+| Free surface | `/free/mcp` | Public Counsel tools |
+| Protected surface | `/pro/mcp` | Bearer-key guarded Counsel tools |
+| Fact API | `/mingligo/api/*` | MingliGo deterministic domain API |
+
+Do not introduce a runtime service, image, environment prefix, or public route
+called `liki-mcp`.
 
 ## Overview
 
-Liki MCP is one deployable product process. It combines deterministic Chinese
-metaphysics calculations with Liki's judgment, naming, and divination surfaces,
-then exposes them through a governed MCP contract. It does not generate charts
-by prompt alone: calculation facts come from
-[MingliGo](https://github.com/ml8s/mingligo), while counsel tools turn those
-facts into structured, evidence-backed answers.
-
-Like [Liki](https://github.com/ml8s/liki), this repository is a brand-facing
-product surface. It is intentionally Liki-specific: it owns the Liki product
-gateway, counsel semantics, expert assembly, paywall, and `hk.liki` MCP
-identities. It is not a general-purpose library or agent runtime.
+`counsel-mcp` exposes judgment, naming, divination, and useful-god tools through
+a governed MCP contract. It never invents charts from prompts: deterministic
+facts come from the MingliGo domain API, and Counsel turns those facts into
+structured, evidence-backed answers.
 
 ```mermaid
 flowchart LR
-    client["MCP client / product gateway"]
+    client["Web / Agent / MCP client"]
 
-    subgraph liki["Liki MCP process"]
-        product["/mcp product aggregate"]
-        counsel["/counsel/mcp"]
+    subgraph counsel["counsel-mcp"]
+        free["/free/mcp"]
+        pro["/pro/mcp"]
     end
 
-    engine["MingliGo fact service"]
+    api["mingligo-api<br>/mingligo/api"]
 
-    client -->|Streamable HTTP| product
-    client -->|Streamable HTTP| counsel
-    product -->|chart facts| engine
-    counsel -->|chart facts| engine
-
-    classDef client fill:#fff7ed,stroke:#ea580c,stroke-width:2px,color:#7c2d12
-    classDef product fill:#eef2ff,stroke:#4f46e5,stroke-width:2px,color:#312e81
-    classDef core fill:#ecfeff,stroke:#0891b2,stroke-width:2px,color:#164e63
-
-    class client client
-    class product,counsel product
-    class engine core
-    linkStyle default stroke:#94a3b8,stroke-width:2px
+    client --> free
+    client --> pro
+    free --> api
+    pro --> api
 ```
-
-Liki MCP keeps product concerns separate from the calculation core.
-[MingliGo](https://github.com/ml8s/mingligo) owns reproducible domain facts;
-this repository owns product routing, tool exposure, counsel, and the `hk.liki`
-release surface. [AgentGo](https://github.com/ml8s/agentgo) is used only to
-validate that generated expert deployment against the general runtime contract.
 
 ## MCP surfaces
 
-| Route | MCP identity | Purpose |
+| Route | Access | Purpose |
 | --- | --- | --- |
-| `/mcp` | `hk.liki/liki` | Product aggregate with tool allowlisting and optional paywall |
-| `/counsel/mcp` | `hk.liki/counsel` | Judgment, naming, Liu Yao, and Qi Men answer surface |
-| `/engine/mcp` | `hk.liki/engine` | Public chart-fact route proxied at the edge to MingliGo |
+| `/free/mcp` | Public | Counsel product tools |
+| `/pro/mcp` | Bearer key | Same tool implementation behind a protected policy surface |
 
-`/engine/mcp` is served by the independently deployable MingliGo MCP service.
-The product process mounts `/mcp` and `/counsel/mcp`; deployment routing joins
-all three public identities under one endpoint origin.
-
-The aggregate exposes chart tools for BaZi, Zi Wei, Liu Yao, BaZhai, Xuan Kong,
-Huangli, and cities, plus counsel tools for 用神, natal questions, annual
-analysis, naming, Liu Yao, and Qi Men. Raw `qimen_chart` is intentionally not
-exposed through the product aggregate; clients use the safer `qimen_ask`
-surface instead.
-
-## Why Liki MCP
-
-| Concern | What Liki MCP provides |
-| --- | --- |
-| Deterministic charts | MingliGo facts with explicit time, location, and school inputs |
-| Grounded judgment | Counsel outputs tied to structured factors and rules |
-| Product boundary | Frozen tool exposure and protection against raw-chart leakage |
-| Monetization | Optional AI A2M paywall with fail-closed payment authorization |
-| Operations | Health/readiness probes, metrics, and digest-pinned deployment inputs |
-| Expert assembly | Generated expert deployment validated by AgentGo |
+`COUNSEL_MCP_PRO_API_KEY` is fail-closed. If it is absent, `/pro/mcp` returns
+`503 pro_surface_not_configured`; if the bearer key is wrong, it returns
+`401 pro_surface_unauthorized`.
 
 ## Quick start
-
-Run the service locally:
 
 ```bash
 make run
 ```
 
-The service listens on `http://127.0.0.1:8087`. Point an MCP client at:
+With a local MingliGo API:
 
-```text
-http://127.0.0.1:8087/mcp
-http://127.0.0.1:8087/counsel/mcp
+```bash
+MINGLIGO_API_URL=http://127.0.0.1:18082/mingligo/api make run
 ```
 
-Tool calls require a reachable MingliGo MCP upstream. By default it is expected
-at `http://127.0.0.1:8081/mcp`; override it with `MINGLIGO_MCP_URL`. Check
-readiness with:
+Check:
 
 ```bash
 curl http://127.0.0.1:8087/healthz
 curl http://127.0.0.1:8087/readyz
 ```
 
-## Deployment
+The MCP endpoints are:
 
-The bundled compose file runs MingliGo MCP, Liki MCP, and an edge router.
-Images are digest-pinned; do not replace them with mutable tags in production.
-
-```bash
-cp deploy/.env.example deploy/.env
-# Replace both @sha256:000... values with immutable image digests.
-docker compose --env-file deploy/.env -f deploy/compose.yaml up -d
-
-curl http://127.0.0.1:8080/engine/mcp
-curl http://127.0.0.1:8080/counsel/mcp
-curl http://127.0.0.1:8080/mcp
+```text
+http://127.0.0.1:8087/free/mcp
+http://127.0.0.1:8087/pro/mcp
 ```
 
-## Development
+## Build
 
 ```bash
-make check      # compile sources and verify dependency parity
-make test       # counsel, gateway, unified, expert, and release tests
-make gate       # check + test
-make image-mcp  # build the unified product-service image
-```
-
-Expert assembly is generated from `expert/deployment/liki-expert`, the Liki
-Skill source, and the frozen tool catalog. Validate it with AgentGo:
-
-```bash
-make validate-expert
+make check          # compile and dependency-parity checks
+make test           # source gate plus extended local tests
+make image-counsel  # build the counsel-mcp image
 ```
 
 ## Architecture
 
-The detailed process and repository boundaries are in
-[`ARCHITECTURE.md`](./ARCHITECTURE.md). In short:
+- `mingligo` — pure domain computation and `/mingligo/api/*`.
+- `liki-mcp` — repository that hosts Liki product runtimes.
+- `counsel-mcp` — current product in this repository.
+- `liki` — installable Skill and user-facing distribution.
+- `liki-deploy` — routing, secrets, immutable images, and deployment.
 
-- `mingligo` — pure, typed Chinese-metaphysics calculation library and fact MCP.
-- `liki-mcp` — product aggregate, counsel, expert assembly, and release metadata.
-- `liki` — installable Skill and user-facing product distribution.
-- `liki-deploy` — deployment inputs, secrets, routing, and image resolution.
-
-The public routes and identities are frozen:
-
-```text
-/engine/mcp  -> hk.liki/engine
-/counsel/mcp -> hk.liki/counsel
-/mcp         -> hk.liki/liki
-```
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep the product/tool boundary explicit,
-never move deterministic domain rules into gateway or prompt code, and run
-`make gate` before submitting a change.
+Keep domain rules in MingliGo, product policy in Counsel, and deployment policy
+in liki-deploy. Run `make gate` before submitting a change.
 
 ## License
 

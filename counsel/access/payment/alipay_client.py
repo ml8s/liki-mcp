@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from gateway.config import AipayConfig
-from gateway.payment.proof import ProofComponents, VerifyResult, response_data, returned
+from counsel.access.config import AipayConfig
+from counsel.access.payment.proof import ProofComponents, VerifyResult, response_data, returned
 
 
 def seller_signature(params: dict[str, str], private_key: str) -> str:

@@ -18,7 +18,7 @@ def repository_source_files():
 
 class RepositoryBoundaries(unittest.TestCase):
     def test_owns_product_boundaries(self):
-        for name in ("counsel", "gateway", "expert", "scripts/release"):
+        for name in ("counsel", "counsel/access", "counsel/runtime", "expert", "scripts/release"):
             self.assertTrue((ROOT / name).exists(), f"missing product boundary: {name}")
 
     def test_does_not_import_mingligo_source(self):

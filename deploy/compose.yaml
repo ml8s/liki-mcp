@@ -10,74 +10,50 @@ x-container-security: &container-security
       max-file: "3"
 
 services:
-  mingligo-mcp:
-    image: ${MINGLIGO_MCP_IMAGE:?MINGLIGO_MCP_IMAGE is required}
-    expose: ["8081"]
-    environment:
-      MINGLIGO_SERVER_NAME: ${MINGLIGO_SERVER_NAME:-hk.liki/engine}
-      MINGLIGO_SERVER_TITLE: ${MINGLIGO_SERVER_TITLE:-Liki Engine}
-      MINGLIGO_SERVER_URL: ${MINGLIGO_SERVER_URL:-https://github.com/ml8s}
-    restart: unless-stopped
-    <<: *container-security
-    read_only: true
-    tmpfs:
-      - /tmp
-    networks:
-      - engine_internal
-    healthcheck:
-      test: ["CMD", "/usr/local/bin/mingligo-mcp", "--help"]
-      interval: 30s
-      timeout: 3s
-      retries: 3
-
   mingligo-api:
     image: ${MINGLIGO_API_IMAGE:?MINGLIGO_API_IMAGE is required}
     expose: ["18082"]
     environment:
       ADDR: :18082
+      BASE_PATH: /mingligo/api
     restart: unless-stopped
     <<: *container-security
     read_only: true
     networks:
-      - engine_internal
+      - mingligo_internal
     healthcheck:
       test: ["CMD", "/usr/local/bin/mingligo-api", "-healthcheck"]
       interval: 30s
       timeout: 3s
       retries: 3
 
-  liki-mcp:
-    image: ${LIKI_MCP_IMAGE:?LIKI_MCP_IMAGE is required}
+  counsel-mcp:
+    image: ${COUNSEL_MCP_IMAGE:?COUNSEL_MCP_IMAGE is required}
     expose: ["8087"]
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
-      LIKI_BIND_HOST: 0.0.0.0
-      LIKI_GIT_SHA: ${LIKI_GIT_SHA:-unknown}
-      LIKI_MCP_SERVER_NAME: ${LIKI_MCP_SERVER_NAME:-hk.liki/liki}
-      LIKI_COUNSEL_SERVER_NAME: ${LIKI_COUNSEL_SERVER_NAME:-hk.liki/counsel}
+      COUNSEL_BIND_HOST: 0.0.0.0
+      COUNSEL_MCP_GIT_SHA: ${COUNSEL_MCP_GIT_SHA:-unknown}
+      COUNSEL_MCP_SERVER_NAME: ${COUNSEL_MCP_SERVER_NAME:-hk.liki/counsel}
+      COUNSEL_MCP_SERVER_TITLE: ${COUNSEL_MCP_SERVER_TITLE:-Liki Counsel}
       MINGLIGO_API_URL: http://mingligo-api:18082/mingligo/api
-      LIKI_UPSTREAM_COUNSEL_URL: http://127.0.0.1:8087/counsel/mcp
-      LIKI_PAYWALL_ENABLED: ${LIKI_PAYWALL_ENABLED:-false}
-      LIKI_AIPAY_DB_PATH: /data/aipay.db
+      COUNSEL_MCP_PRO_API_KEY: ${COUNSEL_MCP_PRO_API_KEY:-}
     depends_on:
       mingligo-api:
-        condition: service_started
+        condition: service_healthy
     restart: unless-stopped
     <<: *container-security
     read_only: true
     tmpfs:
       - /tmp
-    volumes:
-      - liki_mcp_data:/data
     networks:
-      - edge
-      - engine_internal
+      - mingligo_internal
+      - counsel_internal
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8087/healthz', timeout=2)"]
-      interval: 10s
+      interval: 30s
       timeout: 3s
-      retries: 5
-      start_period: 10s
+      retries: 3
 
   edge:
     image: ${CADDY_IMAGE:-caddy:2-alpine}
@@ -87,6 +63,9 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
     environment:
       CADDY_ADMIN: off
+    depends_on:
+      counsel-mcp:
+        condition: service_healthy
     restart: unless-stopped
     <<: *container-security
     read_only: true
@@ -96,12 +75,12 @@ services:
       - /data
     networks:
       - edge
-      - engine_internal
-
-volumes:
-  liki_mcp_data:
+      - mingligo_internal
+      - counsel_internal
 
 networks:
   edge:
-  engine_internal:
+  mingligo_internal:
+    internal: true
+  counsel_internal:
     internal: true

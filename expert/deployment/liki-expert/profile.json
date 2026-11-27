@@ -5,7 +5,7 @@
   "mcpServers": [
     {
       "name": "counsel",
-      "endpointEnv": "LIKI_COUNSEL_URL"
+      "endpointEnv": "COUNSEL_MCP_URL"
     }
   ],
   "agents": [

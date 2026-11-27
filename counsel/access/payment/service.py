@@ -8,14 +8,14 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-import gateway.payment.alipay_client as alipay_client
-from gateway.config import AipayConfig, normalize_amount
-from gateway.order_store import OrderStore
-from gateway.payment.authorization import amounts_equal, order_usable
-from gateway.payment.fulfillment import completable, map_reservation
-from gateway.payment.order import FulfillmentState, OrderState, PendingOrder
-from gateway.payment.proof import ProofComponents, VerifyResult, decode_proof
-from gateway.payment.responses import Authorization, PaymentValidation, PaywallResponse, b64url_encode
+import counsel.access.payment.alipay_client as alipay_client
+from counsel.access.config import AipayConfig, normalize_amount
+from counsel.access.order_store import OrderStore
+from counsel.access.payment.authorization import amounts_equal, order_usable
+from counsel.access.payment.fulfillment import completable, map_reservation
+from counsel.access.payment.order import FulfillmentState, OrderState, PendingOrder
+from counsel.access.payment.proof import ProofComponents, VerifyResult, decode_proof
+from counsel.access.payment.responses import Authorization, PaymentValidation, PaywallResponse, b64url_encode
 
 
 class PaymentService:

@@ -1,7 +1,7 @@
 """Pure payment-order aggregate lifecycle contracts."""
 
 import pytest
-from gateway.payment.order import FulfillmentState, OrderState, OrderTransitionError, PaymentOrder, PendingOrder
+from counsel.access.payment.order import FulfillmentState, OrderState, OrderTransitionError, PaymentOrder, PendingOrder
 
 
 def _pending() -> PaymentOrder:

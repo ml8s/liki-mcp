@@ -2,20 +2,16 @@
 
 from __future__ import annotations
 
-import asyncio
 import base64
 import json
-from contextlib import asynccontextmanager
 from unittest.mock import MagicMock, patch
 
 import pytest
-from gateway.config import AipayConfig, GatewayConfig, UpstreamConfig
-from gateway.gateway import create_app
-from gateway.order_store import OrderStore
-from gateway.payment import PaymentService
-from gateway.payment.order import PendingOrder
-from httpx2 import ASGITransport, AsyncClient
-from mcp.types import CallToolResult
+from unittest.mock import patch
+from counsel.access.config import AipayConfig
+from counsel.access.order_store import OrderStore
+from counsel.access.payment import PaymentService
+from counsel.access.payment.order import PendingOrder
 
 
 def _aipay_config(enabled: bool = True) -> AipayConfig:
@@ -35,27 +31,8 @@ def _aipay_config(enabled: bool = True) -> AipayConfig:
     )
 
 
-def _gateway_config(aipay: AipayConfig) -> GatewayConfig:
-    return GatewayConfig(
-        server_name="liki-mcp",
-        server_title="LIKI product MCP",
-        server_version="0.1.0",
-        counsel=UpstreamConfig(
-            name="counsel",
-            url="http://counsel:8086/mcp",
-            timeout_seconds=35,
-        ),
-        exposed_tools={
-            "time_now": "counsel",
-            "subject_candidates": "counsel",
-        },
-        forbidden_tools=frozenset(),
-        aipay=aipay,
-    )
-
-
 def _pending(service: PaymentService) -> str:
-    with patch("gateway.payment.alipay_client.seller_signature", return_value="seller-signature"):
+    with patch("counsel.access.payment.alipay_client.seller_signature", return_value="seller-signature"):
         response = service.build_402_response("subject_candidates")
     assert response.status_code == 402
     encoded = response.headers["Payment-Needed"]
@@ -199,7 +176,7 @@ class TestPaymentService:
         assert service.authorize_paid_call("subject_candidates", None) is None
 
     def test_paid_tool_no_proof_returns_official_402(self, service):
-        with patch("gateway.payment.alipay_client.seller_signature", return_value="seller-signature"):
+        with patch("counsel.access.payment.alipay_client.seller_signature", return_value="seller-signature"):
             response = service.authorize_paid_call("subject_candidates", None)
         assert response is not None
         assert response.status_code == 402
@@ -257,115 +234,10 @@ class TestPaymentService:
             out_trade_no=order,
             amount="9.90",
         )
-        with patch("gateway.payment.alipay_client.seller_signature", return_value="seller-signature"):
+        with patch("counsel.access.payment.alipay_client.seller_signature", return_value="seller-signature"):
             response = service.authorize_paid_call(
                 "subject_candidates",
                 _proof(order),
             )
         assert response is not None
         assert response.status_code == 402
-
-
-class TestGatewayPaywall:
-    def test_paid_call_retries_with_proof_and_payment_validation(
-        self,
-        tmp_path,
-        monkeypatch,
-    ):
-        config = _gateway_config(_aipay_config())
-        service = PaymentService(
-            config.aipay,
-            OrderStore(str(tmp_path / "gateway.db")),
-        )
-        _pending(service)
-        order = service._store._get_conn().execute("SELECT out_trade_no FROM aipay_orders").fetchone()[0]
-        service._client = MagicMock()
-        service._client.execute.return_value = _verify_response(
-            out_trade_no=order,
-        )
-        proof = _proof(order)
-
-        import gateway.gateway as gateway_module
-        import gateway.tool_router as tool_router_module
-
-        monkeypatch.setattr(gateway_module, "load_config", lambda: config)
-        monkeypatch.setattr(gateway_module, "_payment_service", service)
-        monkeypatch.setattr(gateway_module, "_payment_config", config.aipay)
-
-        class FakeSession:
-            async def call_tool(self, name, arguments=None):
-                return CallToolResult(
-                    content=[],
-                    structuredContent={"candidates": []},
-                )
-
-        @asynccontextmanager
-        async def fake_upstream_session(upstream_config, **kwargs):
-            yield FakeSession()
-
-        monkeypatch.setattr(tool_router_module, "upstream_session", fake_upstream_session)
-        with patch.object(service, "confirm_fulfillment", return_value=True):
-
-            async def run():
-                app = create_app()
-                async with AsyncClient(
-                    transport=ASGITransport(app=app),
-                    base_url="http://test",
-                ) as client:
-                    return await client.post(
-                        "/mcp",
-                        json={
-                            "jsonrpc": "2.0",
-                            "id": 1,
-                            "method": "tools/call",
-                            "params": {
-                                "name": "subject_candidates",
-                                "arguments": {},
-                            },
-                        },
-                        headers={"Payment-Proof": proof},
-                    )
-
-            response = asyncio.run(run())
-
-        assert response.status_code == 200
-        assert "Payment-Validation" in response.headers
-        assert response.json()["result"]["structuredContent"] == {"candidates": []}
-        assert response.json()["result"]["content"] == []
-        assert "mcpContent" not in response.json()["result"]
-        assert response.json()["resource_id"] == "subject_candidates"
-        evidence = response.json()["content"]
-        assert evidence["resource_id"] == "subject_candidates"
-        assert evidence["content"] == {"candidates": []}
-        final = service._store.find_by_out_trade_no(order)
-        assert final is not None
-        assert final.fulfillment_state == "FULFILLED"
-
-    def test_batch_with_paid_tool_is_fail_closed(self, monkeypatch):
-        config = _gateway_config(_aipay_config())
-        import gateway.gateway as gateway_module
-
-        monkeypatch.setattr(gateway_module, "load_config", lambda: config)
-        monkeypatch.setattr(gateway_module, "_payment_service", None)
-        monkeypatch.setattr(gateway_module, "_payment_config", config.aipay)
-
-        async def run():
-            app = create_app()
-            async with AsyncClient(
-                transport=ASGITransport(app=app),
-                base_url="http://test",
-            ) as client:
-                return await client.post(
-                    "/mcp",
-                    json=[
-                        {
-                            "jsonrpc": "2.0",
-                            "id": 1,
-                            "method": "tools/call",
-                            "params": {"name": "subject_candidates", "arguments": {}},
-                        }
-                    ],
-                )
-
-        response = asyncio.run(run())
-        assert response.status_code == 400

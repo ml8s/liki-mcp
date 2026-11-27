@@ -12,23 +12,22 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_INDEX_URL=${PIP_INDEX_URL} \
     PIP_DEFAULT_TIMEOUT=${PIP_DEFAULT_TIMEOUT} \
-    LIKI_BIND_HOST=0.0.0.0 \
-    LIKI_GIT_SHA=${GIT_SHA}
+    COUNSEL_BIND_HOST=0.0.0.0 \
+    COUNSEL_MCP_GIT_SHA=${GIT_SHA}
 WORKDIR /app
 LABEL org.opencontainers.image.revision="${COMMIT}" \
       org.opencontainers.image.created="${BUILD_TIME}" \
-      org.opencontainers.image.title="liki-mcp" \
-      org.opencontainers.image.description="Unified Liki MCP product service"
+      org.opencontainers.image.title="counsel-mcp" \
+      org.opencontainers.image.description="Counsel MCP service"
 
 COPY requirements.lock /tmp/requirements.lock
 RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock --require-hashes \
  && python -m pip check
 
 COPY counsel /app/counsel
-COPY gateway /app/gateway
 COPY main.py /app/main.py
 
 RUN useradd --uid 10001 --no-create-home liki
 USER 10001
 EXPOSE 8087
-CMD ["sh", "-c", "exec python -m uvicorn main:app --host \"${LIKI_BIND_HOST:-0.0.0.0}\" --port \"${LIKI_BIND_PORT:-8087}\""]
+CMD ["sh", "-c", "exec python -m uvicorn main:app --host \"${COUNSEL_BIND_HOST:-0.0.0.0}\" --port \"${COUNSEL_BIND_PORT:-8087}\""]

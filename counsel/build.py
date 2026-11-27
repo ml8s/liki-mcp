@@ -7,4 +7,4 @@ import os
 
 def build_id() -> str:
     """Return the Git short SHA injected at image build time."""
-    return os.environ.get("LIKI_GIT_SHA", "").strip() or "unknown"
+    return os.environ.get("COUNSEL_MCP_GIT_SHA", "").strip() or "unknown"

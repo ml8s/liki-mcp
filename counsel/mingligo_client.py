@@ -25,7 +25,7 @@ from counsel.metrics import observe_mingligo_request
 API_TIMEOUT = int(os.environ.get("MINGLIGO_API_TIMEOUT_SECONDS", "30"))
 MAX_RETRIES = int(os.environ.get("MINGLIGO_API_MAX_RETRIES", "2"))
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
-HTTP_IDLE_TIMEOUT = float(os.environ.get("LIKI_HTTP_IDLE_TIMEOUT_SECONDS", "55"))
+HTTP_IDLE_TIMEOUT = float(os.environ.get("COUNSEL_MCP_HTTP_IDLE_TIMEOUT_SECONDS", "55"))
 CLIENT_INFO = {"name": "liki-counsel", "version": build_id()}
 
 _HTTP_TRANSPORT: Callable[[urllib.request.Request, int], Any] | None = None

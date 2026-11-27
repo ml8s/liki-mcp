@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from gateway.payment.order import FulfillmentResult, FulfillmentState, Order, OrderState
-from gateway.payment.responses import Authorization, PaywallResponse
+from counsel.access.payment.order import FulfillmentResult, FulfillmentState, Order, OrderState
+from counsel.access.payment.responses import Authorization, PaywallResponse
 
 
 def map_reservation(

@@ -10,19 +10,19 @@ SKILLS_DIR ?= $(abspath ../liki/skills)
 AGENTGO_DIR ?= $(abspath ../agentgo)
 GO ?= go
 
-.PHONY: help ci check test-unit test-extra test test-counsel test-gateway test-unified test-boundaries test-expert test-release gate test-local image-mcp image-expert validate-expert run
+.PHONY: help ci check test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
 
 ci: check test-unit ## CI-only checks with no service startup or cross-repo integration
 
-test-unit: test-gateway test-boundaries test-release ## Run repository-local unit and contract tests
+test-unit: test-access test-boundaries test-release ## Run repository-local unit and contract tests
 
-test-extra: test-counsel test-unified test-expert ## Run local checks that extend the CI subset
+test-extra: test-counsel test-surface test-expert ## Run local checks that extend the CI subset
 
 check: ## Static checks: compile sources and verify dependency parity
-	$(PYTHON) -m compileall -q counsel gateway main.py scripts tests
+	$(PYTHON) -m compileall -q counsel/runtime counsel main.py scripts tests
 	$(PYTHON) scripts/check_dependency_parity.py
 
 test: test-unit test-extra ## Run all service tests
@@ -35,11 +35,11 @@ test-local: ## Run full local MCP gate with a local MingliGo reference service
 test-counsel: ## Run counsel MCP tests
 	PYTHONPATH=. $(PYTHON) -m pytest tests/counsel -q
 
-test-gateway: ## Run product gateway MCP tests
-	PYTHONPATH=. $(PYTHON) -m pytest tests/product_gateway -q
+test-access: ## Run retained payment/access adapter tests
+	PYTHONPATH=. $(PYTHON) -m pytest tests/counsel_access -q
 
-test-unified: ## Run unified process composition tests
-	PYTHONPATH=. $(PYTHON) -m pytest tests/test_unified_service.py -q
+test-surface: ## Run free/pro surface composition tests
+	PYTHONPATH=. $(PYTHON) -m pytest tests/runtime -q
 
 test-boundaries: ## Run repository and product-boundary tests
 	PYTHONPATH=. $(PYTHON) -m pytest tests/test_repository_boundaries.py -q
@@ -50,14 +50,14 @@ test-expert: ## Run expert deployment generator tests
 test-release: ## Run release manifest tests
 	$(PYTHON) -m unittest discover -s scripts/release -p 'test_*.py'
 
-image-mcp: ## Build the unified Liki MCP image
+image-counsel: ## Build the Counsel MCP runtime image
 	docker build -f Dockerfile \
 		--build-arg GIT_SHA=$(GIT_SHA) \
 		--build-arg COMMIT=$(GIT_COMMIT) \
 		--build-arg BUILD_TIME=$(BUILD_TIME) \
 		--build-arg PIP_INDEX_URL=$(PIP_INDEX_URL) \
 		--build-arg PIP_DEFAULT_TIMEOUT=$(PIP_DEFAULT_TIMEOUT) \
-		-t $(IMAGE_REGISTRY)/liki-mcp:$(IMAGE_TAG) .
+		-t $(IMAGE_REGISTRY)/counsel-mcp:$(IMAGE_TAG) .
 
 $(SKILLS_DIR)/liki/SKILL.md:
 	@test -f "$@" || { echo "Liki skill source is required: $@" >&2; exit 2; }
@@ -89,5 +89,5 @@ validate-expert: ## Generate and validate the expert deployment with agentgo
 			--git-sha "$(GIT_SHA)" && \
 		cd "$(AGENTGO_DIR)" && $(GO) run ./cmd/agentgo validate -deployment "$$build_root/deployment.json"
 
-run: ## Run the unified Liki MCP locally
+run: ## Run Counsel MCP locally
 	PYTHONPATH=. $(PYTHON) -m uvicorn main:app --host 127.0.0.1 --port 8087

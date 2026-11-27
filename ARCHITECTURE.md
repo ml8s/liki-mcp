@@ -1,25 +1,61 @@
-# Liki MCP architecture
+# Liki MCP product architecture
 
-Liki MCP is one deployable product process. It exposes:
+## Repository versus product
 
-| Route | MCP identity | Purpose |
-|---|---|---|
-| `/counsel/mcp` | `hk.liki/counsel` | Judgment, assertions, naming, and divination answers |
-| `/mcp` | `hk.liki/liki` | Product aggregate with tool allowlist and paywall |
+`liki-mcp` is a product repository. It is not a deployed runtime and must not
+appear as a service, image, route, or environment prefix.
 
-The process mounts both surfaces in one Starlette application and runs their
-MCP session-manager lifespan. Deterministic charts are not duplicated here:
-it consumes `mingligo-mcp` over Streamable HTTP MCP.
+Current product:
 
-Repository boundaries:
+```text
+liki-mcp repository
+  └── counsel-mcp product
+        ├── /free/mcp
+        └── /pro/mcp
+```
 
-- `mingligo` owns pure Go fact computation. Its MCP is an example, not product.
-- `liki-mcp` owns counsel, the product gateway, expert assembly, and `hk.liki`
-  release metadata.
-- `liki` owns only the installable Skill distribution.
-- `liki-deploy` owns deployment inputs, secrets, routing, and immutable image
+Future product runtimes may be added to this repository, but each must have an
+explicit domain product name.
+
+## Runtime
+
+`counsel-mcp` is one implementation exposed through two policy surfaces:
+
+| Surface | Policy | Transport |
+| --- | --- | --- |
+| `/free/mcp` | `FREE_POLICY` | public |
+| `/pro/mcp` | `PRO_POLICY` | Bearer key |
+
+Both surfaces share tool implementations. Policies own tool visibility and
+access mode; they do not duplicate behavior.
+
+## Dependencies
+
+```text
+counsel-mcp
+  → mingligo-api /mingligo/api/*
+```
+
+MingliGo owns deterministic Chinese-metaphysics facts and canonical Views.
+Counsel owns judgment composition, naming policy, divination answers, and MCP
+tool contracts. Domain rules do not move into prompts or deployment code.
+
+## Repository boundaries
+
+- `mingligo` — pure domain computation and domain API.
+- `liki-mcp` — repository hosting Liki MCP products; current product is
+  `counsel-mcp`.
+- `liki` — installable Skill and user-facing product distribution.
+- `liki-deploy` — deployment inputs, secrets, routing, and immutable image
   resolution.
 
-The three public MCP routes and identities are frozen: `/engine/mcp ->
-hk.liki/engine`, `/counsel/mcp -> hk.liki/counsel`, and `/mcp ->
-hk.liki/liki`.
+## Public contract
+
+```text
+/free/mcp       -> counsel free tools
+/pro/mcp        -> counsel protected tools
+/mingligo/api/* -> deterministic domain facts
+```
+
+The retired aggregate routes are `/mcp`, `/counsel/mcp`, and `/engine/mcp`.
+They must not return.

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from gateway.config import normalize_amount
+from counsel.access.config import normalize_amount
 
 
 def amounts_equal(left: Any, right: Any) -> bool:

@@ -17,6 +17,7 @@ from starlette.routing import Route
 
 from counsel import mingligo_client  # noqa: E402
 from counsel.counsel_servers import create_counsel_root_mcp  # noqa: E402
+from counsel.runtime.policies import FREE_POLICY, SurfacePolicy  # noqa: E402
 from counsel.http_middleware import (
     BodyLimitMiddleware,
     MetricsMiddleware,
@@ -63,9 +64,9 @@ def _prewarm_caches() -> None:
         )
 
 
-def _make_app():
-    """Build the standard aggregate Starlette application."""
-    root_app = create_counsel_root_mcp().streamable_http_app(
+def make_counsel_app(policy: SurfacePolicy = FREE_POLICY):
+    """Build one Counsel MCP HTTP surface."""
+    root_app = create_counsel_root_mcp(policy).streamable_http_app(
         streamable_http_path="/mcp",
         json_response=True,
         stateless_http=True,
@@ -77,7 +78,7 @@ def _make_app():
 
     async def readyz(_request):
         try:
-            timeout = float(os.environ.get("LIKI_READYZ_TIMEOUT_SECONDS", "1"))
+            timeout = float(os.environ.get("COUNSEL_MCP_READYZ_TIMEOUT_SECONDS", "1"))
 
             def discover_mingligo():
                 return mingligo_client.server_info(
@@ -85,7 +86,7 @@ def _make_app():
                     timeout=timeout,
                 )
 
-            info = await anyio.to_thread.run_sync(discover_mingligo)
+            info = discover_mingligo()
         except (OSError, TimeoutError, ValueError, mingligo_client.MingligoAPIError):
             return JSONResponse(
                 {
@@ -146,7 +147,7 @@ def _make_app():
                 "MINGLIGO_API_URL is required "
                 "(MingliGo API endpoint, e.g. http://127.0.0.1:18082)"
             )
-        await anyio.to_thread.run_sync(_prewarm_caches)
+        _prewarm_caches()
         async with root_app.router.lifespan_context(root_app):
             yield
 
@@ -167,7 +168,7 @@ def _make_app():
                 BodyLimitMiddleware,
                 max_body_bytes=int(
                     os.environ.get(
-                        "LIKI_HTTP_MAX_BODY_BYTES",
+                        "COUNSEL_MCP_HTTP_MAX_BODY_BYTES",
                         str(1024 * 1024),
                     )
                 ),
@@ -176,4 +177,4 @@ def _make_app():
     )
 
 
-app = _make_app()
+app = make_counsel_app(FREE_POLICY)
