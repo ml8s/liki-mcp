@@ -1,10 +1,9 @@
-"""MingliGo upstream API client.
+"""MingliGo upstream API transport.
 
 counsel calls MingliGo domain facts over the REST API (POST /{method}). This
-module is pure transport: it decodes input, maps a small set of legacy call
-argument shapes to the API wire shape, calls the API, maps responses back to
-counsel's stable result shapes, and records metrics. It never produces or
-defaults a 命理 fact.
+module is pure transport: it calls the API, parses Problem Details, records
+metrics, and returns canonical domain Views. It never maps or rewrites a
+domain contract.
 """
 
 import http.client
@@ -130,74 +129,6 @@ def _is_auto_casting(params: dict) -> bool:
     return origin.get("mode") == "auto" or origin.get("fang_shi") == "auto"
 
 
-def _api_params(method: str, params: dict) -> dict:
-    """Map counsel's stable call arguments to the API wire shape."""
-    if method == "liuyao_chart" and "event" in params and "qi_gua" not in params:
-        ev = params["event"]
-        rec = ev.get("casting") or {}
-        ctx = ev.get("casting_context") or {}
-        api_rec: dict[str, Any] = {}
-        if "mode" in rec: api_rec["fang_shi"] = rec["mode"]
-        if "yaos" in rec: api_rec["yao_zhi"] = rec["yaos"]
-        if "dong_yao" in rec: api_rec["dong_yao"] = rec["dong_yao"]
-        if "coin_convention" in rec: api_rec["tong_qian_yue_ding"] = rec["coin_convention"]
-        if "rounds" in rec: api_rec["tong_qian_ji_lu"] = rec["rounds"]
-        api_rec.setdefault("yao_xu", rec.get("order", "bottom_up"))
-        api_ctx: dict[str, Any] = {}
-        if "standard_time" in ctx: api_ctx["shi_jian"] = ctx["standard_time"]
-        if "longitude" in ctx: api_ctx["jing_du"] = ctx["longitude"]
-        yong = ctx.get("yong_shen") or (ctx.get("focus") or {}).get("qu_yong") or (ctx.get("focus") or {}).get("yong_shen")
-        if yong:
-            api_ctx["qu_yong"] = yong
-        return {"qi_gua": {"qi_gua_ji_lu": api_rec, "qi_gua_qing_jing": api_ctx}}
-    if method == "liuyao_qigua" and "casting_context" in params:
-        origin = dict(params.get("origin") or {})
-        if "mode" in origin and "fang_shi" not in origin:
-            origin["fang_shi"] = origin.pop("mode")
-        if "yaos" in origin and "yao_zhi" not in origin:
-            origin["yao_zhi"] = origin.pop("yaos")
-        if "rounds" in origin and "tong_qian_ji_lu" not in origin:
-            origin["tong_qian_ji_lu"] = origin.pop("rounds")
-        if "coin_convention" in origin and "tong_qian_yue_ding" not in origin:
-            origin["tong_qian_yue_ding"] = origin.pop("coin_convention")
-        ctx_in = dict(params["casting_context"])
-        ctx: dict[str, Any] = {}
-        if "standard_time" in ctx_in:
-            ctx["shi_jian"] = ctx_in["standard_time"]
-        if "longitude" in ctx_in:
-            ctx["jing_du"] = ctx_in["longitude"]
-        focus = dict(ctx_in.get("focus") or {})
-        if "yong_shen" in ctx_in and "qu_yong" not in focus:
-            focus["qu_yong"] = ctx_in["yong_shen"]
-        if "kind" in focus and focus["kind"] == "yong_shen":
-            focus["kind"] = "qu_yong"
-        ctx["focus"] = focus
-        return {"origin": origin, "qi_gua_qing_jing": ctx}
-    return params
-
-
-def _api_result(method: str, doc: dict) -> dict:
-    """Map API domain Views back to counsel's stable result shapes."""
-    if method == "liuyao_chart" and "qi_gua" in doc:
-        return {"chart": doc.get("chart", {})}
-    if method == "liuyao_qigua" and "qi_gua" in doc:
-        qg = doc["qi_gua"]
-        rec = qg.get("qi_gua_ji_lu") or {}
-        ctx = qg.get("qi_gua_qing_jing") or {}
-        legacy_ctx = {"standard_time": ctx.get("shi_jian"), "longitude": ctx.get("jing_du")}
-        # Transport must not invent a 命理 fact. If the upstream omits qu_yong,
-        # omit yong_shen too and let the domain contract surface the omission.
-        yong = ctx.get("qu_yong")
-        if yong:
-            legacy_ctx["yong_shen"] = yong
-        return {"event": {"casting": {
-            "mode": rec.get("fang_shi"), "order": rec.get("yao_xu"),
-            "yaos": rec.get("yao_zhi"), "dong_yao": rec.get("dong_yao"),
-            "coin_convention": rec.get("tong_qian_yue_ding"), "rounds": rec.get("tong_qian_ji_lu"),
-        }, "casting_context": legacy_ctx}}
-    return doc
-
-
 def _problem_from_body(raw: bytes, status: int, reason: str) -> tuple[str, str]:
     """Extract stable Problem Details fields; never trust detail for control flow."""
     try:
@@ -211,7 +142,7 @@ def _problem_from_body(raw: bytes, status: int, reason: str) -> tuple[str, str]:
 
 
 def _post_once(method: str, params: dict, retries: int, timeout: float) -> dict:
-    body = json.dumps(_api_params(method, params)).encode("utf-8")
+    body = json.dumps(params).encode("utf-8")
     endpoint = _endpoint_parts(_api_url())
     path = f"{endpoint.path}/{method}" if endpoint.path else f"/{method}"
     request = urllib.request.Request(
@@ -258,7 +189,7 @@ def _post_once(method: str, params: dict, retries: int, timeout: float) -> dict:
             doc = json.loads(raw.decode("utf-8"))
             if not isinstance(doc, dict):
                 raise MingligoAPIError(f"{method}: response is not a JSON object")
-            return _api_result(method, doc)
+            return doc
         except HTTPError as e:
             kind, detail = _problem_from_body(e.read(), e.code, e.reason)
             error = MingligoAPIError(

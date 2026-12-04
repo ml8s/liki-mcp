@@ -18,21 +18,21 @@ def _allow_advisory() -> dict:
     }
 
 
-def create(*, event: dict) -> dict:
+def create(*, qi_gua: dict) -> dict:
     """组装 immutable liuyao case；本方法不创建新卦，也不读取 question/focus。"""
-    if not isinstance(event, dict):
-        raise ValueError("event must be an object")
-    casting = event.get("casting")
+    if not isinstance(qi_gua, dict):
+        raise ValueError("qi_gua must be an object")
+    casting = qi_gua.get("qi_gua_ji_lu")
     if not isinstance(casting, dict):
-        raise ValueError("event.casting must be an object")
-    if casting.get("mode") == "auto":
+        raise ValueError("event.qi_gua_ji_lu must be an object")
+    if casting.get("fang_shi") == "auto":
         raise ValueError("liuyao case cannot create a new casting event")
-    result = build_liuyao_factors(event=event)
+    result = build_liuyao_factors(qi_gua=qi_gua)
     projected = result["factors"]
     case = build_case(
         technique="liuyao",
         payload={
-            "event": event,
+            "qi_gua": qi_gua,
             "chart": projected["liuyao_chart"],
             "evidence": projected["evidence"],
             "timing_plan": project_timing_plan(projected),

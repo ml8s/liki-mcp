@@ -13,13 +13,10 @@ def _with_id(item: dict, fact_id: str) -> dict:
 
 def project_factors(
     *,
-    casting: dict,
     chart: dict,
     analysis: dict,
 ) -> dict:
     """把 MingliGo chart/analysis 投影为稳定解释上下文。"""
-    if not isinstance(casting, dict):
-        raise ValueError("casting must be an object")
     if not isinstance(chart, dict):
         raise ValueError("chart must be an object")
     if not isinstance(analysis, dict):
@@ -243,7 +240,6 @@ def project_factors(
     }
 
     return {
-        "casting": casting_projection(casting),
         "liuyao_chart": chart,
         "evidence": evidence,
         "analysis": analysis_output,
@@ -253,16 +249,3 @@ def project_factors(
             "forbidden": ["absolute_guarantee"],
         },
     }
-
-
-def casting_projection(casting: dict) -> dict:
-    projected = {
-        "mode": casting.get("mode"),
-        "order": casting.get("order", "bottom_up"),
-        "yaos": casting.get("yaos", []),
-        "dong_yao": casting.get("dong_yao", []),
-    }
-    if projected["mode"] == "coins":
-        projected["coin_convention"] = casting.get("coin_convention")
-        projected["rounds"] = casting.get("rounds", [])
-    return projected

@@ -6,18 +6,18 @@ from pydantic import BaseModel, ValidationError
 
 
 def _liuyao_event(*, yong_shen="世爻"):
-    event = {
-        "casting": {
-            "mode": "yaos", "order": "bottom_up",
-            "yaos": [7, 7, 7, 7, 7, 7], "dong_yao": [],
+    qi_gua = {
+        "qi_gua_ji_lu": {
+            "fang_shi": "yaos", "yao_xu": "bottom_up",
+            "yao_zhi": [7, 7, 7, 7, 7, 7], "dong_yao": [],
         },
-        "casting_context": {
-            "standard_time": "2026-10-01T10:00:00+08:00",
-            "longitude": 116.4,
+        "qi_gua_qing_jing": {
+            "shi_jian": "2026-10-01T10:00:00+08:00",
+            "jing_du": 116.4,
         },
     }
-    event["casting_context"]["yong_shen"] = yong_shen
-    return event
+    qi_gua["qi_gua_qing_jing"]["qu_yong"] = yong_shen
+    return qi_gua
 
 
 def _rejects(model: type[BaseModel], instance: dict) -> None:
@@ -30,17 +30,17 @@ def _accepts(model: type[BaseModel], instance: dict) -> None:
 
 
 def test_liuyao_ask_input_rejects_ambiguous_sources_and_modes():
-    base = {"event": _liuyao_event()}
-    auto_event = dict(base["event"])
-    auto_event["casting"] = {"mode": "auto"}
-    _rejects(LiuyaoAskInput, {**base, "casting": base["event"]["casting"]})
-    _rejects(LiuyaoAskInput, {"event": auto_event})
+    base = {"qi_gua": _liuyao_event()}
+    auto_qigua = dict(base["qi_gua"])
+    auto_qigua["qi_gua_ji_lu"] = {"fang_shi": "auto"}
+    _rejects(LiuyaoAskInput, {**base, "qi_gua_ji_lu": base["qi_gua"]["qi_gua_ji_lu"]})
+    _rejects(LiuyaoAskInput, {"qi_gua": auto_qigua})
     _rejects(LiuyaoAskInput, {**base, "perspective": "male"})
     _accepts(LiuyaoAskInput, base)
 
 
 def test_liuyao_ask_input_rejects_topic_field():
-    base = {"event": _liuyao_event()}
+    base = {"qi_gua": _liuyao_event()}
     _rejects(LiuyaoAskInput, {**base, "topic": "career"})
     assert "topic" not in LiuyaoAskInput.model_json_schema()["properties"]
 

@@ -20,15 +20,18 @@ OPAQUE_CONDITIONALS = ("if", "then", "else", "not")
 LEGACY_INPUT_FIELDS = {
     "birth_time": "subject.standard_time",
     "birth_longitude": "subject.longitude",
-    "qi_gua": "flat standard_time/longitude",
     "qi_gua_time": "standard_time",
     "qi_gua_longitude": "longitude",
-    "qi_ju": "flat standard_time/longitude",
     "qi_ju_time": "standard_time",
     "qi_ju_longitude": "longitude",
     "location": "longitude",
     "place_longitude": "longitude",
     "start_time": "standard_time",
+    "casting": "qi_gua.qi_gua_ji_lu",
+    "casting_context": "qi_gua.qi_gua_qing_jing",
+    "event": "qi_gua",
+    "coin_convention": "qi_gua_ji_lu.tong_qian_yue_ding",
+    "rounds": "qi_gua_ji_lu.tong_qian_ji_lu",
 }
 
 

@@ -6,15 +6,15 @@ from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from counsel.divination.tools.divination_rpc import mingligo_data  # noqa: E402
 
 LIUYAO_ARGS = {
-    "event": {
-        "casting": {
-            "mode": "yaos", "order": "bottom_up",
-            "yaos": [7, 8, 7, 8, 7, 8], "dong_yao": [],
+    "qi_gua": {
+        "qi_gua_ji_lu": {
+            "fang_shi": "yaos", "yao_xu": "bottom_up",
+            "yao_zhi": [7, 8, 7, 8, 7, 8], "dong_yao": [],
         },
-        "casting_context": {
-            "standard_time": "2026-10-01T10:00:00+08:00",
-            "longitude": 116.4,
-            "yong_shen": "世爻",
+        "qi_gua_qing_jing": {
+            "shi_jian": "2026-10-01T10:00:00+08:00",
+            "jing_du": 116.4,
+            "qu_yong": "世爻",
         },
     },
 }
@@ -55,26 +55,29 @@ def test_liuyao_ask_returns_self_contained_reading():
     assert all("applies" not in item for item in got["condition_candidates"])
 
 
-def test_liuyao_ask_coins_uses_raw_outcomes_and_mingligo_normalization():
-    """Guard the full counsel -> MingliGo coins contract, not mocked projections."""
+def test_liuyao_ask_uses_canonical_mingligo_coins_view():
+    """Guard the canonical counsel -> MingliGo coins contract without adapters."""
     srv = create_counsel_root_mcp()
     qigua = mingligo_data("liuyao_qigua", {
-        "origin": {"mode": "coins", "rounds": LIUYAO_COINS_ROUNDS},
-        "casting_context": {
-            "standard_time": "2026-10-01T10:00:00+08:00",
-            "longitude": 116.4,
+        "origin": {
+            "fang_shi": "coins",
+            "tong_qian_ji_lu": LIUYAO_COINS_ROUNDS,
+        },
+        "qi_gua_qing_jing": {
+            "shi_jian": "2026-10-01T10:00:00+08:00",
+            "jing_du": 116.4,
             "focus": {"kind": "matter", "matter": "career"},
         },
-    })["event"]
+    })["qi_gua"]
     got = asyncio.run(
-        srv.call_tool("liuyao_ask", {"event": qigua})
+        srv.call_tool("liuyao_ask", {"qi_gua": qigua})
     ).structured_content
 
-    assert qigua["casting"]["mode"] == "coins"
-    assert qigua["casting"]["coin_convention"] == {"正": 3, "反": 2}
-    assert qigua["casting"]["yaos"] == [8, 7, 6, 9, 7, 8]
-    assert qigua["casting"]["dong_yao"] == [3, 4]
-    for position, round_value in enumerate(qigua["casting"]["rounds"], 1):
+    assert qigua["qi_gua_ji_lu"]["fang_shi"] == "coins"
+    assert qigua["qi_gua_ji_lu"]["tong_qian_yue_ding"] == {"正": 3, "反": 2}
+    assert qigua["qi_gua_ji_lu"]["yao_zhi"] == [8, 7, 6, 9, 7, 8]
+    assert qigua["qi_gua_ji_lu"]["dong_yao"] == [3, 4]
+    for position, round_value in enumerate(qigua["qi_gua_ji_lu"]["tong_qian_ji_lu"], 1):
         assert round_value["position"] == position
         assert round_value["yao_value"] in {6, 7, 8, 9}
         assert round_value["is_dong_yao"] == (round_value["yao_value"] in {6, 9})

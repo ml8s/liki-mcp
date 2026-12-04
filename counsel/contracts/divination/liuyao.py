@@ -27,62 +27,62 @@ DongYaoPositions = Annotated[
 ]
 
 class LiuyaoCoinConvention(BaseModel):
-    """MingliGo's fixed coin scoring convention."""
+    """MingliGo's canonical fixed coin scoring convention."""
 
     model_config = ConfigDict(extra="forbid")
     heads: Literal[3] = Field(serialization_alias="正", validation_alias="正", description="正面记 3。")
     tails: Literal[2] = Field(serialization_alias="反", validation_alias="反", description="反面记 2。")
 
 
-class LiuyaoCoinsCastingReceipt(BaseModel):
-    """Coins casting returned by liuyao_qigua."""
+class LiuyaoCoinsCastingRecord(BaseModel):
+    """Canonical MingliGo coins casting record."""
 
     model_config = ConfigDict(extra="forbid")
-    mode: Literal["coins"] = Field(description="起卦方式。")
-    order: Literal["bottom_up"] = Field(description="爻序。")
-    coin_convention: LiuyaoCoinConvention | None = Field(
+    fang_shi: Literal["coins"] = Field(description="起卦方式。")
+    yao_xu: Literal["bottom_up"] = Field(description="爻序。")
+    tong_qian_yue_ding: LiuyaoCoinConvention | None = Field(
         default=None,
         description="铜钱记分约定。",
     )
-    rounds: list[LiuyaoCastingRoundsItem] = Field(description="六组铜钱记录。")
-    yaos: Annotated[list[Annotated[int, Field(ge=6, le=9)]], Field(min_length=6, max_length=6)] = Field(description="六个爻值。")
+    tong_qian_ji_lu: list[LiuyaoCastingRoundsItem] = Field(description="六组铜钱记录。")
+    yao_zhi: Annotated[list[Annotated[int, Field(ge=6, le=9)]], Field(min_length=6, max_length=6)] = Field(description="六个爻值。")
     dong_yao: DongYaoPositions = Field(description="动爻位置列表，1-6。")
 
 
-class LiuyaoYaosCastingReceipt(BaseModel):
-    """Direct line-value casting returned by liuyao_qigua."""
+class LiuyaoYaosCastingRecord(BaseModel):
+    """Canonical MingliGo direct line-value casting record."""
 
     model_config = ConfigDict(extra="forbid")
-    mode: Literal["yaos"] = Field(description="起卦方式。")
-    order: Literal["bottom_up"] = Field(description="爻序。")
-    yaos: Annotated[list[Annotated[int, Field(ge=6, le=9)]], Field(min_length=6, max_length=6)] = Field(description="六个爻值。")
+    fang_shi: Literal["yaos"] = Field(description="起卦方式。")
+    yao_xu: Literal["bottom_up"] = Field(description="爻序。")
+    yao_zhi: Annotated[list[Annotated[int, Field(ge=6, le=9)]], Field(min_length=6, max_length=6)] = Field(description="六个爻值。")
     dong_yao: DongYaoPositions = Field(description="动爻位置列表，1-6。")
 
 
-LiuyaoCasting = LiuyaoCoinsCastingReceipt | LiuyaoYaosCastingReceipt
+LiuyaoCastingRecord = LiuyaoCoinsCastingRecord | LiuyaoYaosCastingRecord
 
 
-class LiuyaoCastingContext(BaseModel):
-    """Immutable casting context bound at qigua time."""
+class LiuyaoQiguaContext(BaseModel):
+    """Canonical immutable qigua context bound at casting time."""
 
     model_config = ConfigDict(extra="forbid")
-    standard_time: Annotated[str, Field(json_schema_extra={"format": "date-time"})] = Field(
+    shi_jian: Annotated[str, Field(json_schema_extra={"format": "date-time"})] = Field(
         description="起卦地标准时间 RFC3339（无 DST）。",
     )
-    longitude: Annotated[float, Field(ge=-180, le=180)] = Field(
+    jing_du: Annotated[float, Field(ge=-180, le=180)] = Field(
         description="起卦地经度（-180..180）。",
     )
-    yong_shen: Literal["父母", "兄弟", "官鬼", "妻财", "子孙", "世爻", "应爻"] = Field(
-        description="起卦时解析出的用神；chart/ask 唯一取用依据。",
+    qu_yong: Literal["父母", "兄弟", "官鬼", "妻财", "子孙", "世爻", "应爻"] = Field(
+        description="起卦时解析出的取用；chart/ask 唯一取用依据。",
     )
 
 
-class LiuyaoCastingEvent(BaseModel):
-    """Immutable minimal casting event shared by chart and ask."""
+class LiuyaoQiguaEvent(BaseModel):
+    """Canonical immutable qigua event shared by chart and ask."""
 
     model_config = ConfigDict(extra="forbid")
-    casting: LiuyaoCasting = Field(description="一次起卦的完整源事实。")
-    casting_context: LiuyaoCastingContext = Field(
+    qi_gua_ji_lu: LiuyaoCastingRecord = Field(description="一次起卦的完整源事实。")
+    qi_gua_qing_jing: LiuyaoQiguaContext = Field(
         description="起卦地标准时间、经度与解析出的用神。",
     )
 
@@ -91,8 +91,8 @@ class LiuyaoAskInput(BaseModel):
     """解读一个已存在的六爻卦象事件所需的输入。"""
 
     model_config = ConfigDict(extra="forbid")
-    event: LiuyaoCastingEvent = Field(
-        description="liuyao_qigua 返回的不可变卦象事件；ask 只读取 casting 与 yong_shen。",
+    qi_gua: LiuyaoQiguaEvent = Field(
+        description="liuyao_qigua 返回的不可变卦象事件；ask 只读取 qi_gua_ji_lu 与 qi_gua_qing_jing.qu_yong。",
     )
 
 
@@ -612,8 +612,8 @@ class LiuyaoSafetyAdvisory(BaseModel):
 
 class LiuyaoCase(BaseModel):
     model_config = ConfigDict(extra="forbid", title="六爻 immutable case 契约", json_schema_extra={"$id": "liki:liuyao-case"})
-    event: LiuyaoCastingEvent = Field(
-        description="Immutable casting event shared by chart and ask.",
+    qi_gua: LiuyaoQiguaEvent = Field(
+        description="Canonical immutable qigua event shared by chart and ask.",
     )
     chart: LiuyaoChart = Field(
         description="Structural Liuyao chart, including judgment-layer analysis.",
@@ -683,7 +683,7 @@ class LiuyaoAskOutput(BaseModel):
 
 TOOL_LIUYAO_ASK = ToolContract(
     name="liuyao_ask",
-    description="解读一个已存在的六爻卦象事件。必须传入 liuyao_qigua 返回的完整 event；ask 只读取 event.casting 与 event.casting_context.yong_shen，不接触 question/topic。返回基于用神的证据、应期候选与受控解读，由调用方结合用户问题做领域化解释。本方法不创建新卦。需要时空方位决策时改用 qimen_ask。",
+    description="解读一个已存在的六爻卦象事件。必须传入 liuyao_qigua 返回的完整 qi_gua；ask 只读取 qi_gua_ji_lu 与 qi_gua_qing_jing.qu_yong，不接触 question/topic。返回基于用神的证据、应期候选与受控解读，由调用方结合用户问题做领域化解释。本方法不创建新卦。需要时空方位决策时改用 qimen_ask。",
     input=LiuyaoAskInput,
     output=LiuyaoAskOutput,
     annotations={"readOnlyHint": True, "idempotentHint": True},

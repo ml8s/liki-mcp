@@ -9,17 +9,13 @@ from counsel.guards import require_object
 
 def factors(
     *,
-    event: dict,
+    qi_gua: dict,
 ) -> dict:
     """排盘并返回 MingliGo raw chart 与稳定因子投影。"""
-    require_object(event, "event")
-    casting = event.get("casting")
-    context = event.get("casting_context")
-    require_object(casting, "event.casting")
-    require_object(context, "event.casting_context")
+    require_object(qi_gua, "qi_gua")
 
     params: dict[str, Any] = {
-        "event": event,
+        "qi_gua": qi_gua,
     }
     result = mingligo_data("liuyao_chart", params)
     chart = result.get("chart")
@@ -40,10 +36,6 @@ def factors(
         "tomb_school": (chart.get("fang_fa_kou_jing") or {}).get("mu_ku_liu_pai"),
     }
 
-    factors = project_factors(
-        casting=casting,
-        chart=chart,
-        analysis=analysis,
-    )
+    factors = project_factors(chart=chart, analysis=analysis)
     factors["liuyao_chart"] = chart
     return {"factors": factors}
