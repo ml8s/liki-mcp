@@ -38,6 +38,13 @@ class RepositoryBoundaries(unittest.TestCase):
         ]
         self.assertEqual(matches, [])
 
+    def test_local_gate_uses_domain_api_only(self):
+        text = (ROOT / "scripts" / "test-local.sh").read_text(encoding="utf-8")
+        for marker in ("mingligo-mcp", "MINGLIGO_MCP", "compare_api_mcp"):
+            self.assertNotIn(marker, text)
+        self.assertIn("./examples/mingligo-api", text)
+        self.assertIn("MINGLIGO_API_URL", text)
+
 
 if __name__ == "__main__":
     unittest.main()
