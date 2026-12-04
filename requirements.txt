@@ -1,5 +1,4 @@
 mcp==2.3.0
-httpx2==2.13.1
 anyio==4.15.1
 starlette==1.6.0
 pydantic==2.13.5
