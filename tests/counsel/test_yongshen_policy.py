@@ -247,7 +247,7 @@ def test_hidden_rooted_officer_breaks_cong_wang_verification():
 
     assert result["status"] == "needs_review"
     assert result["rule_id"] == "YS-CG-UNVERIFIED"
-    assert any(item["source"] == "cong_ge" for item in result["evidence"])
+    assert any(item["source"] == "cong_ge" for item in result["support_items"])
 
 
 def test_hidden_rooted_resource_breaks_cong_sha_verification():

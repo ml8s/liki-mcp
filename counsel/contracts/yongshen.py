@@ -71,22 +71,22 @@ class YongShenGeJuContext(BaseModel):
     theme: str = Field(description="格局主题。")
 
 
-class YongShenFactsEvidence(BaseModel):
-    """MingliGo facts evidence record."""
+class YongShenFactsSupportItem(BaseModel):
+    """MingliGo facts support item record."""
 
     model_config = ConfigDict(extra="forbid")
-    source: Literal["facts"] = Field(description="证据来源。")
+    source: Literal["facts"] = Field(description="支持项来源。")
     month_zhi: Zhi = Field(description="月支。")
     day_master_stem: Gan = Field(description="日主天干。")
     day_master_element: Wuxing = Field(description="日主五行。")
     season_is_extreme: bool = Field(description="季节是否极端。")
 
 
-class YongShenFuYiEvidence(BaseModel):
-    """扶抑 evidence record."""
+class YongShenFuYiSupportItem(BaseModel):
+    """扶抑 support item record."""
 
     model_config = ConfigDict(extra="forbid")
-    source: Literal["fu_yi"] = Field(description="证据来源。")
+    source: Literal["fu_yi"] = Field(description="支持项来源。")
     qiang_ruo: str = Field(description="身强弱。")
     pattern: str = Field(description="扶抑结构模式。")
     ri_gan_gen: str = Field(description="通根类型。")
@@ -97,11 +97,11 @@ class YongShenFuYiEvidence(BaseModel):
     ji: YongWuxing = Field(description="扶抑候选忌神；缺省为 无候选。")
 
 
-class YongShenTiaoHouEvidence(BaseModel):
-    """调候 evidence record."""
+class YongShenTiaoHouSupportItem(BaseModel):
+    """调候 support item record."""
 
     model_config = ConfigDict(extra="forbid")
-    source: Literal["tiao_hou"] = Field(description="证据来源。")
+    source: Literal["tiao_hou"] = Field(description="支持项来源。")
     primary_wuxing: YongWuxing = Field(description="主调候五行。")
     secondary_wuxing: SecondaryWuxing = Field(description="辅调候五行；缺失时为 无辅调候。")
     secondary_condition: str = Field(description="辅调候条件。")
@@ -118,22 +118,22 @@ class YongShenTiaoHouEvidence(BaseModel):
     control_wuxing: YongWuxing = Field(description="调候控制五行。")
 
 
-class YongShenGeJuEvidence(BaseModel):
-    """格局 evidence record."""
+class YongShenGeJuSupportItem(BaseModel):
+    """格局 support item record."""
 
     model_config = ConfigDict(extra="forbid")
-    source: Literal["ge_ju"] = Field(description="证据来源。")
+    source: Literal["ge_ju"] = Field(description="支持项来源。")
     pattern: str = Field(description="格局名称。")
     pattern_god_ten_god: TenGodNoGod = Field(description="格神十神；无格神为 无格神。")
     pattern_god_source: str = Field(description="格神取用来源。")
     is_clear: bool = Field(description="格局是否清纯。")
 
 
-class YongShenCongGeEvidence(BaseModel):
-    """从格复核 evidence record."""
+class YongShenCongGeSupportItem(BaseModel):
+    """从格复核 support item record."""
 
     model_config = ConfigDict(extra="forbid")
-    source: Literal["cong_ge"] = Field(description="证据来源。")
+    source: Literal["cong_ge"] = Field(description="支持项来源。")
     pattern: str = Field(description="从格候选标签。")
     is_verified: bool = Field(description="从格双证是否通过。")
     is_fake_candidate: bool = Field(description="是否为假从格候选。")
@@ -144,12 +144,12 @@ class YongShenCongGeEvidence(BaseModel):
     bi_jie_rooted_count: int = Field(description="有根比劫数量；任一有根比劫即破从弱。")
 
 
-YongShenEvidence = (
-    YongShenFactsEvidence
-    | YongShenFuYiEvidence
-    | YongShenTiaoHouEvidence
-    | YongShenGeJuEvidence
-    | YongShenCongGeEvidence
+YongShenSupportItem = (
+    YongShenFactsSupportItem
+    | YongShenFuYiSupportItem
+    | YongShenTiaoHouSupportItem
+    | YongShenGeJuSupportItem
+    | YongShenCongGeSupportItem
 )
 
 
@@ -169,8 +169,8 @@ class SelectedYongShen(BaseModel):
     ge_ju_context: YongShenGeJuContext = Field(
         description="用神裁决关联的格局上下文。",
     )
-    evidence: list[YongShenEvidence] = Field(
-        description="按来源标记的裁决证据。",
+    support_items: list[YongShenSupportItem] = Field(
+        description="按来源标记的裁决支持项。",
     )
 
 
@@ -178,6 +178,6 @@ __all__ = [
     "SelectedYongShen",
     "YongShenChoice",
     "YongShenConflict",
-    "YongShenCongGeEvidence",
-    "YongShenEvidence",
+    "YongShenCongGeSupportItem",
+    "YongShenSupportItem",
 ]

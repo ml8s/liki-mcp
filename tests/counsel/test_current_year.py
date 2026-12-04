@@ -48,7 +48,7 @@ def _fake_call(cst):
             return {"data": {"nian": {"gan": gan, "zhi": zhi}, "birth_year": int(gt[:4])}}
         if name == "ziwei_chart":
             return {"data": {"birth_year": LUNAR[_date(gt)]}}
-        if name == "bazi_liupan":
+        if name == "bazi_liunian":
             year = BAZI[_date(gt)]
             gan, zhi = GZ[year]
             return {
@@ -62,7 +62,7 @@ def _fake_call(cst):
                     ]
                 }
             }
-        if name == "ziwei_liupan":
+        if name == "ziwei_liunian":
             year = LUNAR[_date(gt)]
             return {
                 "data": {

@@ -1,4 +1,4 @@
-"""Projections for yongshen context, evidence, and the public decision."""
+"""Projections for yongshen context, support items, and the public decision."""
 
 from typing import Any
 
@@ -10,7 +10,7 @@ PUBLISHED_FIELDS = (
     "conflicts",
     "rule_id",
     "ge_ju_context",
-    "evidence",
+    "support_items",
     "policy_id",
 )
 
@@ -30,7 +30,7 @@ def ge_ju_context(facts: dict, derived: dict, policy: dict) -> dict:
     }
 
 
-def evidence(facts: dict, derived: dict, policy: dict) -> list[dict]:
+def support_items(facts: dict, derived: dict, policy: dict) -> list[dict]:
     return [
         {
             "source": "facts",
@@ -39,14 +39,14 @@ def evidence(facts: dict, derived: dict, policy: dict) -> list[dict]:
             "day_master_element": facts.get("day_master_element", ""),
             "season_is_extreme": derived.get("season_is_extreme", False),
         },
-        _fu_yi_evidence(facts),
-        _tiao_hou_evidence(facts, derived),
-        _ge_ju_evidence(facts, derived),
-        _cong_ge_evidence(facts, derived),
+        _fu_yi_support_item(facts),
+        _tiao_hou_support_item(facts, derived),
+        _ge_ju_support_item(facts, derived),
+        _cong_ge_support_item(facts, derived),
     ]
 
 
-def _fu_yi_evidence(facts: dict) -> dict:
+def _fu_yi_support_item(facts: dict) -> dict:
     fu_yi = facts.get("fu_yi") or {}
     basis = fu_yi.get("basis") or {}
     return {
@@ -67,7 +67,7 @@ def _secondary(value: Any) -> Any:
     return NO_SECONDARY if value in ("", None, NO_CANDIDATE) else value
 
 
-def _tiao_hou_evidence(facts: dict, derived: dict) -> dict:
+def _tiao_hou_support_item(facts: dict, derived: dict) -> dict:
     tiao_hou = facts.get("tiao_hou") or {}
     return {
         "source": "tiao_hou",
@@ -88,7 +88,7 @@ def _tiao_hou_evidence(facts: dict, derived: dict) -> dict:
     }
 
 
-def _ge_ju_evidence(facts: dict, derived: dict) -> dict:
+def _ge_ju_support_item(facts: dict, derived: dict) -> dict:
     ge_ju = facts.get("ge_ju") or {}
     return {
         "source": "ge_ju",
@@ -99,7 +99,7 @@ def _ge_ju_evidence(facts: dict, derived: dict) -> dict:
     }
 
 
-def _cong_ge_evidence(facts: dict, derived: dict) -> dict:
+def _cong_ge_support_item(facts: dict, derived: dict) -> dict:
     fu_yi = facts.get("fu_yi") or {}
     return {
         "source": "cong_ge",

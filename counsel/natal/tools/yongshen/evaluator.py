@@ -2,9 +2,9 @@
 
 from .context import YongShenEvaluationError, load_policy
 from .context import enrich_facts as _enrich_facts
-from .evidence import evidence as _evidence
-from .evidence import ge_ju_context as _ge_ju_context
-from .evidence import published_yongshen
+from .support_items import support_items as _support_items
+from .support_items import ge_ju_context as _ge_ju_context
+from .support_items import published_yongshen
 from .scoring import apply_derived as _apply_derived
 from .selection import apply_then as _apply_then
 from .selection import finalize as _finalize
@@ -27,6 +27,6 @@ def resolve_yongshen(bazi_chart: dict) -> dict:
     result = _apply_then(rule, facts, derived)
     _finalize(result, policy)
     result["ge_ju_context"] = _ge_ju_context(facts, derived, policy)
-    result["evidence"] = _evidence(facts, derived, policy)
+    result["support_items"] = _support_items(facts, derived, policy)
     result["policy_id"] = policy["policy_id"]
     return result

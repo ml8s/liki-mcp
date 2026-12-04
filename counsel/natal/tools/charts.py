@@ -16,8 +16,8 @@ def _ziwei_chart(subject: dict) -> dict:
 
 
 _SERIES_ROOTS = {
-    "bazi_liupan": "liu_nian",
-    "ziwei_liupan": "liu_nian",
+    "bazi_liunian": "liu_nian",
+    "ziwei_liunian": "liu_nian",
 }
 
 
@@ -50,14 +50,14 @@ def current_years(timezone: str) -> tuple[int, int]:
         "longitude": _CURRENT_YEAR_LONGITUDE,
         "gender": _CURRENT_YEAR_GENDER,
     }
-    params = {"scope": "liu_nian", "subject": subject, "standard_time": standard, "count": 1}
+    params = {"subject": subject, "standard_time": standard, "count": 1}
 
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=2) as executor:
-        bazi_future = executor.submit(call, "bazi_liupan", params)
-        ziwei_future = executor.submit(call, "ziwei_liupan", params)
-        bazi_items = _series_items("bazi_liupan", bazi_future.result()["data"])
-        ziwei_items = _series_items("ziwei_liupan", ziwei_future.result()["data"])
+        bazi_future = executor.submit(call, "bazi_liunian", params)
+        ziwei_future = executor.submit(call, "ziwei_liunian", params)
+        bazi_items = _series_items("bazi_liunian", bazi_future.result()["data"])
+        ziwei_items = _series_items("ziwei_liunian", ziwei_future.result()["data"])
 
     bazi_item = bazi_items[0]
     ziwei_item = ziwei_items[0]
@@ -65,35 +65,33 @@ def current_years(timezone: str) -> tuple[int, int]:
     bazi_year = ((bazi_jie.get("nian_jie") or {}).get("lichun_year")
                  or (bazi_item.get("gong_li") or {}).get("year"))
     if not bazi_year:
-        raise ValueError("bazi_liupan 返回缺少 nian_jie.lichun_year")
+        raise ValueError("bazi_liunian 返回缺少 nian_jie.lichun_year")
     lunar_year = (ziwei_item.get("nian_jie") or {}).get("lunar_year")
     if not lunar_year:
-        raise ValueError("ziwei_liupan 返回缺少 nian_jie.lunar_year")
+        raise ValueError("ziwei_liunian 返回缺少 nian_jie.lunar_year")
     return int(bazi_year), int(lunar_year)
 
 
 def _bazi_liunian_range(subject: dict, start_year: int, count: int) -> list[dict]:
     if not 0 < count <= MAX_LIUNIAN_BATCH:
         raise ValueError(f"count 必须在 1-{MAX_LIUNIAN_BATCH} 之间：{count}")
-    result = call("bazi_liupan", {
-        "scope": "liu_nian",
+    result = call("bazi_liunian", {
         "subject": subject,
         "standard_time": f"{start_year:04d}-06-15T12:00:00+08:00",
         "count": count,
     })
-    return _liunian_range_items("bazi_liupan", result, count)
+    return _liunian_range_items("bazi_liunian", result, count)
 
 
 def _ziwei_liunian_range(subject: dict, start_lunar_year: int, count: int) -> list[dict]:
     if not 0 < count <= MAX_LIUNIAN_BATCH:
         raise ValueError(f"count 必须在 1-{MAX_LIUNIAN_BATCH} 之间：{count}")
-    result = call("ziwei_liupan", {
-        "scope": "liu_nian",
+    result = call("ziwei_liunian", {
         "subject": subject,
         "standard_time": f"{start_lunar_year:04d}-06-15T12:00:00+08:00",
         "count": count,
     })
-    return _liunian_range_items("ziwei_liupan", result, count)
+    return _liunian_range_items("ziwei_liunian", result, count)
 
 
 def _liunian_range_items(tool: str, result: object, count: int) -> list[dict]:
@@ -113,7 +111,7 @@ def _liunian_range_items(tool: str, result: object, count: int) -> list[dict]:
         raise RPCError(f"{tool}: MingliGo response items must be objects")
     for index, item in enumerate(items):
         liu_qi = item.get("liu_qi") or {}
-        required = ("gan", "zhi") if tool == "bazi_liupan" else ("zhi",)
+        required = ("gan", "zhi") if tool == "bazi_liunian" else ("zhi",)
         missing = [field for field in required if not liu_qi.get(field)]
         if missing:
             raise RPCError(f"{tool}: MingliGo item {index} missing liu_qi.{missing}")

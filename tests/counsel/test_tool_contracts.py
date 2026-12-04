@@ -185,8 +185,8 @@ def test_yongshen_contracts_publish_the_typed_core():
 
     assert "factors" not in naming_selected_schema["properties"]
     assert "alternatives" not in naming_selected_schema["properties"]
-    evidence_items = selected_schema["properties"]["evidence"]["items"]
-    assert {branch["properties"]["source"]["const"] for branch in evidence_items["anyOf"]} == {
+    support_item_sources = selected_schema["properties"]["support_items"]["items"]
+    assert {branch["properties"]["source"]["const"] for branch in support_item_sources["anyOf"]} == {
         "facts", "fu_yi", "tiao_hou", "ge_ju", "cong_ge",
     }
     assert "$defs" in selected_schema
@@ -206,7 +206,7 @@ def test_event_tools_are_not_marked_idempotent():
 
 
 def test_yongshen_candidate_state_is_valid_and_empty_is_rejected():
-    from counsel.contracts.yongshen import YongShenFuYiEvidence, YongShenTiaoHouEvidence
+    from counsel.contracts.yongshen import YongShenFuYiSupportItem, YongShenTiaoHouSupportItem
 
     fu_yi = {
         "source": "fu_yi", "qiang_ruo": "身强", "pattern": "",
@@ -222,13 +222,13 @@ def test_yongshen_candidate_state_is_valid_and_empty_is_rejected():
         "yong_source": "none", "yong_present": False, "yong_visible": False,
         "control_wuxing": "无候选",
     }
-    assert YongShenFuYiEvidence.model_validate(fu_yi).yong == "无候选"
-    assert YongShenTiaoHouEvidence.model_validate(tiao_hou).secondary_wuxing == "无辅调候"
+    assert YongShenFuYiSupportItem.model_validate(fu_yi).yong == "无候选"
+    assert YongShenTiaoHouSupportItem.model_validate(tiao_hou).secondary_wuxing == "无辅调候"
 
     with pytest.raises(ValidationError):
-        YongShenFuYiEvidence.model_validate({**fu_yi, "yong": ""})
+        YongShenFuYiSupportItem.model_validate({**fu_yi, "yong": ""})
     with pytest.raises(ValidationError):
-        YongShenTiaoHouEvidence.model_validate({**tiao_hou, "secondary_wuxing": ""})
+        YongShenTiaoHouSupportItem.model_validate({**tiao_hou, "secondary_wuxing": ""})
 
 
 

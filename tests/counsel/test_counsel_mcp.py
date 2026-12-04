@@ -171,7 +171,7 @@ def test_bazi_yongshen_over_mcp(subject):
     assert "factors" not in out
     assert "alternatives" not in out
     assert out["ge_ju_context"]["pattern"]
-    assert {item["source"] for item in out["evidence"]} == {
+    assert {item["source"] for item in out["support_items"]} == {
         "facts", "fu_yi", "tiao_hou", "ge_ju", "cong_ge",
     }
     assert r.structured_content == out
