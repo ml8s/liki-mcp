@@ -3,7 +3,7 @@
 依赖通过参数显式注入，避免 calibrate -> duanyu 私有 API 的反向耦合。
 """
 
-from typing import Callable, Iterable
+from collections.abc import Callable, Iterable
 
 from counsel.domain.natal.duanyu.matching import GATED_RESULT_KEY
 from counsel.natal.tools.errors import YearRangeError

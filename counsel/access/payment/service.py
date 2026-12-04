@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import time
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import counsel.access.payment.alipay_client as alipay_client
@@ -41,7 +41,7 @@ class PaymentService:
             currency = "CNY"
             resource_id = tool_name
             goods_name = self._config.goods_name
-            pay_before = (datetime.now(timezone.utc).astimezone() + timedelta(minutes=30)).isoformat()
+            pay_before = (datetime.now(UTC).astimezone() + timedelta(minutes=30)).isoformat()
 
             signature = alipay_client.seller_signature(
                 {

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from counsel.access.config import normalize_amount
@@ -16,7 +16,7 @@ def amounts_equal(left: Any, right: Any) -> bool:
 
 def is_future(value: str) -> bool:
     try:
-        return datetime.fromisoformat(value) > datetime.now(timezone.utc)
+        return datetime.fromisoformat(value) > datetime.now(UTC)
     except (TypeError, ValueError):
         return False
 

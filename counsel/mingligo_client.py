@@ -109,7 +109,7 @@ def _release_connection(
         if connections and connections.get((endpoint.origin, timeout)) is connection:
             del connections[(endpoint.origin, timeout)]
         return
-    setattr(connection, "last_used", time.monotonic())
+    connection.last_used = time.monotonic()
 
 
 def _discard_connection(endpoint: _Endpoint, connection: http.client.HTTPConnection, timeout: float | None) -> None:
@@ -202,7 +202,7 @@ def _post_once(method: str, params: dict, retries: int, timeout: float) -> dict:
             if connection is not None:
                 _discard_connection(endpoint, connection, None)
             if e.code not in RETRYABLE_HTTP_CODES:
-                raise error
+                raise error from e
         except (http.client.HTTPException, ConnectionError, TimeoutError, OSError) as e:
             last_err = e
             if connection is not None:

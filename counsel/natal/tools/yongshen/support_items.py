@@ -2,7 +2,8 @@
 
 from typing import Any
 
-from .context import NO_CANDIDATE, NO_SECONDARY, candidate, materialize as tiao_hou_materialize
+from .context import NO_CANDIDATE, NO_SECONDARY, candidate
+from .context import materialize as tiao_hou_materialize
 
 PUBLISHED_FIELDS = (
     "selected",

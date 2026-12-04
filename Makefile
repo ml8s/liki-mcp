@@ -1,4 +1,4 @@
-PYTHON ?= python3
+PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PIP_INDEX_URL ?= https://pypi.tuna.tsinghua.edu.cn/simple
 PIP_DEFAULT_TIMEOUT ?= 60
 IMAGE_REGISTRY ?= liki-local
@@ -23,6 +23,7 @@ test-extra: test-counsel test-surface test-expert ## Run local checks that exten
 
 check: ## Static checks: compile sources and verify dependency parity
 	$(PYTHON) -m compileall -q counsel/runtime counsel main.py scripts tests
+	$(PYTHON) -m ruff check counsel tests scripts main.py
 	$(PYTHON) scripts/check_dependency_parity.py
 
 test: test-unit test-extra ## Run all service tests

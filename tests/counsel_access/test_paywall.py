@@ -7,7 +7,7 @@ import json
 from unittest.mock import MagicMock, patch
 
 import pytest
-from unittest.mock import patch
+
 from counsel.access.config import AipayConfig
 from counsel.access.order_store import OrderStore
 from counsel.access.payment import PaymentService

@@ -1,6 +1,6 @@
 """Test-only conversions from reported instants to canonical civil/standard time."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 
@@ -14,7 +14,7 @@ def civil_time_from_instant(value: str, timezone_name: str) -> str:
 
 
 def standard_time_from_instant(value: str, timezone_name: str) -> str:
-    instant = _parse(value).astimezone(timezone.utc)
+    instant = _parse(value).astimezone(UTC)
     zone = ZoneInfo(timezone_name)
     local = instant.astimezone(zone)
     offset = local.utcoffset()

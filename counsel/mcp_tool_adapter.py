@@ -19,8 +19,8 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError, create_model
 
-from counsel.mingligo_client import MingligoAPIError
 from counsel.metrics import observe_tool_request
+from counsel.mingligo_client import MingligoAPIError
 from counsel.natal.tools.errors import LikiToolError
 
 #: Sentinel for "argument not supplied", so absent optionals stay absent instead

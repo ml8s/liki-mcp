@@ -1,6 +1,7 @@
 """Pure payment-order aggregate lifecycle contracts."""
 
 import pytest
+
 from counsel.access.payment.order import FulfillmentState, OrderState, OrderTransitionError, PaymentOrder, PendingOrder
 
 

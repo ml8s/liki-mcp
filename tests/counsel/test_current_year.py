@@ -1,6 +1,7 @@
 """WP6: current-year boundaries (立春 for bazi, 春节 for ziwei)."""
 
 import pytest
+
 from counsel.domain.natal.duanyu.cache import (  # noqa: E402
     reset_current_year_cache,
     resolve_current_year,

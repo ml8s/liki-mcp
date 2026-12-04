@@ -9,7 +9,6 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-import anyio
 from starlette.applications import Starlette
 from starlette.middleware import Middleware
 from starlette.responses import JSONResponse, Response
@@ -17,12 +16,12 @@ from starlette.routing import Route
 
 from counsel import mingligo_client  # noqa: E402
 from counsel.counsel_servers import create_counsel_root_mcp  # noqa: E402
-from counsel.runtime.policies import FREE_POLICY, SurfacePolicy  # noqa: E402
 from counsel.http_middleware import (
     BodyLimitMiddleware,
     MetricsMiddleware,
 )
 from counsel.metrics import render_metrics  # noqa: E402
+from counsel.runtime.policies import FREE_POLICY, SurfacePolicy  # noqa: E402
 
 logger = logging.getLogger(__name__)
 

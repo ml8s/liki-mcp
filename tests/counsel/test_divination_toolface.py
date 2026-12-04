@@ -1,8 +1,9 @@
 """Divination tool-face contract tests."""
 
 import pytest
-from counsel.contracts.divination import LiuyaoAskInput, QimenAskInput
 from pydantic import BaseModel, ValidationError
+
+from counsel.contracts.divination import LiuyaoAskInput, QimenAskInput
 
 
 def _liuyao_event(*, yong_shen="世爻"):

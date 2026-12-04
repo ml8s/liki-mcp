@@ -4,8 +4,9 @@
 （data/naming_characters.csv）的输出，防止字库或算法漂移。
 """
 
-import counsel.naming as naming  # noqa: E402
 import pytest
+
+import counsel.naming as naming  # noqa: E402
 
 
 def selected_yongshen(yong="木", xi=None, ji=None):

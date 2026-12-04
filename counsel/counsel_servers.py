@@ -8,9 +8,9 @@ from counsel.build import build_id  # noqa: E402
 
 # 工具层为 app.* 绝对导入包（无 sys.path 注入）。
 from counsel.contracts import COUNSEL_TOOLS  # noqa: E402
-from counsel.runtime.policies import FREE_POLICY, SurfacePolicy
 from counsel.mcp_tool_adapter import add_contract_tool as _add_contract_tool  # noqa: E402
 from counsel.natal.tools import natal_judgment as counsel  # noqa: E402
+from counsel.runtime.policies import FREE_POLICY, SurfacePolicy
 
 _CONTRACTS = {contract.name: contract for contract in COUNSEL_TOOLS}
 

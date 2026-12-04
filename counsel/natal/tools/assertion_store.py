@@ -46,7 +46,7 @@ def _load_index() -> dict:
 
     # condition_group_id is explicit: terms in one group are ANDed;
     # different groups are ORed. Empty/invalid groups are rejected by schema checks.
-    condition_groups: dict[tuple[str, str], dict[str, "int | str"]] = {}
+    condition_groups: dict[tuple[str, str], dict[str, int | str]] = {}
     with open(CONDITIONS_PATH, encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             assertion_id = (row.get("assertion_id") or "").strip()
@@ -61,7 +61,7 @@ def _load_index() -> dict:
                     )
                 group[factor] = typed_expected(row.get("expected", ""))
 
-    by_assertion: dict[str, list[tuple[str, dict[str, "int | str"]]]] = {}
+    by_assertion: dict[str, list[tuple[str, dict[str, int | str]]]] = {}
     for (_assertion_id, group_id), conditions in condition_groups.items():
         by_assertion.setdefault(_assertion_id, []).append((group_id, conditions))
     for assertion_id, groups in by_assertion.items():

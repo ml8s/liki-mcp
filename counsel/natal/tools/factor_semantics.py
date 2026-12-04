@@ -6,7 +6,6 @@
 
 from collections.abc import Iterable
 from enum import StrEnum
-from typing import TypeAlias
 
 from counsel.natal.tools.errors import FactorEvaluateError
 
@@ -19,7 +18,7 @@ class PredicateState(StrEnum):
 
 
 # 标量因子返回领域闭集字符串；谓词因子返回 PredicateState。
-FactorValue: TypeAlias = PredicateState | str
+type FactorValue = PredicateState | str
 
 _ALIASES = {
     1: PredicateState.HIT,

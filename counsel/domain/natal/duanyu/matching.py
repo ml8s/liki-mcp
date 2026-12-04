@@ -5,7 +5,7 @@
 """
 
 from collections.abc import Mapping
-from typing import NamedTuple, TypeAlias
+from typing import NamedTuple
 
 from counsel.domain.natal.models import Assertion, AssertionSnapshot, Rule
 from counsel.natal.tools.errors import AssertionRuleError
@@ -14,9 +14,9 @@ from counsel.natal.tools.factor_semantics import PredicateState, validate_publis
 
 __all__ = ["TableMatchResult", "assert_snapshot_factors", "match_rule", "match_table", "match_table_with_gates"]
 
-RuleTable: TypeAlias = list[Rule]
-TableRow: TypeAlias = Mapping | Rule
-RuleInput: TypeAlias = list[TableRow]
+type RuleTable = list[Rule]
+type TableRow = Mapping | Rule
+type RuleInput = list[TableRow]
 GATED_RESULT_KEY = "_gated"
 
 

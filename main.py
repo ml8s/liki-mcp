@@ -6,7 +6,6 @@ Exposes two policy surfaces backed by one Counsel implementation:
 - `/pro/mcp`: authenticated Counsel surface with future pro policy
 """
 
-import json
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager

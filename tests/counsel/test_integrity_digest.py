@@ -3,6 +3,7 @@
 import re
 
 import pytest
+
 from counsel.integrity.digest import require_sha256, sha256_excluding, sha256_json
 
 

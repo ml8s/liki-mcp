@@ -29,7 +29,7 @@ def _liu_handler_shen_sha(op: str, args: list, base: dict, gender: str, chart: d
                          current_year: int, const: dict, ln: dict, nz: str, ss_year: str, star_keys: tuple, target: str) -> "int | str":
     if op == '流年神煞':
         ss = ln.get('shen_sha', []) or []
-        return 1 if any(((s.get('name') or '') == args[0] for s in ss)) else 0
+        return 1 if any((s.get('name') or '') == args[0] for s in ss) else 0
 
 def _liu_handler_target_star(op: str, args: list, base: dict, gender: str, chart: dict, ctx: dict,
                          current_year: int, const: dict, ln: dict, nz: str, ss_year: str, star_keys: tuple, target: str) -> "int | str":
@@ -109,13 +109,13 @@ def _liu_handler_dayun(op: str, args: list, base: dict, gender: str, chart: dict
     year = current_year
     if op == '大运窗口流年':
         for s in base.get('dayun_steps', []):
-            if any((k in s.get('shi_shen', '') for k in star_keys)) and s.get('start_year', 0) <= year <= s.get('end_year', 0):
+            if any(k in s.get('shi_shen', '') for k in star_keys) and s.get('start_year', 0) <= year <= s.get('end_year', 0):
                 return 1
         return 0
 
     if op == '换运流年':
         for s in base.get('dayun_steps', []):
-            if any((k in s.get('shi_shen', '') for k in star_keys)):
+            if any(k in s.get('shi_shen', '') for k in star_keys):
                 if year in (s.get('start_year', 0), s.get('start_year', 0) + 1):
                     return 1
         return 0

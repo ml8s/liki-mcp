@@ -10,7 +10,7 @@ domain/natal/duanyu snap + 断语表 → 断语
 
 import re
 from collections import OrderedDict, deque
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 from counsel.natal.tools.errors import FactorEvaluateError
 from counsel.natal.tools.factor_constants import load_constants
@@ -42,7 +42,7 @@ __all__ = [
 class _AtomicPlan(NamedTuple):
     """预解析的原子表达式：bare_operator 或 ops 二选一。"""
     expression: str
-    bare_operator: Optional[str]
+    bare_operator: str | None
     ops: tuple  # ((op_name, args_tuple), ...)
 
 
@@ -54,7 +54,7 @@ class _GroupPlan(NamedTuple):
 class _FactorPlan(NamedTuple):
     """一个因子：direct 优先，否则 OR(groups)。"""
     factor_id: str
-    direct: Optional[_AtomicPlan]
+    direct: _AtomicPlan | None
     groups: tuple  # (_GroupPlan, ...)
     dependencies: frozenset
 
@@ -141,13 +141,13 @@ def _compile_truth_table(rows: list) -> _TruthTablePlan:
     )
 
 
-_PLAN_CACHE: dict[tuple[str, Optional[str]], _TruthTablePlan] = {}
+_PLAN_CACHE: dict[tuple[str, str | None], _TruthTablePlan] = {}
 
 _NATAL_CONTEXT_CACHE: OrderedDict[str, NatalContext] = OrderedDict()
 _NATAL_CONTEXT_CACHE_MAX = 8
 
 
-def _get_plan(source: str, rows: list, shushi: Optional[str]) -> _TruthTablePlan:
+def _get_plan(source: str, rows: list, shushi: str | None) -> _TruthTablePlan:
     """获取编译后真值表（缓存按 source+shushi）。"""
     key = (source, shushi)
     plan = _PLAN_CACHE.get(key)
@@ -191,7 +191,7 @@ def _execute_atomic(
 def _evaluate_compiled(
     plan: _TruthTablePlan, gender: str, chart,
     ctx: dict | None = None, current_year: int = 0,
-    factor_names: Optional[set[str]] = None,
+    factor_names: set[str] | None = None,
 ) -> dict:
     """编译后求值：单 pass 拓扑序，输出按首次出现序。"""
     facts: dict[str, FactorValue] = {}
@@ -237,9 +237,9 @@ def evaluate_operator(op: str, args, gender: str, chart: dict, *,
 
 
 
-def evaluate_factors(gender: str, chart: dict, shushi: Optional[str] = None,
+def evaluate_factors(gender: str, chart: dict, shushi: str | None = None,
                      current_year: int = 0,
-                     factor_names: Optional[set[str]] = None) -> dict:
+                     factor_names: set[str] | None = None) -> dict:
     """因子快照（真值表）：factors.csv 行条件匹配 → 因子值；直通因子=原语计算值。"""
     if shushi:
         side_config = load_constants()["命理侧"]
@@ -253,7 +253,7 @@ def evaluate_factors(gender: str, chart: dict, shushi: Optional[str] = None,
     )
 
 def _factor_context_from_natal_chart(
-    natal_chart: dict, selected_yongshen: Optional[dict] = None
+    natal_chart: dict, selected_yongshen: dict | None = None
 ) -> FactorContext:
     """构建一次求值复用的只读 natal_chart 视图；不修改调用方 natal_chart。"""
     if isinstance(natal_chart, FactorContext):
@@ -277,7 +277,7 @@ def _selected_for_pan(natal_chart: dict) -> dict:
 
 
 def prepare_natal_context(
-    natal_chart: dict, factor_names: Optional[set[str]] = None
+    natal_chart: dict, factor_names: set[str] | None = None
 ) -> NatalContext:
     """准备本命求值上下文与八字快照，供多年流年求值复用。
 
@@ -306,8 +306,8 @@ def prepare_natal_context(
 
 
 def evaluate_snap_from_natal_chart(
-    natal_chart: dict, current_year: int = 0, sides: Optional[set[str]] = None,
-    factor_names: Optional[set[str]] = None, current_year_ziwei: Optional[int] = None
+    natal_chart: dict, current_year: int = 0, sides: set[str] | None = None,
+    factor_names: set[str] | None = None, current_year_ziwei: int | None = None
 ) -> dict:
     """从完整 natal_chart 直接产出领域快照。
 
@@ -355,10 +355,10 @@ def evaluate_snap_from_natal_chart(
     return snap
 
 def evaluate_liunian_factors(gender: str, chart: dict, liunian_data: dict,
-                             zw_liunian_data: Optional[dict] = None,
-                             year: int = 0, shushi: Optional[str] = None,
-                             natal_snapshot: Optional[dict] = None,
-                             factor_names: Optional[set[str]] = None) -> dict:
+                             zw_liunian_data: dict | None = None,
+                             year: int = 0, shushi: str | None = None,
+                             natal_snapshot: dict | None = None,
+                             factor_names: set[str] | None = None) -> dict:
     """流年复合因子（表驱动）：读 factors_liunian.csv 逐行求值 → 流年因子快照。
 
     与 evaluate_factors 同构——流年因子定义在表，本函数只做机械求值。
@@ -388,8 +388,8 @@ def evaluate_liunian_factors(gender: str, chart: dict, liunian_data: dict,
 # ══════════════ 快照生成入口 ══════════════
 
 def evaluate_liunian_snap_from_natal_chart(natal_chart: dict, liunian_pan: dict, year: int = 0,
-                                   natal_context: Optional[NatalContext] = None,
-                                   factor_names: Optional[set[str]] = None) -> dict:
+                                   natal_context: NatalContext | None = None,
+                                   factor_names: set[str] | None = None) -> dict:
     """流年因子快照（从 natal_chart 直读，无中间层）。
 
     与直读式流年快照同构；可传入 prepare_natal_context 的结果，在多年扫描中复用

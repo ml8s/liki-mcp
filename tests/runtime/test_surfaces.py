@@ -1,6 +1,5 @@
 """Lock free/pro HTTP surface composition and access policy."""
 
-import json
 
 from starlette.testclient import TestClient
 

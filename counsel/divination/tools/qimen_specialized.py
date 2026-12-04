@@ -3,9 +3,9 @@
 
 from counsel.divination.tools.qimen_projection_common import (
     _hour_polarity,
-    _palace_person,
     _palace_direction,
     _palace_domain,
+    _palace_person,
     _palace_range,
     _read_path,
 )

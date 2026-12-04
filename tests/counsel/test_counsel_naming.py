@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 
 import pytest
-from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from mcp import Client
+
+from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 
 GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "golden" / "counsel_naming_baseline.json"
 

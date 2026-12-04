@@ -1,11 +1,7 @@
-from counsel.runtime.policies import FREE_POLICY, PRO_POLICY
-
-
 import json
 from pathlib import Path
 
-from counsel.runtime.policies import authorize_pro_key, pro_api_key
-
+from counsel.runtime.policies import FREE_POLICY, PRO_POLICY, authorize_pro_key, pro_api_key
 
 ROOT = Path(__file__).resolve().parents[2]
 

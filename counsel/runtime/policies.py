@@ -6,11 +6,10 @@ never own or alter tool behavior.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from functools import cache
 import os
 import secrets
-
+from dataclasses import dataclass
+from functools import cache
 
 FREE_TOOL_NAMES = frozenset({
     "time_now",

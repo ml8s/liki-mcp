@@ -1,7 +1,6 @@
 """本命因子算子与 natal_chart 基础上下文聚合。"""
 
 from dataclasses import dataclass
-from typing import Optional
 
 from counsel.natal.tools.errors import FactorEvaluateError
 from counsel.natal.tools.factor_constants import load_constants
@@ -29,7 +28,7 @@ def _ten_god_states_from_natal_chart(chart: dict) -> dict:
     }
 
 
-def _ten_god_state(base, ten: str) -> Optional[dict]:
+def _ten_god_state(base, ten: str) -> dict | None:
     """取某十神（支持大类聚合）的 MingliGo 状态。
 
     大类（比劫/食伤/财星/官杀/印星）聚合成员状态：布尔取任一，count 求和。

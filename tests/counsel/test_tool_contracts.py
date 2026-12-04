@@ -9,8 +9,9 @@ import json
 from pathlib import Path
 
 import pytest
-from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS
 from pydantic import ValidationError
+
+from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -104,17 +105,17 @@ def test_published_schema_shared_refs_resolve_locally(name):
         definitions = schema.get("$defs", {})
         refs = []
 
-        def walk(node):
+        def walk(node, refs):
             if isinstance(node, dict):
                 if "$ref" in node:
                     refs.append(node["$ref"])
                 for value in node.values():
-                    walk(value)
+                    walk(value, refs)
             elif isinstance(node, list):
                 for value in node:
-                    walk(value)
+                    walk(value, refs)
 
-        walk(schema)
+        walk(schema, refs)
         for ref in refs:
             assert ref.startswith("#/$defs/")
             assert ref.rsplit("/", 1)[-1] in definitions
@@ -201,7 +202,7 @@ def test_event_tools_are_not_marked_idempotent():
         "readOnlyHint": True,
         "idempotentHint": True,
     }
-    for name, annotations in expected.items():
+    for annotations in expected.values():
         assert annotations == {
             "readOnlyHint": True,
             "idempotentHint": True,
@@ -295,8 +296,9 @@ def test_yongshen_contract_rejects_invalid_core_values(mutation):
 
 def test_registration_publishes_a_copy_of_the_contract_schema():
     """A registered tool must never hand clients (or itself) the cached schema."""
-    from counsel.mcp_tool_adapter import add_contract_tool
     from mcp.server import MCPServer
+
+    from counsel.mcp_tool_adapter import add_contract_tool
 
     contract = CONTRACTS["qimen_ask"]
     server = MCPServer(name="probe", version="test")

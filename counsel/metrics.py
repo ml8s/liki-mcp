@@ -7,8 +7,8 @@ questions, chart payloads, birth data, endpoint URLs, tokens, or error text.
 from __future__ import annotations
 
 import threading
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Mapping
 
 
 @dataclass
@@ -24,7 +24,7 @@ class _Histogram:
     count: int = 0
 
     @classmethod
-    def create(cls, buckets: tuple[float, ...]) -> "_Histogram":
+    def create(cls, buckets: tuple[float, ...]) -> _Histogram:
         return cls(buckets=buckets, counts={bucket: 0 for bucket in buckets})
 
     def observe(self, value: float) -> None:

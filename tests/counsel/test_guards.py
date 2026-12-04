@@ -7,6 +7,7 @@
 from pathlib import Path
 
 import pytest
+
 from counsel.guards import (
     require_exactly_one,
     require_mutually_exclusive,

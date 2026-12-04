@@ -127,7 +127,7 @@ def query(
         factor_names=required_natal_factors(query_tables),
     )
     side_labels = load_constants()["命理侧"]["标签"]
-    for side_code, table in zip(load_constants()["命理侧"]["断言代码"], query_models):
+    for side_code, table in zip(load_constants()["命理侧"]["断言代码"], query_models, strict=True):
         if not table:
             continue
         merged = snapshots[side_labels[side_code]]

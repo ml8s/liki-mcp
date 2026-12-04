@@ -58,7 +58,7 @@ def _factor_snapshots(subject: dict) -> dict[str, dict]:
     gender = natal_chart["subject"]["gender"]
     selected_yongshen = published_yongshen(resolve_yongshen(natal_chart["bazi"]))
     snapshots: dict[str, dict] = {}
-    for technique, shushi in (("bazi", "bazi"), ("ziwei", "ziwei")):
+    for technique, _shushi in (("bazi", "bazi"), ("ziwei", "ziwei")):
         factor_snapshot = {
             "provenance": {
                 "technique": technique,
@@ -110,7 +110,7 @@ def natal_query(subject: dict, life_topics: list[str]) -> dict:
     grouped: dict[str, list[dict]] = {"bazi": [], "ziwei": []}
     source_counts = _empty_source_counts()
     gated_ids: dict[str, set[str]] = {"bazi": set(), "ziwei": set()}
-    for topic, route in selected:
+    for _topic, route in selected:
         for rule in route["natal_rules"]:
             result = match_rule(rule, snapshots, include_gated=True)
             result["_rule"] = rule

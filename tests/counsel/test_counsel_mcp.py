@@ -2,18 +2,19 @@
 
 import asyncio
 import json
-from pathlib import Path
 import pathlib
+from pathlib import Path
 from typing import Any
 
 import pytest  # noqa: E402
+
 from counsel import mingligo_client  # noqa: E402
 from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS  # noqa: E402
 from counsel.contracts.schema import ToolContract  # noqa: E402
 from counsel.counsel_mcp import (  # noqa: E402
-    make_counsel_app,
     app,
     create_counsel_root_mcp,
+    make_counsel_app,
 )
 
 
@@ -24,9 +25,6 @@ def test_docker_runtime_uses_configured_bind_host():
     assert 'COUNSEL_BIND_HOST=0.0.0.0' in dockerfile
     assert '--host \\"${COUNSEL_BIND_HOST:-0.0.0.0}\\"' in dockerfile
     assert '--host", "0.0.0.0' not in dockerfile
-from counsel.mingligo_client import MingligoAPIError  # noqa: E402
-from counsel.mcp_tool_adapter import add_contract_tool  # noqa: E402
-from counsel.metrics import observe_tool_request, render_metrics, reset_metrics  # noqa: E402
 from mcp import Client  # noqa: E402
 from mcp.server import MCPServer  # noqa: E402
 from mcp.types import ListToolsResult  # noqa: E402
@@ -34,6 +32,10 @@ from mcp_types.methods import serialize_server_result  # noqa: E402
 from pydantic import ConfigDict, create_model  # noqa: E402
 from starlette.applications import Starlette  # noqa: E402
 from starlette.routing import Mount, Route  # noqa: E402
+
+from counsel.mcp_tool_adapter import add_contract_tool  # noqa: E402
+from counsel.metrics import observe_tool_request, render_metrics, reset_metrics  # noqa: E402
+from counsel.mingligo_client import MingligoAPIError  # noqa: E402
 
 
 def _natal_subject():

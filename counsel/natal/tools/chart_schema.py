@@ -75,7 +75,7 @@ class NatalChartModel(BaseModel):
     natal_chart_digest: str
 
     @model_validator(mode="after")
-    def _check_domain_invariants(self) -> "NatalChartModel":
+    def _check_domain_invariants(self) -> NatalChartModel:
         actual = tuple(p.ming for p in self.ziwei.shi_er_gong)
         if actual != PALACES:
             raise ValueError(

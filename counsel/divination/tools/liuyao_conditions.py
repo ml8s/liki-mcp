@@ -33,7 +33,7 @@ def _flatten(value, depth=0):
 def _path_has_any(source: dict, path: str, expected) -> bool:
     current: object = [source]
     parts = path.split(".")
-    for index, part in enumerate(parts):
+    for part in parts:
         if part == "[]":
             current = [item for sublist in current for item in sublist]
             continue

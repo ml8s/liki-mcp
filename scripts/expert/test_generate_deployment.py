@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import json
-import tempfile
 import pathlib
+import shutil
 import subprocess
 import sys
-import shutil
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

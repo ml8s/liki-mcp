@@ -6,7 +6,6 @@
 
 from counsel.natal.tools.factor_tables import load_factor_rows, load_liunian_rows
 from counsel.natal.tools.factors import _evaluate_compiled, _get_plan
-
 from tests.factor_oracle import oracle_atomic as _atomic
 from tests.factor_oracle import oracle_evaluate_truth_table as _evaluate_truth_table
 
