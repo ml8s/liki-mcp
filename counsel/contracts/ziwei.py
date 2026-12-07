@@ -67,6 +67,37 @@ class ZiweiSanFangSiZheng(BaseModel):
     )
 
 
+class ZiweiXiaoxianNianJie(BaseModel):
+    """Resolved lunar-year boundary for one 小限 year."""
+
+    model_config = ConfigDict(extra="forbid")
+    standard_time: str = Field(description="小限选择器时区标准时间（无 DST）。")
+    lunar_year: Annotated[int, Field(ge=1)] = Field(description="农历年。")
+    lunar_year_start: str = Field(description="正月初一公历日（含）。")
+    lunar_year_end: str = Field(description="下一正月初一公历日（不含）。")
+
+
+class ZiweiXiaoxianItem(BaseModel):
+    """One year's 小限 palace fact: virtual age, lunar year, and palace."""
+
+    model_config = ConfigDict(extra="forbid")
+    xu_sui: Annotated[int, Field(ge=1)] = Field(description="虚岁。")
+    year: Annotated[int, Field(ge=1)] = Field(description="农历年（与 nian_jie.lunar_year 一致）。")
+    gong_idx: Annotated[int, Field(ge=0, le=11)] = Field(description="小限落宫的本命宫序坐标（0=命宫）。")
+    gong_ming: Palace = Field(description="小限落宫的宫名。")
+    gong_zhi: Zhi = Field(description="小限落宫的宫支。")
+    nian_jie: ZiweiXiaoxianNianJie = Field(description="农历年界。")
+
+
+class ZiweiXiaoxianOutput(BaseModel):
+    """Wire output of the ziwei_xiaoxian capability."""
+
+    model_config = ConfigDict(extra="forbid")
+    xiao_xian: Annotated[list[ZiweiXiaoxianItem], Field(min_length=1)] = Field(
+        description="小限流盘序列（year→palace 视图）。",
+    )
+
+
 class ZiweiChart(BaseModel):
     """Canonical Ziwei chart; palaces are the only owner of star facts."""
 
@@ -100,6 +131,9 @@ __all__ = [
     "StarLei",
     "ZiweiChart",
     "ZiweiGong",
+    "ZiweiXiaoxianItem",
+    "ZiweiXiaoxianNianJie",
+    "ZiweiXiaoxianOutput",
     "ZiweiKongGongJieXing",
     "ZiweiKouJing",
     "ZiweiSanFangSiZheng",

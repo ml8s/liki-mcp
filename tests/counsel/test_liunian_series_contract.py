@@ -1,9 +1,14 @@
 """MingliGo liunian series keys must match the factors layer without aliases."""
 
+import pytest
+
 from counsel.natal.tools.charts import (
     _bazi_liunian_range,  # noqa: E402
     _ziwei_liunian_range,  # noqa: E402
+    _ziwei_xiaoxian_range,  # noqa: E402
 )
+from counsel.contracts.ziwei import ZiweiXiaoxianItem  # noqa: E402
+from counsel.contracts.ziwei import Palace  # noqa: E402
 from counsel.natal.tools.factors import (
     evaluate_liunian_snap_from_natal_chart,  # noqa: E402
     prepare_natal_context,  # noqa: E402
@@ -31,6 +36,26 @@ def test_ziwei_liunian_series_exposes_canonical_gan_zhi() -> None:
     assert len(items) == 2
     assert items[0]["liu_qi"]["zhi"]
     assert items[1]["liu_qi"]["zhi"] != items[0]["liu_qi"]["zhi"]
+
+
+def test_ziwei_xiaoxian_series_exposes_canonical_fields() -> None:
+    items = _ziwei_xiaoxian_range(_subject(), 2026, 3)
+    assert len(items) == 3
+    expected_palaces = {p for p in Palace.__args__}
+    for i, raw in enumerate(items):
+        item = ZiweiXiaoxianItem.model_validate(raw)
+        assert item.xu_sui >= 1
+        assert item.year == 2026 + i
+        assert item.nian_jie.lunar_year == item.year
+        assert item.gong_ming in expected_palaces
+        assert item.nian_jie.lunar_year_start
+        assert item.nian_jie.lunar_year_end
+
+
+def test_ziwei_xiaoxian_series_xu_sui_sequential() -> None:
+    items = _ziwei_xiaoxian_range(_subject(), 2026, 5)
+    xu_suis = [item["xu_sui"] for item in items]
+    assert xu_suis == list(range(xu_suis[0], xu_suis[0] + 5))
 
 
 def test_spouse_palace_value_has_annual_branch_cadence() -> None:

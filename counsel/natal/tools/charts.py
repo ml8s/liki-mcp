@@ -94,6 +94,37 @@ def _ziwei_liunian_range(subject: dict, start_lunar_year: int, count: int) -> li
     return _liunian_range_items("ziwei_liunian", result, count)
 
 
+def _ziwei_xiaoxian_range(subject: dict, start_year: int, count: int) -> list[dict]:
+    if not 0 < count <= MAX_LIUNIAN_BATCH:
+        raise ValueError(f"count 必须在 1-{MAX_LIUNIAN_BATCH} 之间：{count}")
+    result = call("ziwei_xiaoxian", {
+        "subject": subject,
+        "standard_time": f"{start_year:04d}-06-15T12:00:00+08:00",
+        "count": count,
+    })
+    return _xiaoxian_range_items(result, count)
+
+
+def _xiaoxian_range_items(result: object, count: int) -> list[dict]:
+    if not isinstance(result, dict):
+        raise RPCError("ziwei_xiaoxian: MingliGo response must be an object")
+    data = result.get("data", result)
+    if not isinstance(data, dict):
+        raise RPCError("ziwei_xiaoxian: MingliGo response data must be an object")
+    items = data.get("xiao_xian")
+    if not isinstance(items, list) or len(items) != count:
+        actual = "non-array" if not isinstance(items, list) else str(len(items))
+        raise RPCError(f"ziwei_xiaoxian: expected {count} items, got {actual}")
+    required = ("xu_sui", "gong_idx", "gong_ming", "gong_zhi", "nian_jie")
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise RPCError(f"ziwei_xiaoxian: item {index} must be an object")
+        missing = [field for field in required if item.get(field) is None]
+        if missing:
+            raise RPCError(f"ziwei_xiaoxian: item {index} missing {missing}")
+    return items
+
+
 def _liunian_range_items(tool: str, result: object, count: int) -> list[dict]:
     if not isinstance(result, dict):
         raise RPCError(f"{tool}: MingliGo response must be an object")
