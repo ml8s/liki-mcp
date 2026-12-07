@@ -1,14 +1,11 @@
 """MingliGo liunian series keys must match the factors layer without aliases."""
 
-import pytest
-
+from counsel.contracts.ziwei import Palace, ZiweiXiaoxianItem
 from counsel.natal.tools.charts import (
-    _bazi_liunian_range,  # noqa: E402
-    _ziwei_liunian_range,  # noqa: E402
-    _ziwei_xiaoxian_range,  # noqa: E402
+    _bazi_liunian_range,
+    _ziwei_liunian_range,
+    _ziwei_xiaoxian_range,
 )
-from counsel.contracts.ziwei import ZiweiXiaoxianItem  # noqa: E402
-from counsel.contracts.ziwei import Palace  # noqa: E402
 from counsel.natal.tools.factors import (
     evaluate_liunian_snap_from_natal_chart,  # noqa: E402
     prepare_natal_context,  # noqa: E402
