@@ -105,6 +105,32 @@ def test_folk_shensha_assertions_do_not_claim_sanming():
     assert "非《三命通会》正篇" in blood
 
 
+def test_generalized_shensha_assertions_have_exact_sources():
+    with open(
+        "counsel/natal/tools/assertions/assertions.csv", encoding="utf-8", newline=""
+    ) as fh:
+        rows = {row["assertion_id"]: row for row in csv.DictReader(fh)}
+    exact = {
+        "sh_317": ("《三命通会·卷三·论学堂词馆》", "长生乃学堂之正位"),
+        "sh_318": ("《三命通会·卷三·论十干禄》", "甲禄寅"),
+        "sh_319": ("《三命通会·卷三·论学堂词馆》", "学业精专"),
+        "sh_320": ("《三命通会·卷三·论金舆》", "禄前二辰"),
+        "sh_321": ("《钦定协纪辨方书·卷五·义例三·月恩》", "阳建所生之干"),
+        "sh_322": ("《三命通会·卷三·论劫煞亡神》", "劫在五行绝处"),
+        "sh_323": ("《三命通会·卷三·论灾煞》", "冲破将星"),
+        "sh_324": ("《三命通会·卷三·论勾绞》", "牵连之义"),
+        "sh_325": ("《三命通会·卷三·论勾绞》", "羁绊之名"),
+        "sh_326": ("《钦定协纪辨方书·卷五·义例三·四废》", "四时衰谢之辰"),
+        "sh_327": ("《三命通会·卷三·论十恶大败》", "吉神相扶"),
+    }
+    for assertion_id, (source, quote) in exact.items():
+        basis = rows[assertion_id]["经典依据"]
+        assert source in basis, assertion_id
+        assert quote in basis, assertion_id
+        assert "神煞取象" not in basis, assertion_id
+        assert "《三命通会》/《协纪辨方书》" not in basis, assertion_id
+
+
 def test_source_csv_has_no_carriage_returns():
     data = open(FACTOR_SOURCES_PATH, "rb").read()
     assert b"\r\n" not in data
