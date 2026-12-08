@@ -22,6 +22,9 @@ class ZiweiKouJing(BaseModel):
         description="闰月取月口径。",
     )
     source: Literal["iztro_compatible"] = Field(description="排盘口径来源。")
+    si_hua_school: Literal["quanshu_common"] = Field(
+        description="四化派别：全书通行版（庚太阴科、壬左辅科、戊右弼科）。",
+    )
 
 
 class ZiweiStar(BaseModel):
