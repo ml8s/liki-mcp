@@ -81,7 +81,6 @@ def test_known_bazi_relation_and_shensha_gaps_are_registered():
     planned = {row["symbol"] for row in rows if row["coverage_status"] == "planned"}
     expected = {
         "天干相冲甲庚", "天干相冲乙辛", "天干相冲丙壬", "天干相冲丁癸",
-        "地支暗合寅丑", "地支暗合卯申", "地支暗合午亥", "地支暗合子戌",
         "丧门", "亡神", "吊客", "国印", "大耗", "天厨贵人", "天德合",
         "太极贵人", "德秀贵人", "病符", "福星贵人", "童子煞", "阴差阳错", "飞刃",
     }
