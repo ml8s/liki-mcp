@@ -89,6 +89,22 @@ def test_half_he_marriage_motion_does_not_claim_unverified_classic():
     assert "半合有情" not in row["结论"]
 
 
+def test_folk_shensha_assertions_do_not_claim_sanming():
+    with open(
+        "counsel/natal/tools/assertions/assertions.csv", encoding="utf-8-sig", newline=""
+    ) as fh:
+        rows = {row["assertion_id"]: row for row in csv.DictReader(fh)}
+    for assertion_id in ("ymar_115", "ymar_116", "sh_312", "sh_313"):
+        basis = rows[assertion_id]["经典依据"]
+        assert basis.startswith("《果老星宗·神煞总论》驾后神煞")
+        assert "《三命通会》" not in basis
+        assert "《协纪辨方书》" not in basis
+    blood = rows["sh_314"]["经典依据"]
+    assert blood.startswith("非经典：")
+    assert "民间通书" in blood
+    assert "非《三命通会》正篇" in blood
+
+
 def test_source_csv_has_no_carriage_returns():
     data = open(FACTOR_SOURCES_PATH, "rb").read()
     assert b"\r\n" not in data
