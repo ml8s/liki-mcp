@@ -1,5 +1,6 @@
 """Reverse factor dependency closure for assertion tables."""
 
+from counsel.natal.tools.factor_sources import reject_heuristic_defaults
 from counsel.natal.tools.factor_tables import load_factor_rows, load_liunian_rows
 
 _NATIVE_REF = "引用本命["
@@ -40,13 +41,17 @@ def _grouped_rows(rows: list[dict]) -> dict[str, list[dict]]:
 def required_natal_factors(tables: list[list[dict]]) -> set[str]:
     """从断言条件反向求本命因子闭包；query 只计算实际消费的因子。"""
     groups = _grouped_rows(load_factor_rows())
-    return factor_closure(groups, _seed_names(tables, groups))
+    required = factor_closure(groups, _seed_names(tables, groups))
+    reject_heuristic_defaults("natal", required)
+    return required
 
 
 def required_flow_factors(tables: list[list[dict]]) -> set[str]:
     """从流年断言条件反向求因子闭包；yearly_range 只算实际消费因子。"""
     groups = _grouped_rows(load_liunian_rows())
-    return factor_closure(groups, _seed_names(tables, groups))
+    required = factor_closure(groups, _seed_names(tables, groups))
+    reject_heuristic_defaults("liunian", required)
+    return required
 
 
 def natal_factors_for_flow(flow_factors: set[str]) -> set[str]:

@@ -7,6 +7,7 @@ from collections import defaultdict
 from counsel.natal.tools.csv_cell import typed_expected
 from counsel.natal.tools.errors import FactorTableError
 from counsel.natal.tools.factor_constants import load_constants
+from counsel.natal.tools.factor_sources import bind_factor_sources
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 NATAL_PATH = os.path.join(TOOLS_DIR, "factors", "factors.csv")
@@ -158,6 +159,7 @@ def load_long_rows(path: str):
             "conds": conds, "依据": basis,
         })
     # defaultdict/raw_groups 已保持首次出现顺序；不要隐式排序，保证断语/因子 diff 稳定。
+    bind_factor_sources(path, rows)
     _CACHES[cache_key] = rows
     return rows
 

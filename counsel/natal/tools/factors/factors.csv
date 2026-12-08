@@ -71,10 +71,10 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 印星透,bazi,pre_yongshen,1,1,condition,透[印星],1,印透干（事实）
 官杀透,bazi,pre_yongshen,1,1,condition,透[官杀],1,官杀透干（事实）
 官杀得令,bazi,pre_yongshen,1,1,condition,得令[官杀],1,官杀得月令（得令标记）
-官杀有力,bazi,pre_yongshen,1,1,condition,得令[官杀],1,官杀有力=现且得令或有根（命理通论）
-官杀有力,bazi,pre_yongshen,1,2,condition,现[官杀],1,官杀有力=现且得令或有根（命理通论）
-官杀有力,bazi,pre_yongshen,2,1,condition,有根[官杀],1,官杀有力=现且得令或有根（命理通论）
-官杀有力,bazi,pre_yongshen,2,2,condition,现[官杀],1,官杀有力=现且得令或有根（命理通论）
+官杀得令或有根,bazi,pre_yongshen,1,1,condition,得令[官杀],1,官杀得令、现干，或有根（mingligo 盘面事实投影）
+官杀得令或有根,bazi,pre_yongshen,1,2,condition,现[官杀],1,官杀得令、现干，或有根（mingligo 盘面事实投影）
+官杀得令或有根,bazi,pre_yongshen,2,1,condition,有根[官杀],1,官杀得令、现干，或有根（mingligo 盘面事实投影）
+官杀得令或有根,bazi,pre_yongshen,2,2,condition,现[官杀],1,官杀得令、现干，或有根（mingligo 盘面事实投影）
 食伤透,bazi,pre_yongshen,1,1,condition,透[食伤],1,食伤透干（事实）
 食伤泄秀,bazi,pre_yongshen,1,1,condition,现[食伤],1,身强食伤泄秀（《滴天髓》秀气流通）
 食伤泄秀,bazi,pre_yongshen,1,2,condition,"直读[fu_yi.qiang_ruo,身强]",1,身强食伤泄秀（《滴天髓》秀气流通）
@@ -569,9 +569,8 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 财帛宫化忌,ziwei,domain,1,1,condition,"宫含[财帛,任意,忌]",1,财帛宫化忌 → 破财、进财波折、财来财去（《紫微斗数全书》财帛宫四化）
 夫妻宫化忌,ziwei,domain,1,1,condition,"宫含[夫妻,任意,忌]",1,夫妻宫化忌 → 婚姻凶象、配偶受困/关系疏离（《紫微斗数全书》夫妻宫四化）
 命宫化忌,ziwei,domain,1,1,condition,"宫含[命宫,任意,忌]",1,命宫化忌 → 自身困顿、是非缠身、本命主题为自省纠错（《紫微斗数全书》命宫四化）
-夫妻宫破,bazi,pre_yongshen,1,1,factor_ref,夫妻宫被冲,1,夫妻宫破（命理通论）
-夫妻宫破,bazi,pre_yongshen,2,1,factor_ref,夫妻宫被刑,1,夫妻宫破（命理通论）
-夫妻宫破,bazi,pre_yongshen,3,1,factor_ref,夫妻宫被害,1,夫妻宫破（命理通论）
+夫妻宫冲刑,bazi,pre_yongshen,1,1,factor_ref,夫妻宫被冲,1,夫妻宫坐下刑冲（《子平真诠·论妻子》）
+夫妻宫冲刑,bazi,pre_yongshen,2,1,factor_ref,夫妻宫被刑,1,夫妻宫坐下刑冲（《子平真诠·论妻子》）
 印星透根,bazi,pre_yongshen,1,1,condition,有根[印星],1,透干且有根，同一中气息因子供旺衰因子复用
 印星透根,bazi,pre_yongshen,1,2,condition,透[印星],1,透干且有根，同一中气息因子供旺衰因子复用
 身弱,bazi,pre_yongshen,1,1,condition,"直读[fu_yi.qiang_ruo,任意]",身弱,身弱判定（排盘直读）
@@ -610,28 +609,28 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 十恶大败,bazi,pre_yongshen,1,1,condition,"含[shen_sha,十恶大败]",1,日柱逢十恶大败，传统主财库不聚，须谨慎理财（《协纪辨方书》十恶大败）
 天罗地网,bazi,pre_yongshen,1,1,condition,"含[shen_sha,天罗或地网]",1,戌亥可为天罗、辰巳可为地网，主阻滞牵制；此层只确认神煞存在（《渊海子平》天罗地网）
 身强,bazi,pre_yongshen,1,1,condition,"直读[fu_yi.qiang_ruo,身强]",1,身强判定（排盘直读）；身强方可任财、任官
-男命婚姻不稳,bazi,post_yongshen,1,1,factor_ref,比劫夺财（财弱）,1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,1,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,2,1,factor_ref,配偶星混杂,1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,2,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,3,1,factor_ref,配偶星为忌,1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,3,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,4,1,factor_ref,夫妻宫破,1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-男命婚姻不稳,bazi,post_yongshen,4,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫破，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
-婚姻迟滞倾向,bazi,pre_yongshen,1,1,factor_ref,配偶星现,0,配偶星不现、寡宿临命或夫妻宫破，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
-婚姻迟滞倾向,bazi,pre_yongshen,2,1,factor_ref,寡宿,1,配偶星不现、寡宿临命或夫妻宫破，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
-婚姻迟滞倾向,bazi,pre_yongshen,3,1,factor_ref,夫妻宫破,1,配偶星不现、寡宿临命或夫妻宫破，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
-婚姻迟滞倾向,bazi,pre_yongshen,3,2,factor_ref,配偶星现,0,配偶星不现、寡宿临命或夫妻宫破，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
-婚姻波折倾向,bazi,post_yongshen,1,1,factor_ref,男命婚姻不稳,1,男女命婚姻不稳或夫妻宫破，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
-婚姻波折倾向,bazi,post_yongshen,2,1,factor_ref,女命婚姻不稳,1,男女命婚姻不稳或夫妻宫破，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
-婚姻波折倾向,bazi,post_yongshen,3,1,factor_ref,夫妻宫破,1,男女命婚姻不稳或夫妻宫破，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
-婚姻波折倾向,bazi,post_yongshen,3,2,factor_ref,配偶星现,1,男女命婚姻不稳或夫妻宫破，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,1,1,factor_ref,比劫夺财（财弱）,1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,1,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,2,1,factor_ref,配偶星混杂,1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,2,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,3,1,factor_ref,配偶星为忌,1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,3,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,4,1,factor_ref,夫妻宫冲刑,1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+男命婚姻不稳,bazi,post_yongshen,4,2,condition,"直读[gender,male]",1,男命财星被夺、混杂、为忌或夫妻宫冲刑，婚姻不稳候选（《渊海子平》财星论；《三命通会》夫妻宫论）
+婚姻迟滞倾向,bazi,pre_yongshen,1,1,factor_ref,配偶星现,0,配偶星不现、寡宿临命或夫妻宫冲刑，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
+婚姻迟滞倾向,bazi,pre_yongshen,2,1,factor_ref,寡宿,1,配偶星不现、寡宿临命或夫妻宫冲刑，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
+婚姻迟滞倾向,bazi,pre_yongshen,3,1,factor_ref,夫妻宫冲刑,1,配偶星不现、寡宿临命或夫妻宫冲刑，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
+婚姻迟滞倾向,bazi,pre_yongshen,3,2,factor_ref,配偶星现,0,配偶星不现、寡宿临命或夫妻宫冲刑，婚缘迟滞候选（《渊海子平》配偶星；《三命通会》寡宿与夫妻宫）
+婚姻波折倾向,bazi,post_yongshen,1,1,factor_ref,男命婚姻不稳,1,男女命婚姻不稳或夫妻宫冲刑，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
+婚姻波折倾向,bazi,post_yongshen,2,1,factor_ref,女命婚姻不稳,1,男女命婚姻不稳或夫妻宫冲刑，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
+婚姻波折倾向,bazi,post_yongshen,3,1,factor_ref,夫妻宫冲刑,1,男女命婚姻不稳或夫妻宫冲刑，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
+婚姻波折倾向,bazi,post_yongshen,3,2,factor_ref,配偶星现,1,男女命婚姻不稳或夫妻宫冲刑，婚姻波折候选（《渊海子平》女命章；《三命通会》夫妻宫论）
 职业形态受雇,bazi,post_yongshen,1,1,factor_ref,官印相生,1,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
 职业形态受雇,bazi,post_yongshen,1,2,factor_ref,比劫旺,0,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
 职业形态受雇,bazi,post_yongshen,2,1,factor_ref,正财透,1,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
 职业形态受雇,bazi,post_yongshen,2,2,factor_ref,比劫旺,0,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
 职业形态受雇,bazi,post_yongshen,3,1,factor_ref,官杀为用,1,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
-职业形态受雇,bazi,post_yongshen,3,2,factor_ref,官杀有力,1,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
+职业形态受雇,bazi,post_yongshen,3,2,factor_ref,官杀得令或有根,1,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
 职业形态受雇,bazi,post_yongshen,3,3,factor_ref,印星现,1,官印相生、正财透干或用官有力有印，受雇/体制/稳定职候选（《子平真诠》官印相生、财官论）
 职业形态自营,bazi,pre_yongshen,1,1,factor_ref,比劫旺,1,比劫自主、伤官不拘、财星现，自营/合伙/创业候选（《子平真诠》比劫伤官；《滴天髓》食伤生财）
 职业形态自营,bazi,pre_yongshen,1,2,factor_ref,伤官现,1,比劫自主、伤官不拘、财星现，自营/合伙/创业候选（《子平真诠》比劫伤官；《滴天髓》食伤生财）
@@ -641,7 +640,7 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 职业形态技艺,bazi,post_yongshen,2,1,factor_ref,食伤生财,1,食伤为用透干或食伤生财而无比劫争，技艺/专业候选（《滴天髓》食伤泄秀、食伤生财）
 职业形态技艺,bazi,post_yongshen,2,2,factor_ref,比劫旺,0,食伤为用透干或食伤生财而无比劫争，技艺/专业候选（《滴天髓》食伤泄秀、食伤生财）
 职业形态管理,bazi,post_yongshen,1,1,factor_ref,官杀为用,1,官杀为用有力且身强，管理/掌权/竞争行业候选（《渊海子平》七杀主武；《子平真诠》官杀）
-职业形态管理,bazi,post_yongshen,1,2,factor_ref,官杀有力,1,官杀为用有力且身强，管理/掌权/竞争行业候选（《渊海子平》七杀主武；《子平真诠》官杀）
+职业形态管理,bazi,post_yongshen,1,2,factor_ref,官杀得令或有根,1,官杀为用有力且身强，管理/掌权/竞争行业候选（《渊海子平》七杀主武；《子平真诠》官杀）
 职业形态管理,bazi,post_yongshen,1,3,factor_ref,身强,1,官杀为用有力且身强，管理/掌权/竞争行业候选（《渊海子平》七杀主武；《子平真诠》官杀）
 职业形态特殊行业,bazi,pre_yongshen,1,1,factor_ref,偏印旺,1,偏印、华盖、孤辰寡宿同见，宗教/玄学/特殊行业候选（《子平真诠》偏印；《三命通会》华盖孤寡）
 职业形态特殊行业,bazi,pre_yongshen,1,2,factor_ref,华盖,1,偏印、华盖、孤辰寡宿同见，宗教/玄学/特殊行业候选（《子平真诠》偏印；《三命通会》华盖孤寡）
@@ -650,7 +649,7 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 职业形态不稳定,bazi,post_yongshen,1,2,factor_ref,食伤旺,1,官杀为忌且食伤旺，职业多变/转工频繁候选（《子平真诠》忌神与食伤）
 女命婚姻不稳,bazi,post_yongshen,1,1,factor_ref,配偶星为忌,1,女命配偶星为忌，婚姻不稳候选；限女命（《渊海子平》女命章）
 女命婚姻不稳,bazi,post_yongshen,1,2,condition,"直读[gender,female]",1,女命限定
-女命婚姻不稳,bazi,post_yongshen,2,1,factor_ref,夫妻宫破,1,女命夫妻宫破，婚姻不稳候选；限女命（《三命通会》夫妻宫论）
+女命婚姻不稳,bazi,post_yongshen,2,1,factor_ref,夫妻宫冲刑,1,女命夫妻宫冲刑，婚姻不稳候选；限女命（《三命通会》夫妻宫论）
 女命婚姻不稳,bazi,post_yongshen,2,2,condition,"直读[gender,female]",1,女命限定
 女命婚姻不稳,bazi,post_yongshen,3,1,factor_ref,伤官克官,1,女命伤官旺而克正官，婚姻不稳候选；限女命（《三命通会》伤官见官）
 女命婚姻不稳,bazi,post_yongshen,3,2,condition,"直读[gender,female]",1,女命限定

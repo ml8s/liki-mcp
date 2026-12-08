@@ -20,7 +20,7 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 本命伤官克官,bazi,post_yongshen,1,1,condition,引用本命[伤官克官],1,引用本命伤官克官
 本命食伤旺,bazi,post_yongshen,1,1,condition,引用本命[食伤旺],1,引用本命食伤旺
 本命比劫夺财（财弱）,bazi,post_yongshen,1,1,condition,引用本命[比劫夺财（财弱）],1,引用本命比劫夺财（财弱）
-本命夫妻宫破,bazi,post_yongshen,1,1,condition,引用本命[夫妻宫破],1,引用本命夫妻宫破
+本命夫妻宫冲刑,bazi,post_yongshen,1,1,condition,引用本命[夫妻宫冲刑],1,引用本命夫妻宫冲刑（《子平真诠·论妻子》）
 岁运并临,bazi,post_yongshen,1,1,condition,"干支相等[大运,流年]",1,大运与流年干支相同
 天克地冲日柱,bazi,post_yongshen,1,1,condition,"干克[流年干,日干]",1,流年天干克日干
 天克地冲日柱,bazi,post_yongshen,1,2,condition,"支冲[流年支,日支]",1,流年地支冲日支
@@ -118,6 +118,6 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 流年支受克,bazi,post_yongshen,4,1,factor_ref,流年支受金克,1,本命金旺而流年支受克
 流年支受克,bazi,post_yongshen,5,1,factor_ref,流年支受水克,1,本命水旺而流年支受克
 本命配偶星为用,bazi,post_yongshen,1,1,condition,引用本命[配偶星为用],1,引用本命配偶星为用：男财/女官杀为用；成婚、配偶受损判断需先定喜忌
-本命婚姻不稳,bazi,post_yongshen,1,1,condition,引用本命[女命婚姻不稳],1,引用女命配偶星为忌、夫妻宫破或伤官克官；三刑婚变候选须有本命不稳前提
+本命婚姻不稳,bazi,post_yongshen,1,1,condition,引用本命[女命婚姻不稳],1,引用女命配偶星为忌、夫妻宫冲刑或伤官克官；三刑婚变候选须有本命不稳前提
 本命身强,bazi,post_yongshen,1,1,condition,引用本命[身强],1,引用身强判定：身强方能任财，避免把财星显动直接断成得财
 本命财星为用,bazi,post_yongshen,1,1,condition,引用本命[财星为用],1,引用财星为用：财星显动是否为得财须先定喜忌
