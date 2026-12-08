@@ -85,7 +85,6 @@ class ZiweiXiaoxianItem(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     xu_sui: Annotated[int, Field(ge=1)] = Field(description="虚岁。")
-    year: Annotated[int, Field(ge=1)] = Field(description="农历年（与 nian_jie.lunar_year 一致）。")
     gong_idx: Annotated[int, Field(ge=0, le=11)] = Field(description="小限落宫的本命宫序坐标（0=命宫）。")
     gong_ming: Palace = Field(description="小限落宫的宫名。")
     gong_zhi: Zhi = Field(description="小限落宫的宫支。")

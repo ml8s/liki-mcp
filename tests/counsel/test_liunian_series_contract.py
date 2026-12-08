@@ -42,8 +42,7 @@ def test_ziwei_xiaoxian_series_exposes_canonical_fields() -> None:
     for i, raw in enumerate(items):
         item = ZiweiXiaoxianItem.model_validate(raw)
         assert item.xu_sui >= 1
-        assert item.year == 2026 + i
-        assert item.nian_jie.lunar_year == item.year
+        assert item.nian_jie.lunar_year == 2026 + i
         assert item.gong_ming in expected_palaces
         assert item.nian_jie.lunar_year_start
         assert item.nian_jie.lunar_year_end
