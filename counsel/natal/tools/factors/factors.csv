@@ -679,3 +679,7 @@ factor_id,shushi,phase,group_id,term_index,kind,expression,expected,basis
 心肝俱弱,bazi,pre_yongshen,1,2,factor_ref,木弱,1,经典依据：《黄帝内经·素问·阴阳应象大论》——东方生风，风生木，木生酸，酸生肝……南方生热，热生火，火生苦，苦生心。
 肾心不交,bazi,pre_yongshen,1,1,factor_ref,水弱,1,经典依据：《黄帝内经·素问·阴阳应象大论》——北方生寒，寒生水，水生咸，咸生肾……南方生热，热生火，火生苦，苦生心。
 肾心不交,bazi,pre_yongshen,1,2,factor_ref,火旺,1,经典依据：《黄帝内经·素问·阴阳应象大论》——北方生寒，寒生水，水生咸，咸生肾……南方生热，热生火，火生苦，苦生心。
+地支相破子酉,bazi,pre_yongshen,1,1,direct,"关系[liu_po,子酉]",,排盘或引擎事实投影；吉凶断语仅采用《三命通会》破煞例。
+地支相破辰丑,bazi,pre_yongshen,1,1,direct,"关系[liu_po,辰丑]",,排盘或引擎事实投影；吉凶断语仅采用《三命通会》破煞例。
+地支相破午卯,bazi,pre_yongshen,1,1,direct,"关系[liu_po,午卯]",,排盘或引擎事实投影；吉凶断语仅采用《三命通会》破煞例。
+地支相破戌未,bazi,pre_yongshen,1,1,direct,"关系[liu_po,戌未]",,排盘或引擎事实投影；吉凶断语仅采用《三命通会》破煞例。

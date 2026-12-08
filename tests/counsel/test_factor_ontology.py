@@ -1,3 +1,5 @@
+import csv
+
 from counsel.natal.tools.factor_ontology import (
     FACTOR_ONTOLOGY_PATH,
     load_factor_ontology,
@@ -27,6 +29,51 @@ def test_implemented_factors_have_bidirectional_closure():
     sources = load_factor_sources()
     ontology = load_factor_ontology()
     validate_factor_ontology_closure(sources, ontology)
+
+
+def test_classic_liu_po_pairs_match_tonghui_and_exclude_four_pillars():
+    rows = {
+        row["symbol"]: row
+        for row in load_factor_ontology()
+        if row["shushi"] == "bazi" and row["family"] == "八字关系"
+    }
+    classic_pairs = {"子酉", "辰丑", "午卯", "戌未"}
+    excluded_pairs = {"寅亥", "申巳"}
+    quote = (
+        "破煞此煞卯与午，丑与辰，子与酉，未与戌，皆相破。"
+        "惟寅申巳亥原破，却三合，故不取。"
+        "犯者主少年灾滞，财产耗散，兼身有折伤之灾。"
+    )
+
+    for pair in classic_pairs:
+        symbol = f"地支相破{pair}"
+        row = rows[symbol]
+        assert row["coverage_status"] == "implemented"
+        assert row["basis_kind"] == "classic"
+        assert row["engine_ref"] == "factor_sources:natal"
+        assert row["factor_id"] == symbol
+        assert row["basis_quote"] == quote
+
+    for pair in excluded_pairs:
+        row = rows[f"地支相破{pair}"]
+        assert row["coverage_status"] == "planned"
+        assert row["basis_kind"] == "engine_fact"
+        assert not row["factor_id"]
+
+    sources = load_factor_sources()
+    assert {(scope, factor_id) for scope, factor_id in sources if factor_id.startswith("地支相破")} == {
+        ("natal", f"地支相破{pair}") for pair in classic_pairs
+    }
+
+
+def test_classic_liu_po_assertions_have_no_excluded_pair_side_effects():
+    with open(
+        "counsel/natal/tools/assertions/assertion_conditions.csv", encoding="utf-8-sig", newline=""
+    ) as fh:
+        conditions = list(csv.DictReader(fh))
+    classic_factors = {f"地支相破{pair}" for pair in ("子酉", "辰丑", "午卯", "戌未")}
+    actual = {row["factor"] for row in conditions if row["factor"].startswith("地支相破")}
+    assert actual == classic_factors
 
 
 def test_known_bazi_relation_and_shensha_gaps_are_registered():

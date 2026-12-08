@@ -398,12 +398,12 @@ natal,bazi,八字关系,地支暗合寅丑,pkg/ganzhi/interaction.go; pkg/bazi/s
 natal,bazi,八字关系,地支暗合卯申,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 卯申。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
 natal,bazi,八字关系,地支暗合午亥,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 午亥。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
 natal,bazi,八字关系,地支暗合子戌,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 子戌。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
-natal,bazi,八字关系,地支相破子酉,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 子酉。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破子酉,factor_sources:natal,地支相破子酉,implemented,classic,《三命通会》卷三·总论诸神煞第六十二：破煞；MingliGo guan_xi:liu_po,破煞此煞卯与午，丑与辰，子与酉，未与戌，皆相破。惟寅申巳亥原破，却三合，故不取。犯者主少年灾滞，财产耗散，兼身有折伤之灾。,verified,《三命通会》破煞原文明确此四破；寅申巳亥因三合而不取。
 natal,bazi,八字关系,地支相破寅亥,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 寅亥。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
-natal,bazi,八字关系,地支相破辰丑,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 辰丑。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
-natal,bazi,八字关系,地支相破午卯,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 午卯。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破辰丑,factor_sources:natal,地支相破辰丑,implemented,classic,《三命通会》卷三·总论诸神煞第六十二：破煞；MingliGo guan_xi:liu_po,破煞此煞卯与午，丑与辰，子与酉，未与戌，皆相破。惟寅申巳亥原破，却三合，故不取。犯者主少年灾滞，财产耗散，兼身有折伤之灾。,verified,《三命通会》破煞原文明确此四破；寅申巳亥因三合而不取。
+natal,bazi,八字关系,地支相破午卯,factor_sources:natal,地支相破午卯,implemented,classic,《三命通会》卷三·总论诸神煞第六十二：破煞；MingliGo guan_xi:liu_po,破煞此煞卯与午，丑与辰，子与酉，未与戌，皆相破。惟寅申巳亥原破，却三合，故不取。犯者主少年灾滞，财产耗散，兼身有折伤之灾。,verified,《三命通会》破煞原文明确此四破；寅申巳亥因三合而不取。
 natal,bazi,八字关系,地支相破申巳,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 申巳。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
-natal,bazi,八字关系,地支相破戌未,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 戌未。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破戌未,factor_sources:natal,地支相破戌未,implemented,classic,《三命通会》卷三·总论诸神煞第六十二：破煞；MingliGo guan_xi:liu_po,破煞此煞卯与午，丑与辰，子与酉，未与戌，皆相破。惟寅申巳亥原破，却三合，故不取。犯者主少年灾滞，财产耗散，兼身有折伤之灾。,verified,《三命通会》破煞原文明确此四破；寅申巳亥因三合而不取。
 natal,bazi,八字关系,地支半合含旺支,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,detectPartialTriple 仅将包含三合旺支的两支判为半合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
 natal,bazi,八字关系,三合拱局候选,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,缺三合旺支的两支标为拱合候选，不判半合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
 natal,bazi,八字关系,拱夹,pkg/bazi/view.go guan_xi.gong_jia,,planned,engine_fact,MingliGo closed set / output contract,MingliGo 输出三合三会拱局事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。

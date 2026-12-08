@@ -76,6 +76,19 @@ def test_no_classic_pending_remaining():
     assert [row for row in rows if row["basis_kind"] == "classic_pending"] == []
 
 
+def test_half_he_marriage_motion_does_not_claim_unverified_classic():
+    with open(
+        "counsel/natal/tools/assertions/assertions.csv", encoding="utf-8-sig", newline=""
+    ) as fh:
+        rows = {row["assertion_id"]: row for row in csv.DictReader(fh)}
+    row = rows["ymar_120"]
+    assert row["依据"].startswith("引擎结构事实：")
+    assert row["经典依据"].startswith("引擎事实：")
+    assert "暂不挂接经典断语" in row["经典依据"]
+    assert "三命通会" not in row["经典依据"]
+    assert "半合有情" not in row["结论"]
+
+
 def test_source_csv_has_no_carriage_returns():
     data = open(FACTOR_SOURCES_PATH, "rb").read()
     assert b"\r\n" not in data
