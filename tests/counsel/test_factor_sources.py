@@ -71,6 +71,11 @@ def test_heuristic_pending_is_rejected_from_default_assertions(monkeypatch):
         reject_heuristic_defaults("natal", {factor_id})
 
 
+def test_no_classic_pending_remaining():
+    rows = load_factor_sources().values()
+    assert [row for row in rows if row["basis_kind"] == "classic_pending"] == []
+
+
 def test_source_csv_has_no_carriage_returns():
     data = open(FACTOR_SOURCES_PATH, "rb").read()
     assert b"\r\n" not in data
