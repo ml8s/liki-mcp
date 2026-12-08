@@ -4,6 +4,7 @@ import csv
 import os
 
 from counsel.natal.tools.errors import FactorTableError
+from counsel.natal.tools.factor_ontology import validate_factor_ontology_closure
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 FACTOR_SOURCES_PATH = os.path.join(TOOLS_DIR, "factors", "factor_sources.csv")
@@ -103,6 +104,7 @@ def bind_factor_sources(path: str, rows: list[dict]) -> None:
     """Validate full factor/source closure and attach structured provenance."""
     scope = scope_for_factor_path(path)
     sources = load_factor_sources()
+    validate_factor_ontology_closure(sources)
     factor_ids = {row["因子"] for row in rows}
     source_ids = {factor_id for source_scope, factor_id in sources if source_scope == scope}
     missing = sorted(factor_ids - source_ids)

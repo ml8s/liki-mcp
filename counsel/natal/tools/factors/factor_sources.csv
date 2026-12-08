@@ -460,7 +460,6 @@ natal,夫妻宫化忌,ziwei,engine_fact,factor_table:condition,条件存在性�
 natal,命宫化忌,ziwei,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
 natal,夫妻宫冲刑,bazi,classic,《子平真诠·论妻子》,妻宫有用而坐下刑冲，未免得美妻而难偕老。,verified,刑冲口径成立；六害未并入该复合因子。
 natal,印星透根,bazi,engine_fact,factor_table:condition,有根[印星],verified,mingligo 因子表算子/引用投影。
-natal,身弱,bazi,engine_fact,factor_table:condition,"直读[fu_yi.qiang_ruo,任意]",verified,mingligo 因子表算子/引用投影。
 natal,时柱食神,bazi,engine_fact,factor_table:condition,时柱十神[食神],verified,mingligo 因子表算子/引用投影。
 natal,时柱伤官,bazi,engine_fact,factor_table:condition,时柱十神[伤官],verified,mingligo 因子表算子/引用投影。
 natal,大运印星运,bazi,engine_fact,factor_table:condition,"大运十神[当前,印星]",verified,mingligo 因子表算子/引用投影。

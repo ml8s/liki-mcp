@@ -1,0 +1,1001 @@
+﻿layer,shushi,family,symbol,engine_ref,factor_id,coverage_status,basis_kind,basis_source,basis_quote,review_status,review_note
+natal,bazi,八字十神,食伤现,factor_sources:natal,食伤现,implemented,engine_fact,factor_table:condition,现[食伤],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,食伤旺,factor_sources:natal,食伤旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,伤官旺,factor_sources:natal,伤官旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,食神旺,factor_sources:natal,食神旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,劫财旺,factor_sources:natal,劫财旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,正印旺,factor_sources:natal,正印旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,偏印旺,factor_sources:natal,偏印旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,七杀旺,factor_sources:natal,七杀旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,七杀现,factor_sources:natal,七杀现,implemented,engine_fact,factor_table:condition,现[七杀],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,正财旺,factor_sources:natal,正财旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,正官旺,factor_sources:natal,正官旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,偏财旺,factor_sources:natal,偏财旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,比劫旺,factor_sources:natal,比劫旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字旺衰,木旺,factor_sources:natal,木旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字旺衰,火旺,factor_sources:natal,火旺,implemented,engine_fact,factor_table:condition,旺[火],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,土旺,factor_sources:natal,土旺,implemented,engine_fact,factor_table:condition,旺[土],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,金旺,factor_sources:natal,金旺,implemented,engine_fact,factor_table:condition,旺[金],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,水旺,factor_sources:natal,水旺,implemented,engine_fact,factor_table:condition,旺[水],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,木弱,factor_sources:natal,木弱,implemented,engine_fact,factor_table:condition,弱[木],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,火弱,factor_sources:natal,火弱,implemented,engine_fact,factor_table:condition,弱[火],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,土弱,factor_sources:natal,土弱,implemented,engine_fact,factor_table:condition,弱[土],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,金弱,factor_sources:natal,金弱,implemented,engine_fact,factor_table:condition,弱[金],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,水弱,factor_sources:natal,水弱,implemented,engine_fact,factor_table:condition,弱[水],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,缺木,factor_sources:natal,缺木,implemented,engine_fact,factor_table:condition,缺[木],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,缺火,factor_sources:natal,缺火,implemented,engine_fact,factor_table:condition,缺[火],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,缺土,factor_sources:natal,缺土,implemented,engine_fact,factor_table:condition,缺[土],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,缺金,factor_sources:natal,缺金,implemented,engine_fact,factor_table:condition,缺[金],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,缺水,factor_sources:natal,缺水,implemented,engine_fact,factor_table:condition,缺[水],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,印星现,factor_sources:natal,印星现,implemented,engine_fact,factor_table:condition,现[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,印星旺,factor_sources:natal,印星旺,implemented,engine_fact,factor_table:condition,"得令[印星],透[印星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,印有气,factor_sources:natal,印有气,implemented,engine_fact,factor_table:condition,得令[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,印星透,factor_sources:natal,印星透,implemented,engine_fact,factor_table:condition,透[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,官杀透,factor_sources:natal,官杀透,implemented,engine_fact,factor_table:condition,透[官杀],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,官杀得令,factor_sources:natal,官杀得令,implemented,engine_fact,factor_table:condition,得令[官杀],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,官杀得令或有根,factor_sources:natal,官杀得令或有根,implemented,engine_fact,operators_natal:得令/现/有根,"得令[官杀],现[官杀] OR 有根[官杀],现[官杀]",verified,纯盘面投影；不得把该事实直接等同经典“有力”公式。
+natal,bazi,八字十神,食伤透,factor_sources:natal,食伤透,implemented,engine_fact,factor_table:condition,透[食伤],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,食伤泄秀,factor_sources:natal,食伤泄秀,implemented,classic,《子平真诠·论用神成败救应》,身印两旺而用食伤泄气。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字十神,财星藏,factor_sources:natal,财星藏,implemented,engine_fact,factor_table:condition,藏[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,财星透,factor_sources:natal,财星透,implemented,engine_fact,factor_table:condition,透[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,财星旺,factor_sources:natal,财星旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,财星弱,factor_sources:natal,财星弱,implemented,engine_fact,factor_table:condition,得令[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,比劫夺财（财弱）,factor_sources:natal,比劫夺财（财弱）,implemented,classic,《三命通会·卷四》,柱中原有财星，怕比劫分夺；原无财星，不畏。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字十神,比劫争财（财现）,factor_sources:natal,比劫争财（财现）,implemented,classic,《三命通会·卷四》,柱中原有财星，怕比劫分夺；原无财星，不畏。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字十神,财星透根,factor_sources:natal,财星透根,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,财星得令,factor_sources:natal,财星得令,implemented,engine_fact,factor_table:condition,得令[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字婚姻,配偶星透,factor_sources:natal,配偶星透,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字婚姻,配偶星藏,factor_sources:natal,配偶星藏,implemented,engine_fact,factor_table:condition,藏[配偶星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字婚姻,配偶星得地,factor_sources:natal,配偶星得地,implemented,engine_fact,factor_table:condition,有根[配偶星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,正财透,factor_sources:natal,正财透,implemented,engine_fact,factor_table:condition,透[正财],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,偏财透,factor_sources:natal,偏财透,implemented,engine_fact,factor_table:condition,透[偏财],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,财星得地,factor_sources:natal,财星得地,implemented,engine_fact,factor_table:condition,有根[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字关系,夫妻宫被冲,factor_sources:natal,夫妻宫被冲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,夫妻宫被合,factor_sources:natal,夫妻宫被合,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,夫妻宫被刑,factor_sources:natal,夫妻宫被刑,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,夫妻宫安静,factor_sources:natal,夫妻宫安静,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字结构,财库现,factor_sources:natal,财库现,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,财星入墓,factor_sources:natal,财星入墓,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字婚姻,配偶星得令,factor_sources:natal,配偶星得令,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字婚姻,配偶星受克,factor_sources:natal,配偶星受克,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字婚姻,配偶星混杂,factor_sources:natal,配偶星混杂,implemented,engine_fact,factor_table:condition,现[偏财],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,子女星得地,factor_sources:natal,子女星得地,implemented,engine_fact,factor_table:condition,有根[子女星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,伤官克官,factor_sources:natal,伤官克官,implemented,classic,《渊海子平·论伤官》,伤官务要伤尽；伤之不尽，官来乘旺，其祸不可胜言。伤官见官，为祸百端。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字十神,伤官透干克官,factor_sources:natal,伤官透干克官,implemented,classic,《渊海子平·论伤官》,伤官务要伤尽；伤之不尽，官来乘旺，其祸不可胜言。伤官见官，为祸百端。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,枭神夺食,factor_sources:natal,枭神夺食,implemented,classic,《渊海子平·论倒食》,夫倒食者，冲财神之谓也；一名『吞啖煞』。用财神大忌见之，用食神亦忌见之。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,羊刃驾杀,factor_sources:natal,羊刃驾杀,implemented,classic,《子平真诠·论用神》,阳刃喜官煞以制伏，忌官煞之俱无。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字十神,伤官见官,factor_sources:natal,伤官见官,implemented,classic,《渊海子平·论伤官》,伤官务要伤尽；伤之不尽，官来乘旺，其祸不可胜言。伤官见官，为祸百端。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,官印相生,factor_sources:natal,官印相生,implemented,classic,《子平真诠·论用神配气候得失》,是以印绶遇官，此谓官印双全，无人不贵。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字十神,食伤生财,factor_sources:natal,食伤生财,implemented,classic,《子平真诠·论用神成败救应》,食神生财，或食带煞而无财，弃食就煞而透印，食格成也。……伤官生财，或伤官佩印而伤官旺，印有根。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,财印相战,factor_sources:natal,财印相战,implemented,classic,《子平真诠·论用神成败救应》,印轻逢财，或身强印重而透煞，印格败也。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字格局,月令格,factor_sources:natal,月令格,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字格局,格神透干,factor_sources:natal,格神透干,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字调候,寒局无火,factor_sources:natal,寒局无火,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字调候,燥局无水,factor_sources:natal,燥局无水,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字旺衰,日主五行,factor_sources:natal,日主五行,implemented,engine_fact,factor_table:direct,"直读[ri_gan_wx,任意]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,年柱官杀攻身,factor_sources:natal,年柱官杀攻身,implemented,engine_fact,factor_table:condition,年柱官杀[],verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,天机独坐夫妻宫,factor_sources:natal,天机独坐夫妻宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,贪狼化忌,factor_sources:natal,贪狼化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,财帛宫煞,factor_sources:natal,财帛宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,子女宫空,factor_sources:natal,子女宫空,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,子女宫煞,factor_sources:natal,子女宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,子女宫吉星,factor_sources:natal,子女宫吉星,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,官禄宫煞,factor_sources:natal,官禄宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,官禄宫昌曲,factor_sources:natal,官禄宫昌曲,implemented,engine_fact,factor_table:condition,"宫含[官禄,紫微文星,任意]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,父母宫煞,factor_sources:natal,父母宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,兄弟宫煞,factor_sources:natal,兄弟宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,仆役宫煞,factor_sources:natal,仆役宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,田宅宫煞,factor_sources:natal,田宅宫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,桃花,factor_sources:natal,桃花,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,华盖,factor_sources:natal,华盖,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,驿马,factor_sources:natal,驿马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,迁移宫空,factor_sources:natal,迁移宫空,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,羊刃,factor_sources:natal,羊刃,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,孤辰寡宿,factor_sources:natal,孤辰寡宿,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,寡宿,factor_sources:natal,寡宿,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字婚姻,大运配偶星,factor_sources:natal,大运配偶星,implemented,engine_fact,factor_table:condition,"大运十神[当前,配偶星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,官杀取清,factor_sources:natal,官杀取清,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字用神,官杀为用,factor_sources:natal,官杀为用,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字用神,官杀为忌,factor_sources:natal,官杀为忌,implemented,engine_fact,factor_table:condition,为忌[官杀],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,财星为用,factor_sources:natal,财星为用,implemented,engine_fact,factor_table:condition,为用[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,财星为忌,factor_sources:natal,财星为忌,implemented,engine_fact,factor_table:condition,为忌[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,印为用,factor_sources:natal,印为用,implemented,engine_fact,factor_table:condition,为用[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,印为忌,factor_sources:natal,印为忌,implemented,engine_fact,factor_table:condition,为忌[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,食伤为用,factor_sources:natal,食伤为用,implemented,engine_fact,factor_table:condition,为用[食伤],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,食伤为忌,factor_sources:natal,食伤为忌,implemented,engine_fact,factor_table:condition,为忌[食伤],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,比劫为用,factor_sources:natal,比劫为用,implemented,engine_fact,factor_table:condition,为用[比劫],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字用神,比劫为忌,factor_sources:natal,比劫为忌,implemented,engine_fact,factor_table:condition,为忌[比劫],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字婚姻,配偶星为用,factor_sources:natal,配偶星为用,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字婚姻,配偶星为忌,factor_sources:natal,配偶星为忌,implemented,engine_fact,factor_table:condition,"直读[gender,male]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,印星得地,factor_sources:natal,印星得地,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,印星得令,factor_sources:natal,印星得令,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,夫妻宫天机落陷,factor_sources:natal,夫妻宫天机落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,天机,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫武曲落陷,factor_sources:natal,夫妻宫武曲落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,武曲,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫天同庙旺,factor_sources:natal,夫妻宫天同庙旺,implemented,engine_fact,factor_table:condition,"宫含[夫妻,天同,庙旺]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫廉贞落陷,factor_sources:natal,夫妻宫廉贞落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,廉贞,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫天府庙旺,factor_sources:natal,夫妻宫天府庙旺,implemented,engine_fact,factor_table:condition,"宫含[夫妻,天府,庙旺]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫太阴庙旺,factor_sources:natal,夫妻宫太阴庙旺,implemented,engine_fact,factor_table:condition,"宫含[夫妻,太阴,庙旺]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫贪狼落陷,factor_sources:natal,夫妻宫贪狼落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,贪狼,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫巨门落陷,factor_sources:natal,夫妻宫巨门落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,巨门,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫天相庙旺,factor_sources:natal,夫妻宫天相庙旺,implemented,engine_fact,factor_table:condition,"宫含[夫妻,天相,庙旺]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫七杀落陷,factor_sources:natal,夫妻宫七杀落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,七杀,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫破军落陷,factor_sources:natal,夫妻宫破军落陷,implemented,engine_fact,factor_table:condition,"宫含[夫妻,破军,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微格局,府相朝垣,factor_sources:natal,府相朝垣,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,机月同梁,factor_sources:natal,机月同梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,辅弼拱主,factor_sources:natal,辅弼拱主,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,金灿光辉,factor_sources:natal,金灿光辉,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,日月反背,factor_sources:natal,日月反背,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字结构,杀印相生,factor_sources:natal,杀印相生,implemented,classic,《子平真诠·论用神成败救应》,印轻逢煞，或官印双全，或身印两旺而用食伤泄气，或印多逢财而财透根轻，印格成也。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字神煞,天乙贵人,factor_sources:natal,天乙贵人,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,文昌,factor_sources:natal,文昌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,将星,factor_sources:natal,将星,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,夫妻宫煞星,factor_sources:natal,夫妻宫煞星,implemented,engine_fact,factor_table:condition,"宫含[夫妻,煞星,任意]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫无煞,factor_sources:natal,夫妻宫无煞,implemented,engine_fact,factor_table:factor_ref,夫妻宫煞星,verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,夫妻宫六吉星,factor_sources:natal,夫妻宫六吉星,implemented,engine_fact,factor_table:condition,"宫含[夫妻,紫微六吉星,任意]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,食神制杀,factor_sources:natal,食神制杀,implemented,classic,《子平真诠·论用神成败救应》,身强七煞逢制，煞格成也。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,财旺生官,factor_sources:natal,财旺生官,implemented,engine_fact,factor_table:condition,现[正官],verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,命宫文昌庙旺,factor_sources:natal,命宫文昌庙旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,命宫文昌陷,factor_sources:natal,命宫文昌陷,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,命宫文曲庙旺,factor_sources:natal,命宫文曲庙旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微宫位,命宫文曲陷,factor_sources:natal,命宫文曲陷,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,禄马交驰,factor_sources:natal,禄马交驰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,紫微朝垣,factor_sources:natal,紫微朝垣,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,财荫夹印,factor_sources:natal,财荫夹印,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,巨火羊,factor_sources:natal,巨火羊,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,刑忌夹印,factor_sources:natal,刑忌夹印,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,杀破狼,factor_sources:natal,杀破狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,日月并明,factor_sources:natal,日月并明,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,月朗天门,factor_sources:natal,月朗天门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,火贪格,factor_sources:natal,火贪格,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,铃贪格,factor_sources:natal,铃贪格,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,阳梁昌禄,factor_sources:natal,阳梁昌禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,魁钺夹命,factor_sources:natal,魁钺夹命,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,左右夹命,factor_sources:natal,左右夹命,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,双禄朝垣,factor_sources:natal,双禄朝垣,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,擎羊入庙,factor_sources:natal,擎羊入庙,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,文星拱命,factor_sources:natal,文星拱命,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,日丽中天,factor_sources:natal,日丽中天,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,巨日同宫,factor_sources:natal,巨日同宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,巨机同宫,factor_sources:natal,巨机同宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,廉杀同宫,factor_sources:natal,廉杀同宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微格局,雄宿朝元,factor_sources:natal,雄宿朝元,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,天德,factor_sources:natal,天德,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,月德,factor_sources:natal,月德,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,红鸾,factor_sources:natal,红鸾,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,天喜,factor_sources:natal,天喜,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,血刃,factor_sources:natal,血刃,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,元辰,factor_sources:natal,元辰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,天赦,factor_sources:natal,天赦,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,天干五合甲己,factor_sources:natal,天干五合甲己,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,天干五合乙庚,factor_sources:natal,天干五合乙庚,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,天干五合丙辛,factor_sources:natal,天干五合丙辛,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,天干五合丁壬,factor_sources:natal,天干五合丁壬,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,天干五合戊癸,factor_sources:natal,天干五合戊癸,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六合子丑,factor_sources:natal,地支六合子丑,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六合寅亥,factor_sources:natal,地支六合寅亥,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六合卯戌,factor_sources:natal,地支六合卯戌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六合辰酉,factor_sources:natal,地支六合辰酉,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六合巳申,factor_sources:natal,地支六合巳申,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六合午未,factor_sources:natal,地支六合午未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三合申子辰,factor_sources:natal,地支三合申子辰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三合亥卯未,factor_sources:natal,地支三合亥卯未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三合寅午戌,factor_sources:natal,地支三合寅午戌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三合巳酉丑,factor_sources:natal,地支三合巳酉丑,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三会寅卯辰,factor_sources:natal,地支三会寅卯辰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三会巳午未,factor_sources:natal,地支三会巳午未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三会申酉戌,factor_sources:natal,地支三会申酉戌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支三会亥子丑,factor_sources:natal,地支三会亥子丑,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六冲子午,factor_sources:natal,地支六冲子午,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六冲丑未,factor_sources:natal,地支六冲丑未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六冲寅申,factor_sources:natal,地支六冲寅申,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六冲卯酉,factor_sources:natal,地支六冲卯酉,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六冲辰戌,factor_sources:natal,地支六冲辰戌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六冲巳亥,factor_sources:natal,地支六冲巳亥,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六害子未,factor_sources:natal,地支六害子未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六害丑午,factor_sources:natal,地支六害丑午,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六害寅巳,factor_sources:natal,地支六害寅巳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六害卯辰,factor_sources:natal,地支六害卯辰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六害申亥,factor_sources:natal,地支六害申亥,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支六害酉戌,factor_sources:natal,地支六害酉戌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支相刑寅巳申,factor_sources:natal,地支相刑寅巳申,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支相刑丑戌未,factor_sources:natal,地支相刑丑戌未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支相刑子卯,factor_sources:natal,地支相刑子卯,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字结构,印多,factor_sources:natal,印多,implemented,engine_fact,factor_table:condition,"数量至少[3,印星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,印重,factor_sources:natal,印重,implemented,engine_fact,factor_table:condition,"数量至少[4,印星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,比劫重,factor_sources:natal,比劫重,implemented,engine_fact,factor_table:condition,"数量至少[4,比劫]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,官杀多,factor_sources:natal,官杀多,implemented,engine_fact,factor_table:condition,"数量至少[3,官杀]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,土多,factor_sources:natal,土多,implemented,engine_fact,factor_table:condition,"五行数量至少[2,土]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,日主,factor_sources:natal,日主,implemented,engine_fact,factor_table:direct,"直读[ri_gan,任意]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,日主长生状态,factor_sources:natal,日主长生状态,implemented,engine_fact,factor_table:direct,月支长生[任意],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字婚姻,配偶星现,factor_sources:natal,配偶星现,implemented,engine_fact,factor_table:condition,现[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,偏财得地,factor_sources:natal,偏财得地,implemented,engine_fact,factor_table:condition,有根[偏财],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,偏财弱,factor_sources:natal,偏财弱,implemented,engine_fact,factor_table:condition,得令[偏财],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,印星弱,factor_sources:natal,印星弱,implemented,engine_fact,factor_table:condition,得令[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字格局,女命官星得地格,factor_sources:natal,女命官星得地格,implemented,classic,《渊海子平·女命第五》,如官得地，七杀受伤，食神干旺，印绶天月二德，夫荣子贵，封赠之命。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,木日主受金克,factor_sources:natal,木日主受金克,implemented,engine_fact,factor_table:condition,旺[金],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,财星现,factor_sources:natal,财星现,implemented,engine_fact,factor_table:condition,现[财星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,身强弱,factor_sources:natal,身强弱,implemented,engine_fact,factor_table:direct,"直读[fu_yi.qiang_ruo,任意]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字调候,调候季节,factor_sources:natal,调候季节,implemented,engine_fact,factor_table:direct,"直读[tiao_hou.season,任意]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,日支神煞类型,factor_sources:natal,日支神煞类型,implemented,engine_fact,factor_table:direct,日支类型[任意],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,月令本气十神,factor_sources:natal,月令本气十神,implemented,engine_fact,factor_table:direct,月令本气[任意],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运十神类,factor_sources:natal,大运十神类,implemented,engine_fact,factor_table:direct,"大运十神[当前,任意]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字旺衰,扶抑从格,factor_sources:natal,扶抑从格,implemented,engine_fact,factor_table:direct,"直读[fu_yi.pattern,任意]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,迁移宫得动星,factor_sources:natal,迁移宫得动星,implemented,engine_fact,factor_table:factor_ref,迁移宫紫微,verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微宫位,田宅宫财星,factor_sources:natal,田宅宫财星,implemented,engine_fact,factor_table:factor_ref,田宅宫武曲,verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,伤官现,factor_sources:natal,伤官现,implemented,engine_fact,factor_table:condition,现[伤官],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字关系,夫妻宫被害,factor_sources:natal,夫妻宫被害,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字结构,年柱被刑,factor_sources:natal,年柱被刑,implemented,engine_fact,factor_table:condition,柱刑[年支],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,月柱被刑,factor_sources:natal,月柱被刑,implemented,engine_fact,factor_table:condition,柱刑[月支],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,时柱被刑,factor_sources:natal,时柱被刑,implemented,engine_fact,factor_table:condition,柱刑[时支],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字关系,夫妻宫冲刑,factor_sources:natal,夫妻宫冲刑,implemented,classic,《子平真诠·论妻子》,妻宫有用而坐下刑冲，未免得美妻而难偕老。,verified,刑冲口径成立；六害未并入该复合因子。
+natal,bazi,八字十神,印星透根,factor_sources:natal,印星透根,implemented,engine_fact,factor_table:condition,有根[印星],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,时柱食神,factor_sources:natal,时柱食神,implemented,engine_fact,factor_table:condition,时柱十神[食神],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,时柱伤官,factor_sources:natal,时柱伤官,implemented,engine_fact,factor_table:condition,时柱十神[伤官],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运印星运,factor_sources:natal,大运印星运,implemented,engine_fact,factor_table:condition,"大运十神[当前,印星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运官杀运,factor_sources:natal,大运官杀运,implemented,engine_fact,factor_table:condition,"大运十神[当前,官杀]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运财星运,factor_sources:natal,大运财星运,implemented,engine_fact,factor_table:condition,"大运十神[当前,财星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运食伤运,factor_sources:natal,大运食伤运,implemented,engine_fact,factor_table:condition,"大运十神[当前,食伤]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运比劫运,factor_sources:natal,大运比劫运,implemented,engine_fact,factor_table:condition,"大运十神[当前,比劫]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运财星有根,factor_sources:natal,大运财星有根,implemented,engine_fact,factor_table:condition,"大运十神有根[当前,财星]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运食伤有根,factor_sources:natal,大运食伤有根,implemented,engine_fact,factor_table:condition,"大运十神有根[当前,食伤]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字大运,大运比劫有根,factor_sources:natal,大运比劫有根,implemented,engine_fact,factor_table:condition,"大运十神有根[当前,比劫]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,年柱正财,factor_sources:natal,年柱正财,implemented,engine_fact,factor_table:condition,年柱十神[正财],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字十神,年柱伤官,factor_sources:natal,年柱伤官,implemented,engine_fact,factor_table:condition,年柱十神[伤官],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字结构,财坏印,factor_sources:natal,财坏印,implemented,classic,《子平真诠·论用神成败救应》,印轻逢财，或身强印重而透煞，印格败也。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,ziwei,紫微宫位,当前大限宫,factor_sources:natal,当前大限宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字十神,正官现,factor_sources:natal,正官现,implemented,engine_fact,factor_table:condition,现[正官],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字关系,地支自刑辰辰,factor_sources:natal,地支自刑辰辰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支自刑午午,factor_sources:natal,地支自刑午午,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支自刑酉酉,factor_sources:natal,地支自刑酉酉,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字关系,地支自刑亥亥,factor_sources:natal,地支自刑亥亥,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,学堂,factor_sources:natal,学堂,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,禄神,factor_sources:natal,禄神,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,词馆,factor_sources:natal,词馆,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,金舆,factor_sources:natal,金舆,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,月恩,factor_sources:natal,月恩,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,劫煞,factor_sources:natal,劫煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,灾煞,factor_sources:natal,灾煞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,勾神,factor_sources:natal,勾神,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,绞神,factor_sources:natal,绞神,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,四废,factor_sources:natal,四废,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,十恶大败,factor_sources:natal,十恶大败,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字神煞,天罗地网,factor_sources:natal,天罗地网,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,bazi,八字旺衰,身强,factor_sources:natal,身强,implemented,engine_fact,factor_table:condition,"直读[fu_yi.qiang_ruo,身强]",verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字婚姻,男命婚姻不稳,factor_sources:natal,男命婚姻不稳,implemented,classic,《渊海子平·女命第五》,男命见劫财多剋妻，女命见伤官多剋夫。此极论也。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字婚姻,婚姻迟滞倾向,factor_sources:natal,婚姻迟滞倾向,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由配偶星不现、寡宿临命、夫妻宫冲刑等已溯源因子聚合，不新增独立经典断语。
+natal,bazi,八字婚姻,婚姻波折倾向,factor_sources:natal,婚姻波折倾向,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由男女婚姻不稳、夫妻宫冲刑等已溯源因子聚合，不新增独立经典断语。
+natal,bazi,八字职业,职业形态受雇,factor_sources:natal,职业形态受雇,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由官印相生、财官/印状态等已溯源因子聚合；形态归类为项目披露规则。
+natal,bazi,八字职业,职业形态自营,factor_sources:natal,职业形态自营,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由比劫、伤官、食伤生财、财星现等已溯源因子聚合；形态归类为项目披露规则。
+natal,bazi,八字职业,职业形态技艺,factor_sources:natal,职业形态技艺,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由食伤为用、食伤泄秀、食伤生财等已溯源因子聚合；形态归类为项目披露规则。
+natal,bazi,八字职业,职业形态管理,factor_sources:natal,职业形态管理,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由官杀为用、身强等已溯源因子聚合；形态归类为项目披露规则。
+natal,bazi,八字职业,职业形态特殊行业,factor_sources:natal,职业形态特殊行业,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由偏印、华盖、孤辰寡宿等已溯源因子聚合；形态归类为项目披露规则。
+natal,bazi,八字职业,职业形态不稳定,factor_sources:natal,职业形态不稳定,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：由官杀喜忌、食伤状态等已溯源因子聚合；形态归类为项目披露规则，非单一经典原文。
+natal,bazi,八字婚姻,女命婚姻不稳,factor_sources:natal,女命婚姻不稳,implemented,classic,《渊海子平·女命第五》,伤官见官，克夫再嫁、身心劳役。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字婚姻,婚姻基础稳定,factor_sources:natal,婚姻基础稳定,implemented,school_disclosed,mingligo:disclosed-composition,,verified,多源组合披露：配偶星为用得地、夫妻宫安静，并排除混杂、受克、夺财等既有经典因子。
+natal,bazi,八字结构,弱财被劫,factor_sources:natal,弱财被劫,implemented,classic,《三命通会·卷四》,柱中原有财星，怕比劫分夺；原无财星，不畏。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,金木交战,factor_sources:natal,金木交战,implemented,classic,《黄帝内经·素问·宝命全形论》,木得金而伐，火得水而灭，土得木而达，金得火而缺，水得土而绝，万物尽然，不可胜竭。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,水火相战,factor_sources:natal,水火相战,implemented,classic,《黄帝内经·素问·宝命全形论》,木得金而伐，火得水而灭，土得木而达，金得火而缺，水得土而绝，万物尽然，不可胜竭。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字结构,土壅木郁,factor_sources:natal,土壅木郁,implemented,classic,《黄帝内经·素问·宝命全形论》,木得金而伐，火得水而灭，土得木而达，金得火而缺，水得土而绝，万物尽然，不可胜竭。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字健康,心肝俱弱,factor_sources:natal,心肝俱弱,implemented,classic,《黄帝内经·素问·阴阳应象大论》,东方生风，风生木，木生酸，酸生肝……南方生热，热生火，火生苦，苦生心。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+natal,bazi,八字健康,肾心不交,factor_sources:natal,肾心不交,implemented,classic,《黄帝内经·素问·阴阳应象大论》,北方生寒，寒生水，水生咸，咸生肾……南方生热，热生火，火生苦，苦生心。,verified,已核书名、篇名与原文；结构守卫由因子表表达式独立表达。
+liunian,bazi,流年因子,流年配偶星透,factor_sources:liunian,流年配偶星透,implemented,engine_fact,factor_table:condition,流年透[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年配偶星值宫,factor_sources:liunian,流年配偶星值宫,implemented,engine_fact,factor_table:condition,流年值[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年食伤透,factor_sources:liunian,流年食伤透,implemented,engine_fact,factor_table:condition,流年透[食伤],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年配偶星合会,factor_sources:liunian,流年配偶星合会,implemented,engine_fact,factor_table:condition,流年合[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年配偶星冲,factor_sources:liunian,流年配偶星冲,implemented,engine_fact,factor_table:condition,流年冲[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年配偶星克,factor_sources:liunian,流年配偶星克,implemented,engine_fact,factor_table:condition,流年克[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年配偶星大运窗口,factor_sources:liunian,流年配偶星大运窗口,implemented,engine_fact,factor_table:condition,大运窗口流年[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年配偶星换运首年,factor_sources:liunian,流年配偶星换运首年,implemented,engine_fact,factor_table:condition,换运流年[配偶星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年财星透,factor_sources:liunian,流年财星透,implemented,engine_fact,factor_table:condition,流年透[财星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年财星合会,factor_sources:liunian,流年财星合会,implemented,engine_fact,factor_table:condition,流年合[财星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年财星克,factor_sources:liunian,流年财星克,implemented,engine_fact,factor_table:condition,流年克[财星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年母星透,factor_sources:liunian,流年母星透,implemented,engine_fact,factor_table:condition,流年透[母星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年子女星透,factor_sources:liunian,流年子女星透,implemented,engine_fact,factor_table:condition,流年透[子女星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年子女星合会,factor_sources:liunian,流年子女星合会,implemented,engine_fact,factor_table:condition,流年合[子女星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年子女星克,factor_sources:liunian,流年子女星克,implemented,engine_fact,factor_table:condition,流年克[子女星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年干忌神,factor_sources:liunian,流年干忌神,implemented,engine_fact,factor_table:condition,忌神干[],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支忌神,factor_sources:liunian,流年支忌神,implemented,engine_fact,factor_table:condition,忌神支[],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年财坏印,factor_sources:liunian,流年财坏印,implemented,engine_fact,factor_table:condition,财坏印流年[],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命伤官克官,factor_sources:liunian,本命伤官克官,implemented,engine_fact,factor_table:condition,引用本命[伤官克官],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命食伤旺,factor_sources:liunian,本命食伤旺,implemented,engine_fact,factor_table:condition,引用本命[食伤旺],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命比劫夺财（财弱）,factor_sources:liunian,本命比劫夺财（财弱）,implemented,engine_fact,factor_table:condition,引用本命[比劫夺财（财弱）],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命夫妻宫冲刑,factor_sources:liunian,本命夫妻宫冲刑,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,岁运并临,factor_sources:liunian,岁运并临,implemented,engine_fact,factor_table:condition,"干支相等[大运,流年]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,天克地冲日柱,factor_sources:liunian,天克地冲日柱,implemented,engine_fact,factor_table:condition,"干克[流年干,日干]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,日犯岁君,factor_sources:liunian,日犯岁君,implemented,engine_fact,factor_table:condition,"干克[日干,流年干]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,伏吟流年,factor_sources:liunian,伏吟流年,implemented,engine_fact,factor_table:condition,"干支相等[流年,日柱]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年地支相刑子卯,factor_sources:liunian,流年地支相刑子卯,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年地支相刑寅巳申,factor_sources:liunian,流年地支相刑寅巳申,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年地支相刑丑戌未,factor_sources:liunian,流年地支相刑丑戌未,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年地支自刑辰辰,factor_sources:liunian,流年地支自刑辰辰,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年地支自刑午午,factor_sources:liunian,流年地支自刑午午,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年地支自刑酉酉,factor_sources:liunian,流年地支自刑酉酉,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年地支自刑亥亥,factor_sources:liunian,流年地支自刑亥亥,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,空亡填实,factor_sources:liunian,空亡填实,implemented,engine_fact,factor_table:condition,"旬空[日柱,流年支]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年干合日干,factor_sources:liunian,流年干合日干,implemented,engine_fact,factor_table:condition,"天干合[流年干,日干]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,年柱干伏吟,factor_sources:liunian,年柱干伏吟,implemented,engine_fact,factor_table:condition,年柱干伏吟[],verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年财帛宫忌,factor_sources:liunian,流年财帛宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[财帛,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年疾厄宫忌,factor_sources:liunian,流年疾厄宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[疾厄,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年子女宫忌,factor_sources:liunian,流年子女宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[子女,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年父母宫忌,factor_sources:liunian,流年父母宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[父母,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年福德宫忌,factor_sources:liunian,流年福德宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[福德,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年财帛宫禄,factor_sources:liunian,流年财帛宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[财帛,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年夫妻宫禄,factor_sources:liunian,流年夫妻宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[夫妻,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年官禄宫权,factor_sources:liunian,流年官禄宫权,implemented,engine_fact,factor_table:condition,"流年宫化[官禄,任意,权]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年命宫科,factor_sources:liunian,流年命宫科,implemented,engine_fact,factor_table:condition,"流年宫化[命宫,任意,科]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年官禄宫科,factor_sources:liunian,流年官禄宫科,implemented,engine_fact,factor_table:condition,"流年宫化[官禄,任意,科]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年夫妻宫忌,factor_sources:liunian,流年夫妻宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[夫妻,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年官禄宫忌,factor_sources:liunian,流年官禄宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[官禄,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年命宫忌,factor_sources:liunian,流年命宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[命宫,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年子女宫禄,factor_sources:liunian,流年子女宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[子女,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞红鸾,factor_sources:liunian,流年神煞红鸾,implemented,engine_fact,factor_table:condition,流年神煞[红鸾],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞天喜,factor_sources:liunian,流年神煞天喜,implemented,engine_fact,factor_table:condition,流年神煞[天喜],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞劫煞,factor_sources:liunian,流年神煞劫煞,implemented,engine_fact,factor_table:condition,流年神煞[劫煞],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞灾煞,factor_sources:liunian,流年神煞灾煞,implemented,engine_fact,factor_table:condition,流年神煞[灾煞],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞驿马,factor_sources:liunian,流年神煞驿马,implemented,engine_fact,factor_table:condition,流年神煞[驿马],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞桃花,factor_sources:liunian,流年神煞桃花,implemented,engine_fact,factor_table:condition,流年神煞[桃花],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞羊刃,factor_sources:liunian,流年神煞羊刃,implemented,engine_fact,factor_table:condition,流年神煞[羊刃],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞华盖,factor_sources:liunian,流年神煞华盖,implemented,engine_fact,factor_table:condition,流年神煞[华盖],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞天乙贵人,factor_sources:liunian,流年神煞天乙贵人,implemented,engine_fact,factor_table:condition,流年神煞[天乙贵人],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞病符,factor_sources:liunian,流年神煞病符,implemented,engine_fact,factor_table:condition,流年神煞[病符],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞丧门,factor_sources:liunian,流年神煞丧门,implemented,engine_fact,factor_table:condition,流年神煞[丧门],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞吊客,factor_sources:liunian,流年神煞吊客,implemented,engine_fact,factor_table:condition,流年神煞[吊客],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年神煞大耗,factor_sources:liunian,流年神煞大耗,implemented,engine_fact,factor_table:condition,流年神煞[大耗],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年日主长生状态,factor_sources:liunian,流年日主长生状态,implemented,engine_fact,factor_table:direct,流年长生[任意],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,大运干合流年干,factor_sources:liunian,大运干合流年干,implemented,engine_fact,factor_table:direct,"天干合[大运干,流年干]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,大运支冲流年支,factor_sources:liunian,大运支冲流年支,implemented,engine_fact,factor_table:direct,"支冲[大运支,流年支]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,大运伏吟流年,factor_sources:liunian,大运伏吟流年,implemented,engine_fact,factor_table:direct,"干支相等[大运,流年]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年官杀换运首年,factor_sources:liunian,流年官杀换运首年,implemented,engine_fact,factor_table:condition,换运流年[官杀],verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年田宅宫禄,factor_sources:liunian,流年田宅宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[田宅,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年田宅宫忌,factor_sources:liunian,流年田宅宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[田宅,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年迁移宫禄,factor_sources:liunian,流年迁移宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[迁移,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年迁移宫忌,factor_sources:liunian,流年迁移宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[迁移,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年兄弟宫禄,factor_sources:liunian,流年兄弟宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[兄弟,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年兄弟宫忌,factor_sources:liunian,流年兄弟宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[兄弟,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年仆役宫禄,factor_sources:liunian,流年仆役宫禄,implemented,engine_fact,factor_table:condition,"流年宫化[仆役,任意,禄]",verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年仆役宫忌,factor_sources:liunian,流年仆役宫忌,implemented,engine_fact,factor_table:condition,"流年宫化[仆役,任意,忌]",verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年官杀透,factor_sources:liunian,流年官杀透,implemented,engine_fact,factor_table:condition,流年透[官杀],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命七杀旺,factor_sources:liunian,本命七杀旺,implemented,engine_fact,factor_table:condition,引用本命[七杀旺],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命身弱,factor_sources:liunian,本命身弱,implemented,engine_fact,factor_table:condition,引用本命[身弱],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命印星弱,factor_sources:liunian,本命印星弱,implemented,engine_fact,factor_table:condition,引用本命[印星弱],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年母星克,factor_sources:liunian,流年母星克,implemented,engine_fact,factor_table:condition,流年克[母星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年父星克,factor_sources:liunian,流年父星克,implemented,engine_fact,factor_table:condition,流年克[父星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年父星透,factor_sources:liunian,流年父星透,implemented,engine_fact,factor_table:condition,流年透[父星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命偏印旺,factor_sources:liunian,本命偏印旺,implemented,engine_fact,factor_table:condition,引用本命[偏印旺],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命官杀为用,factor_sources:liunian,本命官杀为用,implemented,engine_fact,factor_table:condition,引用本命[官杀为用],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命华盖,factor_sources:liunian,本命华盖,implemented,engine_fact,factor_table:condition,引用本命[华盖],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年子女星值宫,factor_sources:liunian,流年子女星值宫,implemented,engine_fact,factor_table:condition,流年值[子女星],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支冲日支,factor_sources:liunian,流年支冲日支,implemented,engine_fact,factor_table:condition,流年冲[日支],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支半合日支,factor_sources:liunian,流年支半合日支,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年支冲年支,factor_sources:liunian,流年支冲年支,implemented,engine_fact,factor_table:condition,流年冲[年支],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命官杀为忌,factor_sources:liunian,本命官杀为忌,implemented,engine_fact,factor_table:condition,引用本命[官杀为忌],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命财印相战,factor_sources:liunian,本命财印相战,implemented,engine_fact,factor_table:condition,引用本命[财印相战],verified,mingligo 因子表算子/引用投影。
+liunian,ziwei,流年因子,流年流羊入子女宫,factor_sources:liunian,流年流羊入子女宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流陀入疾厄宫,factor_sources:liunian,流年流陀入疾厄宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流鸾入夫妻宫,factor_sources:liunian,流年流鸾入夫妻宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流喜入夫妻宫,factor_sources:liunian,流年流喜入夫妻宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流鸾入子女宫,factor_sources:liunian,流年流鸾入子女宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流喜入子女宫,factor_sources:liunian,流年流喜入子女宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流昌入官禄宫,factor_sources:liunian,流年流昌入官禄宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流曲入官禄宫,factor_sources:liunian,流年流曲入官禄宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流禄入财帛宫,factor_sources:liunian,流年流禄入财帛宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,ziwei,流年因子,流年流马入迁移宫,factor_sources:liunian,流年流马入迁移宫,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+liunian,bazi,流年因子,流年支受木克,factor_sources:liunian,流年支受木克,implemented,engine_fact,factor_table:condition,流年支受克[木],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支受火克,factor_sources:liunian,流年支受火克,implemented,engine_fact,factor_table:condition,流年支受克[火],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支受土克,factor_sources:liunian,流年支受土克,implemented,engine_fact,factor_table:condition,流年支受克[土],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支受金克,factor_sources:liunian,流年支受金克,implemented,engine_fact,factor_table:condition,流年支受克[金],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支受水克,factor_sources:liunian,流年支受水克,implemented,engine_fact,factor_table:condition,流年支受克[水],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,流年支受克,factor_sources:liunian,流年支受克,implemented,engine_fact,factor_table:factor_ref,流年支受木克,verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命配偶星为用,factor_sources:liunian,本命配偶星为用,implemented,engine_fact,factor_table:condition,引用本命[配偶星为用],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命婚姻不稳,factor_sources:liunian,本命婚姻不稳,implemented,engine_fact,factor_table:condition,引用本命[女命婚姻不稳],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命身强,factor_sources:liunian,本命身强,implemented,engine_fact,factor_table:condition,引用本命[身强],verified,mingligo 因子表算子/引用投影。
+liunian,bazi,流年因子,本命财星为用,factor_sources:liunian,本命财星为用,implemented,engine_fact,factor_table:condition,引用本命[财星为用],verified,mingligo 因子表算子/引用投影。
+natal,bazi,八字关系,天干相冲甲庚,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,GanChongPairs 包含 甲庚。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,天干相冲乙辛,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,GanChongPairs 包含 乙辛。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,天干相冲丙壬,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,GanChongPairs 包含 丙壬。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,天干相冲丁癸,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,GanChongPairs 包含 丁癸。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支暗合寅丑,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 寅丑。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支暗合卯申,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 卯申。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支暗合午亥,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 午亥。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支暗合子戌,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,AnHePairs 包含 子戌。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破子酉,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 子酉。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破寅亥,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 寅亥。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破辰丑,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 辰丑。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破午卯,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 午卯。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破申巳,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 申巳。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支相破戌未,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,PoPairs 包含 戌未。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,地支半合含旺支,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,detectPartialTriple 仅将包含三合旺支的两支判为半合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,三合拱局候选,pkg/ganzhi/interaction.go; pkg/bazi/symbols.go NatalRelationKind,,planned,engine_fact,MingliGo closed set / output contract,缺三合旺支的两支标为拱合候选，不判半合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字关系,拱夹,pkg/bazi/view.go guan_xi.gong_jia,,planned,engine_fact,MingliGo closed set / output contract,MingliGo 输出三合三会拱局事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,丧门,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 丧门。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,亡神,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 亡神。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,吊客,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 吊客。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,国印,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 国印。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,大耗,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 大耗。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,天厨贵人,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 天厨贵人。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,天德合,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 天德合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,太极贵人,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 太极贵人。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,德秀贵人,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 德秀贵人。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,病符,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 病符。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,福星贵人,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 福星贵人。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,童子煞,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 童子煞。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,阴差阳错,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 阴差阳错。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字神煞,飞刃,pkg/bazi/symbols.go ShenShaName,,planned,engine_fact,MingliGo closed set / output contract,ShenShaName 闭集包含 飞刃。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱纳音,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱纳音。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱藏干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱藏干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱地势,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱地势。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱所在旬,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱所在旬。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱旬空支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱旬空支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱自合名,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱自合名。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱十神,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱十神。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱值日柱旬空,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱值日柱旬空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱自合,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱自合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱魁罡,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱魁罡。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱自坐,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱自坐。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,nian柱神煞,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：nian柱神煞。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱纳音,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱纳音。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱藏干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱藏干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱地势,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱地势。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱所在旬,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱所在旬。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱旬空支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱旬空支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱自合名,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱自合名。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱十神,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱十神。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱值日柱旬空,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱值日柱旬空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱自合,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱自合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱魁罡,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱魁罡。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱自坐,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱自坐。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,yue柱神煞,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：yue柱神煞。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱纳音,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱纳音。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱藏干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱藏干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱地势,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱地势。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱所在旬,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱所在旬。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱旬空支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱旬空支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱自合名,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱自合名。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱十神,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱十神。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱值日柱旬空,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱值日柱旬空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱自合,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱自合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱魁罡,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱魁罡。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱自坐,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱自坐。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ri柱神煞,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ri柱神煞。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱纳音,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱纳音。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱藏干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱藏干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱地势,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱地势。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱所在旬,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱所在旬。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱旬空支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱旬空支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱自合名,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱自合名。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱干,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱支,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱十神,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱十神。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱值日柱旬空,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱值日柱旬空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱自合,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱自合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱魁罡,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱魁罡。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱自坐,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱自坐。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,shi柱神煞,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：shi柱神煞。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,三元,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：三元。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,胎息,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：胎息。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,三奇贵人,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：三奇贵人。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,拱夹,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：拱夹。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,fu_yi,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：fu_yi。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,十二长生,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：十二长生。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,生肖,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：生肖。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,神煞口径,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：神煞口径。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,十干禄根,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：十干禄根。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,命局关系集合,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：命局关系集合。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,十神状态,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：十神状态。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,五行状态,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：五行状态。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,tiao_hou,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：tiao_hou。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,ge_ju,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：ge_ju。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,子时换日规则,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：子时换日规则。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,官杀取清,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：官杀取清。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,财库,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：财库。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,纳音生克,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：纳音生克。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,日柱所在旬,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：日柱所在旬。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,日柱旬空,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：日柱旬空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,大运,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：大运。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,bazi,八字结构事实,出生年,MingliGo BaziChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：出生年。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,十二宫,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：十二宫。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,局数,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：局数。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,局数名,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：局数名。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,排盘口径,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：排盘口径。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,空宫借星,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：空宫借星。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,年干,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：年干。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,太岁,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：太岁。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,时支,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：时支。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,格局候选,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：格局候选。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,三方四正,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：三方四正。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,出生年,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：出生年。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,排盘农历月,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：排盘农历月。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,排盘农历日,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：排盘农历日。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,原始农历月,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：原始农历月。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,原始闰月,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：原始闰月。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,命主,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：命主。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,身主,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：身主。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微结构事实,大限,MingliGo ZiweiChartOutput; counsel/natal/tools/natal_projection_contract.json,,planned,engine_fact,MingliGo closed set / output contract,投影契约登记字段：大限。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微主星矩阵,命宫紫微,factor_sources:natal,命宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫天机,factor_sources:natal,命宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫太阳,factor_sources:natal,命宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫武曲,factor_sources:natal,命宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫天同,factor_sources:natal,命宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫廉贞,factor_sources:natal,命宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫天府,factor_sources:natal,命宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫太阴,factor_sources:natal,命宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫贪狼,factor_sources:natal,命宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫巨门,factor_sources:natal,命宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫天相,factor_sources:natal,命宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫天梁,factor_sources:natal,命宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫七杀,factor_sources:natal,命宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,命宫破军,factor_sources:natal,命宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫紫微,factor_sources:natal,兄弟宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫天机,factor_sources:natal,兄弟宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫太阳,factor_sources:natal,兄弟宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫武曲,factor_sources:natal,兄弟宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫天同,factor_sources:natal,兄弟宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫廉贞,factor_sources:natal,兄弟宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫天府,factor_sources:natal,兄弟宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫太阴,factor_sources:natal,兄弟宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫贪狼,factor_sources:natal,兄弟宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫巨门,factor_sources:natal,兄弟宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫天相,factor_sources:natal,兄弟宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫天梁,factor_sources:natal,兄弟宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫七杀,factor_sources:natal,兄弟宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,兄弟宫破军,factor_sources:natal,兄弟宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫紫微,factor_sources:natal,夫妻宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫天机,factor_sources:natal,夫妻宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫太阳,factor_sources:natal,夫妻宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫武曲,factor_sources:natal,夫妻宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫天同,factor_sources:natal,夫妻宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫廉贞,factor_sources:natal,夫妻宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫天府,factor_sources:natal,夫妻宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫太阴,factor_sources:natal,夫妻宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫贪狼,factor_sources:natal,夫妻宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫巨门,factor_sources:natal,夫妻宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫天相,factor_sources:natal,夫妻宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫天梁,factor_sources:natal,夫妻宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫七杀,factor_sources:natal,夫妻宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,夫妻宫破军,factor_sources:natal,夫妻宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫紫微,factor_sources:natal,子女宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫天机,factor_sources:natal,子女宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫太阳,factor_sources:natal,子女宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫武曲,factor_sources:natal,子女宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫天同,factor_sources:natal,子女宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫廉贞,factor_sources:natal,子女宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫天府,factor_sources:natal,子女宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫太阴,factor_sources:natal,子女宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫贪狼,factor_sources:natal,子女宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫巨门,factor_sources:natal,子女宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫天相,factor_sources:natal,子女宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫天梁,factor_sources:natal,子女宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫七杀,factor_sources:natal,子女宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,子女宫破军,factor_sources:natal,子女宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫紫微,factor_sources:natal,财帛宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫天机,factor_sources:natal,财帛宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫太阳,factor_sources:natal,财帛宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫武曲,factor_sources:natal,财帛宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫天同,factor_sources:natal,财帛宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫廉贞,factor_sources:natal,财帛宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫天府,factor_sources:natal,财帛宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫太阴,factor_sources:natal,财帛宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫贪狼,factor_sources:natal,财帛宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫巨门,factor_sources:natal,财帛宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫天相,factor_sources:natal,财帛宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫天梁,factor_sources:natal,财帛宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫七杀,factor_sources:natal,财帛宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,财帛宫破军,factor_sources:natal,财帛宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫紫微,factor_sources:natal,疾厄宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫天机,factor_sources:natal,疾厄宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫太阳,factor_sources:natal,疾厄宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫武曲,factor_sources:natal,疾厄宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫天同,factor_sources:natal,疾厄宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫廉贞,factor_sources:natal,疾厄宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫天府,factor_sources:natal,疾厄宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫太阴,factor_sources:natal,疾厄宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫贪狼,factor_sources:natal,疾厄宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫巨门,factor_sources:natal,疾厄宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫天相,factor_sources:natal,疾厄宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫天梁,factor_sources:natal,疾厄宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫七杀,factor_sources:natal,疾厄宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,疾厄宫破军,factor_sources:natal,疾厄宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫紫微,factor_sources:natal,迁移宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫天机,factor_sources:natal,迁移宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫太阳,factor_sources:natal,迁移宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫武曲,factor_sources:natal,迁移宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫天同,factor_sources:natal,迁移宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫廉贞,factor_sources:natal,迁移宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫天府,factor_sources:natal,迁移宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫太阴,factor_sources:natal,迁移宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫贪狼,factor_sources:natal,迁移宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫巨门,factor_sources:natal,迁移宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫天相,factor_sources:natal,迁移宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫天梁,factor_sources:natal,迁移宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫七杀,factor_sources:natal,迁移宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,迁移宫破军,factor_sources:natal,迁移宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫紫微,factor_sources:natal,仆役宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫天机,factor_sources:natal,仆役宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫太阳,factor_sources:natal,仆役宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫武曲,factor_sources:natal,仆役宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫天同,factor_sources:natal,仆役宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫廉贞,factor_sources:natal,仆役宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫天府,factor_sources:natal,仆役宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫太阴,factor_sources:natal,仆役宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫贪狼,factor_sources:natal,仆役宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫巨门,factor_sources:natal,仆役宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫天相,factor_sources:natal,仆役宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫天梁,factor_sources:natal,仆役宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫七杀,factor_sources:natal,仆役宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,仆役宫破军,factor_sources:natal,仆役宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫紫微,factor_sources:natal,官禄宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫天机,factor_sources:natal,官禄宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫太阳,factor_sources:natal,官禄宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫武曲,factor_sources:natal,官禄宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫天同,factor_sources:natal,官禄宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫廉贞,factor_sources:natal,官禄宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫天府,factor_sources:natal,官禄宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫太阴,factor_sources:natal,官禄宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫贪狼,factor_sources:natal,官禄宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫巨门,factor_sources:natal,官禄宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫天相,factor_sources:natal,官禄宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫天梁,factor_sources:natal,官禄宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫七杀,factor_sources:natal,官禄宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,官禄宫破军,factor_sources:natal,官禄宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫紫微,factor_sources:natal,田宅宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫天机,factor_sources:natal,田宅宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫太阳,factor_sources:natal,田宅宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫武曲,factor_sources:natal,田宅宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫天同,factor_sources:natal,田宅宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫廉贞,factor_sources:natal,田宅宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫天府,factor_sources:natal,田宅宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫太阴,factor_sources:natal,田宅宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫贪狼,factor_sources:natal,田宅宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫巨门,factor_sources:natal,田宅宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫天相,factor_sources:natal,田宅宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫天梁,factor_sources:natal,田宅宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫七杀,factor_sources:natal,田宅宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,田宅宫破军,factor_sources:natal,田宅宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫紫微,factor_sources:natal,福德宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫天机,factor_sources:natal,福德宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫太阳,factor_sources:natal,福德宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫武曲,factor_sources:natal,福德宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫天同,factor_sources:natal,福德宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫廉贞,factor_sources:natal,福德宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫天府,factor_sources:natal,福德宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫太阴,factor_sources:natal,福德宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫贪狼,factor_sources:natal,福德宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫巨门,factor_sources:natal,福德宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫天相,factor_sources:natal,福德宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫天梁,factor_sources:natal,福德宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫七杀,factor_sources:natal,福德宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,福德宫破军,factor_sources:natal,福德宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫紫微,factor_sources:natal,父母宫紫微,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫天机,factor_sources:natal,父母宫天机,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫太阳,factor_sources:natal,父母宫太阳,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫武曲,factor_sources:natal,父母宫武曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫天同,factor_sources:natal,父母宫天同,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫廉贞,factor_sources:natal,父母宫廉贞,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫天府,factor_sources:natal,父母宫天府,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫太阴,factor_sources:natal,父母宫太阴,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫贪狼,factor_sources:natal,父母宫贪狼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫巨门,factor_sources:natal,父母宫巨门,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫天相,factor_sources:natal,父母宫天相,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫天梁,factor_sources:natal,父母宫天梁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫七杀,factor_sources:natal,父母宫七杀,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微主星矩阵,父母宫破军,factor_sources:natal,父母宫破军,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫左辅,factor_sources:natal,命宫左辅,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫右弼,factor_sources:natal,命宫右弼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫文昌,factor_sources:natal,命宫文昌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫文曲,factor_sources:natal,命宫文曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫天魁,factor_sources:natal,命宫天魁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫天钺,factor_sources:natal,命宫天钺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫禄存,factor_sources:natal,命宫禄存,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫天马,factor_sources:natal,命宫天马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,命宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,命宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫禄存,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 禄存 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫天马,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 天马 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,兄弟宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫左辅,factor_sources:natal,夫妻宫左辅,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫右弼,factor_sources:natal,夫妻宫右弼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫文昌,factor_sources:natal,夫妻宫文昌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫文曲,factor_sources:natal,夫妻宫文曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫天魁,factor_sources:natal,夫妻宫天魁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫天钺,factor_sources:natal,夫妻宫天钺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫禄存,factor_sources:natal,夫妻宫禄存,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫天马,factor_sources:natal,夫妻宫天马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,夫妻宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫禄存,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 禄存 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫天马,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 天马 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,子女宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫禄存,factor_sources:natal,财帛宫禄存,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,财帛宫天马,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 天马 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,财帛宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫禄存,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 禄存 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫天马,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 天马 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,疾厄宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫禄存,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 禄存 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫天马,factor_sources:natal,迁移宫天马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,迁移宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,迁移宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫禄存,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 禄存 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫天马,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 天马 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,仆役宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫左辅,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 左辅 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫右弼,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 右弼 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫文昌,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 文昌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫文曲,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 文曲 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫天魁,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 天魁 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫天钺,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 天钺 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫禄存,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 禄存 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫天马,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 天马 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,官禄宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,田宅宫左辅,factor_sources:natal,田宅宫左辅,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫右弼,factor_sources:natal,田宅宫右弼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫文昌,factor_sources:natal,田宅宫文昌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫文曲,factor_sources:natal,田宅宫文曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫天魁,factor_sources:natal,田宅宫天魁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫天钺,factor_sources:natal,田宅宫天钺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫禄存,factor_sources:natal,田宅宫禄存,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫天马,factor_sources:natal,田宅宫天马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,田宅宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,田宅宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,福德宫左辅,factor_sources:natal,福德宫左辅,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫右弼,factor_sources:natal,福德宫右弼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫文昌,factor_sources:natal,福德宫文昌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫文曲,factor_sources:natal,福德宫文曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫天魁,factor_sources:natal,福德宫天魁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫天钺,factor_sources:natal,福德宫天钺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫禄存,factor_sources:natal,福德宫禄存,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫天马,factor_sources:natal,福德宫天马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,福德宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,福德宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,父母宫左辅,factor_sources:natal,父母宫左辅,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫右弼,factor_sources:natal,父母宫右弼,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫文昌,factor_sources:natal,父母宫文昌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫文曲,factor_sources:natal,父母宫文曲,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫天魁,factor_sources:natal,父母宫天魁,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫天钺,factor_sources:natal,父母宫天钺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫禄存,factor_sources:natal,父母宫禄存,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫天马,factor_sources:natal,父母宫天马,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微辅星矩阵,父母宫红鸾,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 红鸾 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微辅星矩阵,父母宫天喜,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 天喜 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,命宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,命宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,命宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,命宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,命宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,命宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,兄弟宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,兄弟宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,兄弟宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,兄弟宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,兄弟宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,兄弟宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,夫妻宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,夫妻宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,夫妻宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,夫妻宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,夫妻宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,夫妻宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,子女宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,子女宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,子女宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,子女宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,子女宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,子女宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,财帛宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,财帛宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,财帛宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,财帛宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,财帛宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,财帛宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,疾厄宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,疾厄宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,疾厄宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,疾厄宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,疾厄宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,疾厄宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,迁移宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,迁移宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,迁移宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,迁移宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,迁移宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,迁移宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,仆役宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,仆役宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,仆役宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,仆役宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,仆役宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,仆役宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,官禄宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,官禄宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,官禄宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,官禄宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,官禄宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,官禄宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,田宅宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,田宅宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,田宅宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,田宅宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,田宅宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,田宅宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,福德宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,福德宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,福德宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,福德宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,福德宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,福德宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,父母宫擎羊,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 擎羊 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,父母宫陀罗,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 陀罗 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,父母宫火星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 火星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,父母宫铃星,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 铃星 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,父母宫地空,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 地空 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微煞星矩阵,父母宫地劫,pkg/ziwei/symbols.go starNames/gongLabels; MingliGo shi_er_gong.xing_yao,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出星曜 地劫 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,命宫化禄,factor_sources:natal,命宫化禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,命宫化权,factor_sources:natal,命宫化权,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,命宫化科,factor_sources:natal,命宫化科,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,命宫化忌,factor_sources:natal,命宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,兄弟宫化禄,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出生年 化禄 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,兄弟宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,兄弟宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,兄弟宫化忌,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出生年 化忌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,夫妻宫化禄,factor_sources:natal,夫妻宫化禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,夫妻宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,夫妻宫化科,factor_sources:natal,夫妻宫化科,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,夫妻宫化忌,factor_sources:natal,夫妻宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,子女宫化禄,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出生年 化禄 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,子女宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,子女宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,子女宫化忌,factor_sources:natal,子女宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,财帛宫化禄,factor_sources:natal,财帛宫化禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,财帛宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,财帛宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,财帛宫化忌,factor_sources:natal,财帛宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,疾厄宫化禄,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出生年 化禄 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,疾厄宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,疾厄宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,疾厄宫化忌,factor_sources:natal,疾厄宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,迁移宫化禄,factor_sources:natal,迁移宫化禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,迁移宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,迁移宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,迁移宫化忌,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出生年 化忌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,仆役宫化禄,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出生年 化禄 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,仆役宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,仆役宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,仆役宫化忌,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出生年 化忌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,官禄宫化禄,factor_sources:natal,官禄宫化禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,官禄宫化权,factor_sources:natal,官禄宫化权,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,官禄宫化科,factor_sources:natal,官禄宫化科,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,官禄宫化忌,factor_sources:natal,官禄宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,田宅宫化禄,factor_sources:natal,田宅宫化禄,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微四化矩阵,田宅宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,田宅宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,田宅宫化忌,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出生年 化忌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,福德宫化禄,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出生年 化禄 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,福德宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,福德宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,福德宫化忌,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出生年 化忌 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,父母宫化禄,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出生年 化禄 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,父母宫化权,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出生年 化权 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,父母宫化科,pkg/ziwei/sihua.go; counsel palace projection si_hua facts,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出生年 化科 落宫事实。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微四化矩阵,父母宫化忌,factor_sources:natal,父母宫化忌,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微亮度矩阵,命宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,命宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,命宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,命宫 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,兄弟宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,兄弟宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,兄弟宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,兄弟 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,夫妻宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,夫妻宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,夫妻宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,夫妻 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,子女宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,子女宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,子女宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,子女 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,财帛宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,财帛宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,财帛宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,财帛 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,疾厄宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,疾厄宫主星落陷,factor_sources:natal,疾厄宫主星陷,implemented,engine_fact,factor_table:condition,"宫含[疾厄,紫微主星,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微亮度矩阵,疾厄宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,疾厄 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,迁移宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,迁移宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,迁移宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,迁移 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,仆役宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,仆役宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,仆役宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,仆役 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,官禄宫主星庙旺,factor_sources:natal,官禄宫主星庙旺,implemented,engine_fact,factor_table:condition,条件存在性投影（expression/expected）,verified,排盘或引擎事实投影；不在此因子层附加吉凶断语。
+natal,ziwei,紫微亮度矩阵,官禄宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,官禄宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,官禄 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,田宅宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,田宅宫主星落陷,factor_sources:natal,田宅宫主星陷,implemented,engine_fact,factor_table:condition,"宫含[田宅,紫微主星,落陷]",verified,mingligo 因子表算子/引用投影。
+natal,ziwei,紫微亮度矩阵,田宅宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,田宅 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,福德宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,福德宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,福德宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,福德 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,父母宫主星庙旺,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出主星亮度分组 庙旺。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,父母宫主星落陷,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出主星亮度分组 落陷。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微亮度矩阵,父母宫主星平,pkg/ziwei/brightness.go; counsel palace projection brightness facts,,planned,engine_fact,MingliGo closed set / output contract,父母 可输出主星亮度分组 平。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,华盖,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 华盖。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,咸池,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 咸池。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,孤辰,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 孤辰。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,寡宿,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 寡宿。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,破碎,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 破碎。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,蜚廉,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 蜚廉。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,龙池,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 龙池。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,凤阁,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 凤阁。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天哭,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天哭。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天虚,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天虚。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天空,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天德,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天德。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,月德,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 月德。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天姚,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天姚。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天刑,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天刑。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,阴煞,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 阴煞。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,解神,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 解神。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天月,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天月。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天巫,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天巫。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,台辅,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 台辅。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,封诰,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 封诰。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天厨,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天厨。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天官,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天官。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天福,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天福。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,截路,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 截路。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,空亡,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 空亡。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,红鸾,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 红鸾。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天喜,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天喜。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,三台,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 三台。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,八座,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 八座。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,恩光,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 恩光。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天贵,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天贵。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,旬空,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 旬空。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,年解,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 年解。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天才,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天才。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天寿,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天寿。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天伤,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天伤。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
+natal,ziwei,紫微杂曜,天使,pkg/ziwei/symbols.go shenShaNames,,planned,engine_fact,MingliGo closed set / output contract,shenShaNames 闭集包含 天使。,verified,仅登记引擎已发布事实；尚未定义因子，不参与断语。
