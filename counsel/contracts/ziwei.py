@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from counsel.contracts.bazi import Gan, Gender, Zhi
+from counsel.contracts.bazi import Gan, Zhi
 
 Palace = Literal[
     "命宫", "兄弟", "夫妻", "子女", "财帛", "疾厄",
@@ -13,7 +13,7 @@ Palace = Literal[
 ]
 SiHua = Literal["禄", "权", "科", "忌"]
 JuShuCode = Literal["water_2", "wood_3", "metal_4", "earth_5", "fire_6"]
-StarLei = Literal["zhu_xing", "fu_xing", "liu_ji", "wen_xing", "sha_xing"]
+StarLei = Literal["主星", "辅星", "流吉", "文星", "煞星"]
 
 
 class ZiweiKouJing(BaseModel):
@@ -33,6 +33,9 @@ class ZiweiStar(BaseModel):
     lei: Annotated[list[StarLei], Field(min_length=1)] = Field(description="星曜类别。")
     si_hua: SiHua | None = Field(default=None, description="四化。")
     liang_du: str | None = Field(default=None, description="亮度。")
+    liang_du_group: Literal["庙旺", "落陷", "平"] | None = Field(
+        default=None, description="亮度分组。",
+    )
 
 
 class ZiweiGong(BaseModel):
@@ -49,6 +52,7 @@ class ZiweiGong(BaseModel):
     jiang_qian: str | None = Field(default=None, description="将前十二神。")
     sui_qian: str | None = Field(default=None, description="岁前十二神。")
     za_yao: list[str] | None = Field(default=None, description="杂曜。")
+    zhu_xing_state: str = Field(description="主星配置：无主星/唯一主星/多主星。")
 
 
 class ZiweiKongGongJieXing(BaseModel):
@@ -100,17 +104,10 @@ class ZiweiXiaoxianOutput(BaseModel):
     )
 
 
-class ZiweiChart(BaseModel):
-    """Canonical Ziwei chart; palaces are the only owner of star facts."""
+class ZiweiLiFaKouJing(BaseModel):
+    """历法事实组。"""
 
     model_config = ConfigDict(extra="forbid")
-    kou_jing: ZiweiKouJing = Field(description="排盘口径。")
-    shi_er_gong: Annotated[list[ZiweiGong], Field(min_length=12, max_length=12)] = Field(
-        description="从命宫顺布的十二宫。",
-    )
-    ju_shu: JuShuCode = Field(description="局数机器码。")
-    ju_shu_name: str = Field(description="局数名。")
-    kong_gong: list[ZiweiKongGongJieXing] | None = Field(default=None, description="空宫借星。")
     nian_gan: Gan = Field(description="年干。")
     nian_zhi: Zhi | None = Field(default=None, description="年支。")
     shi_zhi: Zhi = Field(description="时支。")
@@ -119,11 +116,63 @@ class ZiweiChart(BaseModel):
     lunar_day: int | None = Field(default=None, description="排盘农历日。")
     birth_lunar_month: int | None = Field(default=None, description="出生原始农历月。")
     birth_is_leap: bool | None = Field(default=None, description="出生农历月是否闰月。")
-    gender: Gender = Field(description="性别。")
+
+
+class ZiweiPaiPanKouJing(BaseModel):
+    """排盘口径与局数组。"""
+
+    model_config = ConfigDict(extra="forbid")
+    kou_jing: ZiweiKouJing = Field(description="排盘口径。")
+    ju_shu_ma: JuShuCode = Field(description="局数机器码。")
+    ju_shu: str = Field(description="局数名。")
+
+
+class ZiweiDaXianStep(BaseModel):
+    """One 10-year da-xian segment."""
+
+    model_config = ConfigDict(extra="forbid")
+    qi_sui: Annotated[int, Field(ge=1)] = Field(description="起限虚岁。")
+    zhi_sui: Annotated[int, Field(ge=1)] = Field(description="止限虚岁。")
+    start_year: Annotated[int, Field(ge=1)] = Field(description="本限起始公历年。")
+    end_year: Annotated[int, Field(ge=1)] = Field(description="本限结束公历年。")
+    ming_gong: Palace = Field(description="大限命宫。")
+
+
+class ZiweiMingZhuShenZhu(BaseModel):
+    """命主身主定星。"""
+
+    model_config = ConfigDict(extra="forbid")
     ming_zhu: str | None = Field(default=None, description="命主。")
     shen_zhu: str | None = Field(default=None, description="身主。")
+
+
+class ZiweiKongGongSanFang(BaseModel):
+    """空宫借星与三方四正宫位引用事实。"""
+
+    model_config = ConfigDict(extra="forbid")
+    kong_gong: list[ZiweiKongGongJieXing] | None = Field(
+        default=None, description="空宫借星列表。",
+    )
+    san_fang_si_zheng: ZiweiSanFangSiZheng = Field(description="命宫三方四正宫位。")
+
+
+class ZiweiChart(BaseModel):
+    """Canonical Ziwei chart; palaces are the only owner of star facts."""
+
+    model_config = ConfigDict(extra="forbid")
+    li_fa_kou_jing: ZiweiLiFaKouJing = Field(description="历法事实。")
+    pai_pan_kou_jing: ZiweiPaiPanKouJing = Field(description="排盘口径与局数。")
+    shi_er_gong: Annotated[list[ZiweiGong], Field(min_length=12, max_length=12)] = Field(
+        description="十二宫；星曜由各宫唯一承载。",
+    )
+    kong_gong_san_fang: ZiweiKongGongSanFang = Field(
+        description="空宫借星与三方四正宫位引用事实。",
+    )
     ge_ju: list[ZiweiGeJu] | None = Field(default=None, description="格局候选。")
-    san_fang_si_zheng: ZiweiSanFangSiZheng = Field(description="三方四正宫位关系。")
+    da_xian: Annotated[list[ZiweiDaXianStep], Field(min_length=12, max_length=12)] = Field(
+        description="大限时间轴。",
+    )
+    ming_zhu_shen_zhu: ZiweiMingZhuShenZhu = Field(description="命主身主定星。")
 
 
 __all__ = [
@@ -138,6 +187,11 @@ __all__ = [
     "ZiweiXiaoxianOutput",
     "ZiweiKongGongJieXing",
     "ZiweiKouJing",
+    "ZiweiLiFaKouJing",
+    "ZiweiPaiPanKouJing",
+    "ZiweiDaXianStep",
+    "ZiweiMingZhuShenZhu",
+    "ZiweiKongGongSanFang",
     "ZiweiSanFangSiZheng",
     "ZiweiStar",
 ]

@@ -1,0 +1,1756 @@
+{
+  "ziwei_chart": {
+    "li_fa_kou_jing": {
+      "nian_gan": "庚",
+      "nian_zhi": "午",
+      "shi_zhi": "午",
+      "birth_year": 1990,
+      "lunar_month": 4,
+      "lunar_day": 26,
+      "birth_lunar_month": 4
+    },
+    "pai_pan_kou_jing": {
+      "kou_jing": {
+        "leap_month": "first_fifteen_days_current_month_next_fifteen_days_following_month",
+        "source": "iztro_compatible",
+        "si_hua_school": "quanshu_common"
+      },
+      "ju_shu_ma": "earth_5",
+      "ju_shu": "土五局"
+    },
+    "shi_er_gong": [
+      {
+        "ming": "命宫",
+        "gan": "丁",
+        "zhi": "亥",
+        "shen_gong": true,
+        "xing_yao": [
+          {
+            "ming": "紫微",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "旺",
+            "liang_du_group": "庙旺"
+          },
+          {
+            "ming": "七杀",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "平",
+            "liang_du_group": "平"
+          }
+        ],
+        "xiao_xian": [
+          8,
+          20,
+          32,
+          44,
+          56,
+          68,
+          80,
+          92,
+          104,
+          116
+        ],
+        "chang_sheng": "临官",
+        "bo_shi": "小耗",
+        "jiang_qian": "劫煞",
+        "sui_qian": "小耗",
+        "za_yao": [
+          "天官",
+          "天巫",
+          "月德"
+        ],
+        "zhu_xing_state": "多主星"
+      },
+      {
+        "ming": "兄弟",
+        "gan": "丙",
+        "zhi": "戌",
+        "xing_yao": [
+          {
+            "ming": "天机",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "利",
+            "liang_du_group": "平"
+          },
+          {
+            "ming": "天梁",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "庙",
+            "liang_du_group": "庙旺"
+          },
+          {
+            "ming": "文曲",
+            "lei": [
+              "流吉",
+              "文星"
+            ],
+            "liang_du": "陷",
+            "liang_du_group": "落陷"
+          }
+        ],
+        "xiao_xian": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67,
+          79,
+          91,
+          103,
+          115
+        ],
+        "chang_sheng": "冠带",
+        "bo_shi": "青龙",
+        "jiang_qian": "华盖",
+        "sui_qian": "官符",
+        "za_yao": [
+          "华盖",
+          "天贵",
+          "旬空",
+          "解神",
+          "龙池"
+        ],
+        "zhu_xing_state": "多主星"
+      },
+      {
+        "ming": "夫妻",
+        "gan": "乙",
+        "zhi": "酉",
+        "xing_yao": [
+          {
+            "ming": "天相",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "陷",
+            "liang_du_group": "落陷"
+          },
+          {
+            "ming": "擎羊",
+            "lei": [
+              "煞星"
+            ]
+          },
+          {
+            "ming": "铃星",
+            "lei": [
+              "煞星"
+            ]
+          }
+        ],
+        "xiao_xian": [
+          6,
+          18,
+          30,
+          42,
+          54,
+          66,
+          78,
+          90,
+          102,
+          114
+        ],
+        "chang_sheng": "沐浴",
+        "bo_shi": "力士",
+        "jiang_qian": "息神",
+        "sui_qian": "贯索",
+        "za_yao": [
+          "红鸾"
+        ],
+        "zhu_xing_state": "唯一主星"
+      },
+      {
+        "ming": "子女",
+        "gan": "甲",
+        "zhi": "申",
+        "xing_yao": [
+          {
+            "ming": "太阳",
+            "lei": [
+              "主星"
+            ],
+            "si_hua": "禄",
+            "liang_du": "得",
+            "liang_du_group": "平"
+          },
+          {
+            "ming": "巨门",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "庙",
+            "liang_du_group": "庙旺"
+          },
+          {
+            "ming": "禄存",
+            "lei": [
+              "辅星"
+            ]
+          },
+          {
+            "ming": "天马",
+            "lei": [
+              "辅星"
+            ]
+          }
+        ],
+        "xiao_xian": [
+          5,
+          17,
+          29,
+          41,
+          53,
+          65,
+          77,
+          89,
+          101,
+          113
+        ],
+        "chang_sheng": "长生",
+        "bo_shi": "博士",
+        "jiang_qian": "岁驿",
+        "sui_qian": "丧门",
+        "za_yao": [
+          "三台",
+          "孤辰",
+          "封诰",
+          "阴煞"
+        ],
+        "zhu_xing_state": "多主星"
+      },
+      {
+        "ming": "财帛",
+        "gan": "癸",
+        "zhi": "未",
+        "xing_yao": [
+          {
+            "ming": "武曲",
+            "lei": [
+              "主星"
+            ],
+            "si_hua": "权",
+            "liang_du": "庙",
+            "liang_du_group": "庙旺"
+          },
+          {
+            "ming": "贪狼",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "庙",
+            "liang_du_group": "庙旺"
+          },
+          {
+            "ming": "天钺",
+            "lei": [
+              "流吉"
+            ]
+          },
+          {
+            "ming": "陀罗",
+            "lei": [
+              "煞星"
+            ]
+          },
+          {
+            "ming": "左辅",
+            "lei": [
+              "流吉"
+            ]
+          },
+          {
+            "ming": "右弼",
+            "lei": [
+              "流吉"
+            ]
+          },
+          {
+            "ming": "火星",
+            "lei": [
+              "煞星"
+            ]
+          }
+        ],
+        "xiao_xian": [
+          4,
+          16,
+          28,
+          40,
+          52,
+          64,
+          76,
+          88,
+          100,
+          112
+        ],
+        "chang_sheng": "养",
+        "bo_shi": "官府",
+        "jiang_qian": "攀鞍",
+        "sui_qian": "晦气",
+        "za_yao": [
+          "天空",
+          "空亡"
+        ],
+        "zhu_xing_state": "多主星"
+      },
+      {
+        "ming": "疾厄",
+        "gan": "壬",
+        "zhi": "午",
+        "xing_yao": [
+          {
+            "ming": "天同",
+            "lei": [
+              "主星"
+            ],
+            "si_hua": "忌",
+            "liang_du": "陷",
+            "liang_du_group": "落陷"
+          },
+          {
+            "ming": "太阴",
+            "lei": [
+              "主星"
+            ],
+            "si_hua": "科",
+            "liang_du": "不",
+            "liang_du_group": "平"
+          }
+        ],
+        "xiao_xian": [
+          3,
+          15,
+          27,
+          39,
+          51,
+          63,
+          75,
+          87,
+          99,
+          111
+        ],
+        "chang_sheng": "胎",
+        "bo_shi": "伏兵",
+        "jiang_qian": "将星",
+        "sui_qian": "岁建",
+        "za_yao": [
+          "八座",
+          "天使",
+          "天福",
+          "截路"
+        ],
+        "zhu_xing_state": "多主星"
+      },
+      {
+        "ming": "迁移",
+        "gan": "辛",
+        "zhi": "巳",
+        "xing_yao": [
+          {
+            "ming": "天府",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "得",
+            "liang_du_group": "平"
+          },
+          {
+            "ming": "地空",
+            "lei": [
+              "煞星"
+            ]
+          },
+          {
+            "ming": "地劫",
+            "lei": [
+              "煞星"
+            ]
+          }
+        ],
+        "xiao_xian": [
+          2,
+          14,
+          26,
+          38,
+          50,
+          62,
+          74,
+          86,
+          98,
+          110
+        ],
+        "chang_sheng": "绝",
+        "bo_shi": "大耗",
+        "jiang_qian": "亡神",
+        "sui_qian": "病符",
+        "za_yao": [
+          "天寿",
+          "天才",
+          "破碎"
+        ],
+        "zhu_xing_state": "唯一主星"
+      },
+      {
+        "ming": "仆役",
+        "gan": "庚",
+        "zhi": "辰",
+        "lai_yin_gong": true,
+        "xing_yao": [
+          {
+            "ming": "文昌",
+            "lei": [
+              "流吉",
+              "文星"
+            ],
+            "liang_du": "得",
+            "liang_du_group": "平"
+          }
+        ],
+        "xiao_xian": [
+          1,
+          13,
+          25,
+          37,
+          49,
+          61,
+          73,
+          85,
+          97,
+          109
+        ],
+        "chang_sheng": "墓",
+        "bo_shi": "病符",
+        "jiang_qian": "月煞",
+        "sui_qian": "吊客",
+        "za_yao": [
+          "凤阁",
+          "天伤",
+          "天姚",
+          "寡宿",
+          "年解",
+          "恩光"
+        ],
+        "zhu_xing_state": "无主星"
+      },
+      {
+        "ming": "官禄",
+        "gan": "己",
+        "zhi": "卯",
+        "xing_yao": [
+          {
+            "ming": "廉贞",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "平",
+            "liang_du_group": "平"
+          },
+          {
+            "ming": "破军",
+            "lei": [
+              "主星"
+            ],
+            "liang_du": "陷",
+            "liang_du_group": "落陷"
+          }
+        ],
+        "xiao_xian": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96,
+          108,
+          120
+        ],
+        "chang_sheng": "死",
+        "bo_shi": "喜神",
+        "jiang_qian": "咸池",
+        "sui_qian": "天德",
+        "za_yao": [
+          "咸池",
+          "天喜",
+          "天德"
+        ],
+        "zhu_xing_state": "多主星"
+      },
+      {
+        "ming": "田宅",
+        "gan": "戊",
+        "zhi": "寅",
+        "xing_yao": [],
+        "xiao_xian": [
+          11,
+          23,
+          35,
+          47,
+          59,
+          71,
+          83,
+          95,
+          107,
+          119
+        ],
+        "chang_sheng": "病",
+        "bo_shi": "飞廉",
+        "jiang_qian": "指背",
+        "sui_qian": "白虎",
+        "za_yao": [
+          "天厨",
+          "天月",
+          "蜚廉"
+        ],
+        "zhu_xing_state": "无主星"
+      },
+      {
+        "ming": "福德",
+        "gan": "己",
+        "zhi": "丑",
+        "xing_yao": [
+          {
+            "ming": "天魁",
+            "lei": [
+              "流吉"
+            ]
+          }
+        ],
+        "xiao_xian": [
+          10,
+          22,
+          34,
+          46,
+          58,
+          70,
+          82,
+          94,
+          106,
+          118
+        ],
+        "chang_sheng": "衰",
+        "bo_shi": "奏书",
+        "jiang_qian": "天煞",
+        "sui_qian": "龙德",
+        "zhu_xing_state": "无主星"
+      },
+      {
+        "ming": "父母",
+        "gan": "戊",
+        "zhi": "子",
+        "xing_yao": [],
+        "xiao_xian": [
+          9,
+          21,
+          33,
+          45,
+          57,
+          69,
+          81,
+          93,
+          105,
+          117
+        ],
+        "chang_sheng": "帝旺",
+        "bo_shi": "将军",
+        "jiang_qian": "灾煞",
+        "sui_qian": "大耗",
+        "za_yao": [
+          "台辅",
+          "天刑",
+          "天哭",
+          "天虚"
+        ],
+        "zhu_xing_state": "无主星"
+      }
+    ],
+    "kong_gong_san_fang": {
+      "kong_gong": [
+        {
+          "kong_gong": "仆役",
+          "jie_gong": "兄弟"
+        },
+        {
+          "kong_gong": "田宅",
+          "jie_gong": "子女"
+        },
+        {
+          "kong_gong": "福德",
+          "jie_gong": "财帛"
+        },
+        {
+          "kong_gong": "父母",
+          "jie_gong": "疾厄"
+        }
+      ],
+      "san_fang_si_zheng": {
+        "ming_gong": [
+          "命宫",
+          "财帛",
+          "官禄",
+          "迁移"
+        ]
+      }
+    },
+    "ge_ju": [
+      {
+        "name": "紫微朝垣"
+      },
+      {
+        "name": "杀破狼"
+      },
+      {
+        "name": "辅弼拱主"
+      }
+    ],
+    "da_xian": [
+      {
+        "qi_sui": 5,
+        "zhi_sui": 14,
+        "start_year": 1994,
+        "end_year": 2003,
+        "ming_gong": "命宫"
+      },
+      {
+        "qi_sui": 15,
+        "zhi_sui": 24,
+        "start_year": 2004,
+        "end_year": 2013,
+        "ming_gong": "父母"
+      },
+      {
+        "qi_sui": 25,
+        "zhi_sui": 34,
+        "start_year": 2014,
+        "end_year": 2023,
+        "ming_gong": "福德"
+      },
+      {
+        "qi_sui": 35,
+        "zhi_sui": 44,
+        "start_year": 2024,
+        "end_year": 2033,
+        "ming_gong": "田宅"
+      },
+      {
+        "qi_sui": 45,
+        "zhi_sui": 54,
+        "start_year": 2034,
+        "end_year": 2043,
+        "ming_gong": "官禄"
+      },
+      {
+        "qi_sui": 55,
+        "zhi_sui": 64,
+        "start_year": 2044,
+        "end_year": 2053,
+        "ming_gong": "仆役"
+      },
+      {
+        "qi_sui": 65,
+        "zhi_sui": 74,
+        "start_year": 2054,
+        "end_year": 2063,
+        "ming_gong": "迁移"
+      },
+      {
+        "qi_sui": 75,
+        "zhi_sui": 84,
+        "start_year": 2064,
+        "end_year": 2073,
+        "ming_gong": "疾厄"
+      },
+      {
+        "qi_sui": 85,
+        "zhi_sui": 94,
+        "start_year": 2074,
+        "end_year": 2083,
+        "ming_gong": "财帛"
+      },
+      {
+        "qi_sui": 95,
+        "zhi_sui": 104,
+        "start_year": 2084,
+        "end_year": 2093,
+        "ming_gong": "子女"
+      },
+      {
+        "qi_sui": 105,
+        "zhi_sui": 114,
+        "start_year": 2094,
+        "end_year": 2103,
+        "ming_gong": "夫妻"
+      },
+      {
+        "qi_sui": 115,
+        "zhi_sui": 124,
+        "start_year": 2104,
+        "end_year": 2113,
+        "ming_gong": "兄弟"
+      }
+    ],
+    "ming_zhu_shen_zhu": {
+      "ming_zhu": "巨门",
+      "shen_zhu": "火星"
+    }
+  },
+  "ziwei_xiaoxian": {
+    "xiao_xian": [
+      {
+        "xu_sui": 37,
+        "gong_idx": 7,
+        "gong_ming": "仆役",
+        "gong_zhi": "辰",
+        "nian_jie": {
+          "standard_time": "2026-06-15T12:00:00+08:00",
+          "lunar_year": 2026,
+          "lunar_year_start": "2026-02-17",
+          "lunar_year_end": "2027-02-06"
+        }
+      },
+      {
+        "xu_sui": 38,
+        "gong_idx": 6,
+        "gong_ming": "迁移",
+        "gong_zhi": "巳",
+        "nian_jie": {
+          "standard_time": "2027-02-06T12:00:00+08:00",
+          "lunar_year": 2027,
+          "lunar_year_start": "2027-02-06",
+          "lunar_year_end": "2028-01-26"
+        }
+      }
+    ]
+  },
+  "bazi_chart": {
+    "pillars": {
+      "nian": {
+        "gan": "庚",
+        "zhi": "午",
+        "ri_zhu_trend": "长生",
+        "xun": "甲子旬",
+        "xun_kong": "戌亥",
+        "na_yin": "路旁土",
+        "cang_gan": {
+          "main": "丁",
+          "mid": "己",
+          "minor": null
+        },
+        "shi_shens": [
+          {
+            "shi_shen": "正官",
+            "name": "庚",
+            "source": "透干",
+            "gan": "庚"
+          },
+          {
+            "shi_shen": "食神",
+            "name": "丁",
+            "source": "本气",
+            "gan": "丁"
+          },
+          {
+            "shi_shen": "偏财",
+            "name": "己",
+            "source": "中气",
+            "gan": "己"
+          }
+        ],
+        "self_sitting": "沐浴",
+        "shen_sha": [
+          {
+            "name": "太极贵人",
+            "category": "吉",
+            "description": "主聪慧好学，宜研哲理玄学"
+          },
+          {
+            "name": "德秀贵人",
+            "category": "吉",
+            "description": "主禀气清粹，逢凶化吉"
+          },
+          {
+            "name": "天厨贵人",
+            "category": "吉",
+            "description": "主食禄福泽"
+          },
+          {
+            "name": "文昌",
+            "category": "吉",
+            "description": "主学业、文书、才华"
+          },
+          {
+            "name": "月德",
+            "category": "吉",
+            "description": "月德贵人，主月令之德，人缘佳"
+          },
+          {
+            "name": "桃花",
+            "category": "中性",
+            "description": "主异性缘佳，浪漫多情"
+          },
+          {
+            "name": "将星",
+            "category": "吉",
+            "description": "主领导才能，有权威"
+          }
+        ],
+        "is_void": true,
+        "is_self_he": false,
+        "is_kui_gang": false,
+        "self_he_name": "无自合"
+      },
+      "yue": {
+        "gan": "辛",
+        "zhi": "巳",
+        "ri_zhu_trend": "沐浴",
+        "xun": "甲戌旬",
+        "xun_kong": "申酉",
+        "na_yin": "白蜡金",
+        "cang_gan": {
+          "main": "丙",
+          "mid": "庚",
+          "minor": "戊"
+        },
+        "shi_shens": [
+          {
+            "shi_shen": "七杀",
+            "name": "辛",
+            "source": "透干",
+            "gan": "辛"
+          },
+          {
+            "shi_shen": "伤官",
+            "name": "丙",
+            "source": "本气",
+            "gan": "丙"
+          },
+          {
+            "shi_shen": "正官",
+            "name": "庚",
+            "source": "中气",
+            "gan": "庚"
+          },
+          {
+            "shi_shen": "正财",
+            "name": "戊",
+            "source": "余气",
+            "gan": "戊"
+          }
+        ],
+        "self_sitting": "死",
+        "shen_sha": [
+          {
+            "name": "德秀贵人",
+            "category": "吉",
+            "description": "主禀气清粹，逢凶化吉"
+          },
+          {
+            "name": "亡神",
+            "category": "凶",
+            "description": "主心机深虑，事多暗耗"
+          },
+          {
+            "name": "天德",
+            "category": "吉",
+            "description": "天德贵人，主福泽深厚，化险为夷"
+          },
+          {
+            "name": "金舆",
+            "category": "吉",
+            "description": "主财运、车辆、出行顺利"
+          },
+          {
+            "name": "地网",
+            "category": "凶",
+            "description": "主运势阻滞，有志难伸"
+          }
+        ],
+        "is_void": false,
+        "is_self_he": true,
+        "is_kui_gang": false,
+        "self_he_name": "辛丙合"
+      },
+      "ri": {
+        "gan": "乙",
+        "zhi": "酉",
+        "ri_zhu_trend": "绝",
+        "xun": "甲申旬",
+        "xun_kong": "午未",
+        "na_yin": "泉中水",
+        "cang_gan": {
+          "main": "辛",
+          "mid": null,
+          "minor": null
+        },
+        "shi_shens": [
+          {
+            "shi_shen": "比肩",
+            "name": "乙",
+            "source": "透干",
+            "gan": "乙"
+          },
+          {
+            "shi_shen": "七杀",
+            "name": "辛",
+            "source": "本气",
+            "gan": "辛"
+          }
+        ],
+        "self_sitting": "绝",
+        "shen_sha": [
+          {
+            "name": "德秀贵人",
+            "category": "吉",
+            "description": "主禀气清粹，逢凶化吉"
+          },
+          {
+            "name": "将星",
+            "category": "吉",
+            "description": "主领导才能，有权威"
+          },
+          {
+            "name": "红鸾",
+            "category": "吉",
+            "description": "主婚喜、恋爱、添丁"
+          },
+          {
+            "name": "勾神",
+            "category": "凶",
+            "description": "主纠缠牵连，是非官讼"
+          }
+        ],
+        "is_void": false,
+        "is_self_he": false,
+        "is_kui_gang": false,
+        "self_he_name": "无自合"
+      },
+      "shi": {
+        "gan": "壬",
+        "zhi": "午",
+        "ri_zhu_trend": "长生",
+        "xun": "甲戌旬",
+        "xun_kong": "申酉",
+        "na_yin": "杨柳木",
+        "cang_gan": {
+          "main": "丁",
+          "mid": "己",
+          "minor": null
+        },
+        "shi_shens": [
+          {
+            "shi_shen": "正印",
+            "name": "壬",
+            "source": "透干",
+            "gan": "壬"
+          },
+          {
+            "shi_shen": "食神",
+            "name": "丁",
+            "source": "本气",
+            "gan": "丁"
+          },
+          {
+            "shi_shen": "偏财",
+            "name": "己",
+            "source": "中气",
+            "gan": "己"
+          }
+        ],
+        "self_sitting": "胎",
+        "shen_sha": [
+          {
+            "name": "太极贵人",
+            "category": "吉",
+            "description": "主聪慧好学，宜研哲理玄学"
+          },
+          {
+            "name": "天厨贵人",
+            "category": "吉",
+            "description": "主食禄福泽"
+          },
+          {
+            "name": "文昌",
+            "category": "吉",
+            "description": "主学业、文书、才华"
+          },
+          {
+            "name": "桃花",
+            "category": "中性",
+            "description": "主异性缘佳，浪漫多情"
+          },
+          {
+            "name": "将星",
+            "category": "吉",
+            "description": "主领导才能，有权威"
+          }
+        ],
+        "is_void": true,
+        "is_self_he": true,
+        "is_kui_gang": false,
+        "self_he_name": "壬丁合"
+      }
+    },
+    "da_yun": {
+      "start_date": "1995-12-20",
+      "start_year_after": 5,
+      "start_month_after": 7,
+      "start_day_after": 0,
+      "direction": "顺排",
+      "steps": [
+        {
+          "gan": "壬",
+          "zhi": "午",
+          "start_date": "1995-12-20",
+          "end_date": "2005-12-19",
+          "start_year": 1995,
+          "end_year": 2005,
+          "name": "壬午",
+          "wuxing": "水",
+          "shi_shen": "正印运",
+          "rooted": false
+        },
+        {
+          "gan": "癸",
+          "zhi": "未",
+          "start_date": "2005-12-20",
+          "end_date": "2015-12-19",
+          "start_year": 2005,
+          "end_year": 2015,
+          "name": "癸未",
+          "wuxing": "水",
+          "shi_shen": "偏印运",
+          "rooted": false
+        },
+        {
+          "gan": "甲",
+          "zhi": "申",
+          "start_date": "2015-12-20",
+          "end_date": "2025-12-19",
+          "start_year": 2015,
+          "end_year": 2025,
+          "name": "甲申",
+          "wuxing": "木",
+          "shi_shen": "劫财运",
+          "rooted": false
+        },
+        {
+          "gan": "乙",
+          "zhi": "酉",
+          "start_date": "2025-12-20",
+          "end_date": "2035-12-19",
+          "start_year": 2025,
+          "end_year": 2035,
+          "name": "乙酉",
+          "wuxing": "木",
+          "shi_shen": "比肩运",
+          "rooted": false
+        },
+        {
+          "gan": "丙",
+          "zhi": "戌",
+          "start_date": "2035-12-20",
+          "end_date": "2045-12-19",
+          "start_year": 2035,
+          "end_year": 2045,
+          "name": "丙戌",
+          "wuxing": "火",
+          "shi_shen": "伤官运",
+          "rooted": true,
+          "root_refs": [
+            {
+              "source": "命局藏干",
+              "zhu": "nian",
+              "gan": "丁",
+              "zhi": "午"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "yue",
+              "gan": "丙",
+              "zhi": "巳"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "shi",
+              "gan": "丁",
+              "zhi": "午"
+            }
+          ]
+        },
+        {
+          "gan": "丁",
+          "zhi": "亥",
+          "start_date": "2045-12-20",
+          "end_date": "2055-12-19",
+          "start_year": 2045,
+          "end_year": 2055,
+          "name": "丁亥",
+          "wuxing": "火",
+          "shi_shen": "食神运",
+          "rooted": true,
+          "root_refs": [
+            {
+              "source": "命局藏干",
+              "zhu": "nian",
+              "gan": "丁",
+              "zhi": "午"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "yue",
+              "gan": "丙",
+              "zhi": "巳"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "shi",
+              "gan": "丁",
+              "zhi": "午"
+            }
+          ]
+        },
+        {
+          "gan": "戊",
+          "zhi": "子",
+          "start_date": "2055-12-20",
+          "end_date": "2065-12-19",
+          "start_year": 2055,
+          "end_year": 2065,
+          "name": "戊子",
+          "wuxing": "土",
+          "shi_shen": "正财运",
+          "rooted": true,
+          "root_refs": [
+            {
+              "source": "命局藏干",
+              "zhu": "nian",
+              "gan": "己",
+              "zhi": "午"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "yue",
+              "gan": "戊",
+              "zhi": "巳"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "shi",
+              "gan": "己",
+              "zhi": "午"
+            }
+          ]
+        },
+        {
+          "gan": "己",
+          "zhi": "丑",
+          "start_date": "2065-12-20",
+          "end_date": "2075-12-19",
+          "start_year": 2065,
+          "end_year": 2075,
+          "name": "己丑",
+          "wuxing": "土",
+          "shi_shen": "偏财运",
+          "rooted": true,
+          "root_refs": [
+            {
+              "source": "坐支本气",
+              "gan": "己",
+              "zhi": "丑"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "nian",
+              "gan": "己",
+              "zhi": "午"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "yue",
+              "gan": "戊",
+              "zhi": "巳"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "shi",
+              "gan": "己",
+              "zhi": "午"
+            }
+          ]
+        },
+        {
+          "gan": "庚",
+          "zhi": "寅",
+          "start_date": "2075-12-20",
+          "end_date": "2085-12-19",
+          "start_year": 2075,
+          "end_year": 2085,
+          "name": "庚寅",
+          "wuxing": "金",
+          "shi_shen": "正官运",
+          "rooted": true,
+          "root_refs": [
+            {
+              "source": "命局藏干",
+              "zhu": "yue",
+              "gan": "庚",
+              "zhi": "巳"
+            },
+            {
+              "source": "命局藏干",
+              "zhu": "ri",
+              "gan": "辛",
+              "zhi": "酉"
+            }
+          ]
+        }
+      ]
+    },
+    "yong_shen_qu_fa": {
+      "fu_yi": {
+        "wuxing_count": {
+          "土": 3,
+          "木": 1,
+          "水": 1,
+          "火": 3,
+          "金": 4
+        },
+        "yong": "水",
+        "xi": "木",
+        "ji": "金",
+        "qiang_ruo": "身弱",
+        "basis": {
+          "ri_gan_gen": "无根",
+          "yin_bi_shu_liang": 1,
+          "ri_gan_tong_gen": [],
+          "guan_xi_links": [
+            {
+              "id": "gan_chong:乙辛@yue:辛|ri:乙",
+              "targets": [
+                "日主"
+              ]
+            },
+            {
+              "id": "gan_he_candidate:乙庚@nian:庚|ri:乙",
+              "targets": [
+                "日主"
+              ]
+            },
+            {
+              "id": "san_he_partial:巳酉@yue:巳|ri:酉",
+              "targets": [
+                "日支"
+              ]
+            }
+          ]
+        }
+      },
+      "tiao_hou": {
+        "zhu_yong": "水",
+        "fu_yong": "无辅调候",
+        "season": "夏",
+        "zhu": {
+          "gan": "癸",
+          "transparent": false,
+          "hidden": false,
+          "occurrences": [],
+          "guan_xi_links": []
+        },
+        "fu": {
+          "gan": null,
+          "transparent": false,
+          "hidden": false,
+          "occurrences": [],
+          "guan_xi_links": null
+        }
+      },
+      "ge_ju": {
+        "ge_ju": "正官格",
+        "ge_shen_tou": true,
+        "usage": "顺用",
+        "ge_ju_shen": "庚",
+        "ge_ju_shen_shi_shen": "正官",
+        "ge_ju_shen_source": "中气",
+        "structure": {
+          "ge_ju_shen": {
+            "wuxing": "金",
+            "transparent_pillars": [
+              "nian"
+            ],
+            "roots": [
+              {
+                "zhu": "yue",
+                "zhi": "巳",
+                "gan": "庚",
+                "lai_yuan": "中气"
+              },
+              {
+                "zhu": "ri",
+                "zhi": "酉",
+                "gan": "辛",
+                "lai_yuan": "本气"
+              }
+            ],
+            "season": "死",
+            "timely": false,
+            "strength": "强"
+          },
+          "controller": {
+            "wuxing": "火",
+            "transparent_pillars": [],
+            "roots": [
+              {
+                "zhu": "nian",
+                "zhi": "午",
+                "gan": "丁",
+                "lai_yuan": "本气"
+              },
+              {
+                "zhu": "yue",
+                "zhi": "巳",
+                "gan": "丙",
+                "lai_yuan": "本气"
+              },
+              {
+                "zhu": "shi",
+                "zhi": "午",
+                "gan": "丁",
+                "lai_yuan": "本气"
+              }
+            ],
+            "season": "旺",
+            "timely": true,
+            "strength": "强"
+          },
+          "generator": {
+            "wuxing": "土",
+            "transparent_pillars": [],
+            "roots": [
+              {
+                "zhu": "nian",
+                "zhi": "午",
+                "gan": "己",
+                "lai_yuan": "中气"
+              },
+              {
+                "zhu": "yue",
+                "zhi": "巳",
+                "gan": "戊",
+                "lai_yuan": "余气"
+              },
+              {
+                "zhu": "shi",
+                "zhi": "午",
+                "gan": "己",
+                "lai_yuan": "中气"
+              }
+            ],
+            "season": "相",
+            "timely": true,
+            "strength": "强"
+          },
+          "guan_xi_links": [
+            {
+              "id": "gan_chong:乙辛@yue:辛|ri:乙",
+              "targets": [
+                "格局"
+              ]
+            },
+            {
+              "id": "gan_he_candidate:乙庚@nian:庚|ri:乙",
+              "targets": [
+                "格局"
+              ]
+            },
+            {
+              "id": "liu_xing:午午@nian:午|shi:午",
+              "targets": [
+                "制化",
+                "生扶"
+              ]
+            },
+            {
+              "id": "san_he_partial:巳酉@yue:巳|ri:酉",
+              "targets": [
+                "制化",
+                "生扶",
+                "格局"
+              ]
+            }
+          ]
+        }
+      },
+      "guan_sha_qu_qing": {
+        "qu_qing": false
+      },
+      "cai_ku": {
+        "xian": false,
+        "xing_ru_ku": false
+      }
+    },
+    "guan_xi": {
+      "he_hui_chong_xing": [
+        {
+          "id": "gan_chong:乙辛@yue:辛|ri:乙",
+          "relation_kind": "gan_chong",
+          "group": "乙辛",
+          "members": [
+            {
+              "zhu": "yue",
+              "gan": "辛"
+            },
+            {
+              "zhu": "ri",
+              "gan": "乙"
+            }
+          ],
+          "position": "相邻"
+        },
+        {
+          "id": "gan_he_candidate:乙庚@nian:庚|ri:乙",
+          "relation_kind": "gan_he_candidate",
+          "group": "乙庚",
+          "members": [
+            {
+              "zhu": "nian",
+              "gan": "庚"
+            },
+            {
+              "zhu": "ri",
+              "gan": "乙"
+            }
+          ],
+          "wuxing": "金",
+          "position": "远离"
+        },
+        {
+          "id": "liu_xing:午午@nian:午|shi:午",
+          "relation_kind": "liu_xing",
+          "group": "午午",
+          "members": [
+            {
+              "zhu": "nian",
+              "zhi": "午"
+            },
+            {
+              "zhu": "shi",
+              "zhi": "午"
+            }
+          ]
+        },
+        {
+          "id": "san_he_partial:巳酉@yue:巳|ri:酉",
+          "relation_kind": "san_he_partial",
+          "group": "巳酉",
+          "members": [
+            {
+              "zhu": "yue",
+              "zhi": "巳"
+            },
+            {
+              "zhu": "ri",
+              "zhi": "酉"
+            }
+          ],
+          "wuxing": "金"
+        }
+      ],
+      "lu_gen": [
+        {
+          "shi_shen": "七杀",
+          "gan": "辛",
+          "zhi": "酉"
+        }
+      ],
+      "na_yin_guan_xi": [
+        {
+          "a": "nian",
+          "b": "yue",
+          "relation": "相生"
+        },
+        {
+          "a": "nian",
+          "b": "ri",
+          "relation": "相克"
+        },
+        {
+          "a": "nian",
+          "b": "shi",
+          "relation": "相克"
+        },
+        {
+          "a": "yue",
+          "b": "ri",
+          "relation": "相生"
+        },
+        {
+          "a": "yue",
+          "b": "shi",
+          "relation": "相克"
+        },
+        {
+          "a": "ri",
+          "b": "shi",
+          "relation": "相生"
+        }
+      ],
+      "pei_ou_gong": "静"
+    },
+    "wang_shuai": {
+      "shi_shen": [
+        {
+          "shi_shen": "比肩",
+          "wuxing": "木",
+          "transparent": true,
+          "hidden": false,
+          "rooted": false,
+          "timely": false,
+          "count": 1,
+          "strength": "中和"
+        },
+        {
+          "shi_shen": "食神",
+          "wuxing": "火",
+          "transparent": false,
+          "hidden": true,
+          "rooted": true,
+          "timely": true,
+          "count": 2,
+          "strength": "强"
+        },
+        {
+          "shi_shen": "伤官",
+          "wuxing": "火",
+          "transparent": false,
+          "hidden": true,
+          "rooted": true,
+          "timely": true,
+          "count": 1,
+          "strength": "强"
+        },
+        {
+          "shi_shen": "偏财",
+          "wuxing": "土",
+          "transparent": false,
+          "hidden": true,
+          "rooted": true,
+          "timely": true,
+          "count": 2,
+          "strength": "强"
+        },
+        {
+          "shi_shen": "正财",
+          "wuxing": "土",
+          "transparent": false,
+          "hidden": true,
+          "rooted": true,
+          "timely": true,
+          "count": 1,
+          "strength": "强"
+        },
+        {
+          "shi_shen": "七杀",
+          "wuxing": "金",
+          "transparent": true,
+          "hidden": true,
+          "rooted": true,
+          "timely": false,
+          "count": 2,
+          "strength": "强"
+        },
+        {
+          "shi_shen": "正官",
+          "wuxing": "金",
+          "transparent": true,
+          "hidden": true,
+          "rooted": true,
+          "timely": false,
+          "count": 2,
+          "strength": "强"
+        },
+        {
+          "shi_shen": "正印",
+          "wuxing": "水",
+          "transparent": true,
+          "hidden": false,
+          "rooted": false,
+          "timely": false,
+          "count": 1,
+          "strength": "中和"
+        }
+      ],
+      "wuxing": [
+        {
+          "wuxing": "木",
+          "season": "休",
+          "season_strength": "弱",
+          "strength": "中和",
+          "transparent": true,
+          "rooted": false,
+          "controls": "土",
+          "controlled_by": "金",
+          "controller_strength": "弱",
+          "reasons": []
+        },
+        {
+          "wuxing": "火",
+          "season": "旺",
+          "season_strength": "强",
+          "strength": "强",
+          "transparent": false,
+          "rooted": true,
+          "controls": "金",
+          "controlled_by": "水",
+          "controller_strength": "弱",
+          "reasons": [
+            "得令"
+          ]
+        },
+        {
+          "wuxing": "土",
+          "season": "相",
+          "season_strength": "强",
+          "strength": "强",
+          "transparent": false,
+          "rooted": true,
+          "controls": "水",
+          "controlled_by": "木",
+          "controller_strength": "弱",
+          "reasons": [
+            "得令"
+          ]
+        },
+        {
+          "wuxing": "金",
+          "season": "死",
+          "season_strength": "弱",
+          "strength": "强",
+          "transparent": true,
+          "rooted": true,
+          "controls": "木",
+          "controlled_by": "火",
+          "controller_strength": "强",
+          "reasons": [
+            "透干通根"
+          ]
+        },
+        {
+          "wuxing": "水",
+          "season": "囚",
+          "season_strength": "弱",
+          "strength": "中和",
+          "transparent": true,
+          "rooted": false,
+          "controls": "火",
+          "controlled_by": "土",
+          "controller_strength": "强",
+          "reasons": []
+        }
+      ]
+    },
+    "san_yuan": {
+      "tai_yuan": {
+        "gan": "壬",
+        "zhi": "申"
+      },
+      "ming_gong": {
+        "gan": "壬",
+        "zhi": "午"
+      },
+      "shen_gong": {
+        "gan": "戊",
+        "zhi": "子"
+      }
+    },
+    "chang_sheng": [
+      {
+        "ming": "长生",
+        "zhi": "午"
+      },
+      {
+        "ming": "沐浴",
+        "zhi": "巳"
+      },
+      {
+        "ming": "冠带",
+        "zhi": "辰"
+      },
+      {
+        "ming": "临官",
+        "zhi": "卯"
+      },
+      {
+        "ming": "帝旺",
+        "zhi": "寅"
+      },
+      {
+        "ming": "衰",
+        "zhi": "丑"
+      },
+      {
+        "ming": "病",
+        "zhi": "子"
+      },
+      {
+        "ming": "死",
+        "zhi": "亥"
+      },
+      {
+        "ming": "墓",
+        "zhi": "戌"
+      },
+      {
+        "ming": "绝",
+        "zhi": "酉"
+      },
+      {
+        "ming": "胎",
+        "zhi": "申"
+      },
+      {
+        "ming": "养",
+        "zhi": "未"
+      }
+    ],
+    "shen_sha": {
+      "tai_xi": {
+        "gan": "庚",
+        "zhi": "辰"
+      },
+      "ri_zhi_xiang": "无"
+    },
+    "li_fa": {
+      "sheng_xiao": "马",
+      "ri_xun": "甲申旬",
+      "ri_xun_kong": "午未",
+      "birth_year": 1990
+    },
+    "fang_fa_kou_jing": {
+      "zi_shi_rule": "晚子时(23:00-24:00)日柱不变、时柱按次日日干起（lunar 约定）",
+      "shen_sha_school": {
+        "dual_reference": [
+          "天乙贵人",
+          "桃花",
+          "驿马",
+          "华盖",
+          "将星",
+          "劫煞",
+          "灾煞"
+        ],
+        "policy": "年日双参照并取"
+      },
+      "fu_yi_mo_xing": "support_control_with_day_master_strength",
+      "tiao_hou_mo_xing": "qiongtong_primary_secondary_table"
+    }
+  }
+}

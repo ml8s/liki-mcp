@@ -72,3 +72,29 @@ def test_spouse_palace_value_has_annual_branch_cadence() -> None:
         if snapshot["八字"]["流年配偶星值宫"] == "命中":
             hits.append(liunian["bazi"]["liu_qi"]["zhi"])
     assert len(hits) == 1
+
+def test_wire_fixture_locks_ziwei_chart_contract() -> None:
+    """MingliGo ziwei_chart 真实响应必须被 ZiweiChart 严格解析（extra=forbid）。"""
+    import json
+    from pathlib import Path
+
+    from counsel.contracts.ziwei import ZiweiChart
+
+    fixture = Path(__file__).parent / 'wire' / 'mingligo_wire.json'
+    wire = json.loads(fixture.read_text(encoding='utf-8'))
+    chart = ZiweiChart.model_validate(wire['ziwei_chart'])
+    assert chart.pai_pan_kou_jing.kou_jing.si_hua_school == 'quanshu_common'
+
+
+def test_wire_fixture_locks_xiaoxian_contract() -> None:
+    """MingliGo ziwei_xiaoxian 真实响应必须被 ZiweiXiaoxianOutput 严格解析。"""
+    import json
+    from pathlib import Path
+
+    from counsel.contracts.ziwei import ZiweiXiaoxianOutput
+
+    fixture = Path(__file__).parent / 'wire' / 'mingligo_wire.json'
+    wire = json.loads(fixture.read_text(encoding='utf-8'))
+    out = ZiweiXiaoxianOutput.model_validate(wire['ziwei_xiaoxian'])
+    assert len(out.xiao_xian) == 2
+    assert out.xiao_xian[0].xu_sui >= 1
