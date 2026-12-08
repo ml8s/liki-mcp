@@ -25,6 +25,7 @@ from counsel.natal.tools.operators_natal import (
     _base_ctx_from_natal_chart,
     _op,
 )
+from counsel.natal.tools.operators_ziwei import _ZIWEI_OP_NAMES, zw_op
 from counsel.natal.tools.yongshen import resolve_yongshen
 
 __all__ = [
@@ -222,6 +223,8 @@ def evaluate_operator(op: str, args, gender: str, chart: dict, *,
     """执行单个命理算子，并在边界归一到 FactorValue。"""
     if op in _OP_NAMES:
         raw = _op(op, args, gender, chart, current_year)
+    elif op in _ZIWEI_OP_NAMES:
+        raw = zw_op(op, args, chart, current_year)
     elif op in _LIU_OP_NAMES:
         if current_year:
             flow_ctx = dict(ctx or {})

@@ -10,12 +10,40 @@ from counsel.natal.tools.factor_tokens import FACTOR_WILDCARD
 
 # 本命算子名清单：_atomic 显式分派；新增算子必须同步登记与测试。
 _OP_NAMES = frozenset({
-    "现", "透", "藏", "得令", "有根", "旺", "弱", "缺", "克", "直读", "含", "宫含", "关系",
-    "大运十神", "大运十神有根", "数量至少", "五行数量至少", "官杀取清", "为用", "为忌",
-    "月支长生", "夫妻宫状态", "日支类型", "财库现", "财星入墓", "克者旺",
-    "格神透", "月令本气", "时柱十神", "年柱十神", "禄根", "年柱官杀", "柱刑",
-    "大限宫位",
+    "现",
+    "透",
+    "藏",
+    "得令",
+    "有根",
+    "旺",
+    "弱",
+    "缺",
+    "克",
+    "直读",
+    "含",
+    "关系",
+    "大运十神",
+    "大运十神有根",
+    "数量至少",
+    "五行数量至少",
+    "官杀取清",
+    "为用",
+    "为忌",
+    "月支长生",
+    "夫妻宫状态",
+    "日支类型",
+    "财库现",
+    "财星入墓",
+    "克者旺",
+    "格神透",
+    "月令本气",
+    "时柱十神",
+    "年柱十神",
+    "禄根",
+    "年柱官杀",
+    "柱刑",
 })
+
 
 
 def _ten_god_states_from_natal_chart(chart: dict) -> dict:
@@ -353,7 +381,6 @@ NATAL_OPERATION_HANDLERS = {
     "克": _op_control,
     "直读": _op_direct_read,
     "含": _op_contains,
-    "宫含": lambda ctx: _zw_gong_op(ctx.base, ctx.chart, ctx.args),
     "大运十神": lambda ctx: _dayun_op(ctx.base, ctx.chart, ctx.args, ctx.current_year, ctx.gender),
     "大运十神有根": lambda ctx: _dayun_root_op(ctx.base, ctx.chart, ctx.args, ctx.current_year, ctx.gender),
     "数量至少": _op_min_count,
@@ -375,7 +402,6 @@ NATAL_OPERATION_HANDLERS = {
     "年柱十神": _op_atomic_equal,
     "禄根": _op_lu_root,
     "年柱官杀": _op_atomic_true,
-    "大限宫位": lambda ctx: _daxian_op(ctx.chart, ctx.current_year, ctx.args),
 }
 
 def _resolve_wx(base, gender, arg):
@@ -400,45 +426,6 @@ def _path_get(base, chart, path: str):
         else:
             return None
     return cur
-def _zw_gong_op(base, chart, args):
-    """紫微宫位查询：exact match counsel palace projection，Python 不复算星曜条件。"""
-    const = load_constants()
-    gong_name = args[0]
-    star = args[1]
-    cond = args[2] if len(args) > 2 else FACTOR_WILDCARD
-    palaces = set(const["紫微宫位"]) | {FACTOR_WILDCARD}
-    if gong_name not in palaces:
-        raise FactorEvaluateError(
-            f"宫含宫位无效: {gong_name}; 有效: {sorted(palaces)}"
-        )
-
-    if isinstance(chart, FactorContext):
-        index = chart.palace_index
-    else:
-        from counsel.natal.tools.factor_context import PalaceIndex
-        ziwei = chart.get("ziwei") or {}
-        from counsel.natal.tools.palace_projection import build_palace_facts
-        index = PalaceIndex(build_palace_facts(ziwei))
-
-    def hit(kind: str, target: str, star_name: str = "") -> bool:
-        return index.hit(gong_name, kind, target, star_name)
-
-    if cond in {"禄", "权", "科", "忌"}:
-        target_star = "" if star == FACTOR_WILDCARD else star
-        return 1 if hit("si_hua", cond, target_star) else 0
-    if star in const.get("紫微星曜特殊值", {}):
-        return 1 if hit("special", star) else 0
-    if cond in const.get("紫微宫位特殊条件", {}):
-        return 1 if hit("special", cond, star) else 0
-    if cond in {"庙旺", "落陷"}:
-        if star == FACTOR_WILDCARD:
-            return 1 if hit("brightness", cond) else 0
-        if star == "紫微主星":
-            main_stars = index.stars_for(gong_name, "brightness", "紫微主星")
-            cond_stars = index.stars_for(gong_name, "brightness", cond)
-            return 1 if (main_stars & cond_stars) else 0
-        return 1 if hit("brightness", cond, star) else 0
-    return 1 if hit("star", star) else 0
 def _ten_class(name: str) -> str:
     """具体十神 → 十神大类；无映射时原样返回。"""
     for class_name, members in load_constants()["十神大类"].items():
@@ -502,31 +489,6 @@ def _dayun_root_op(base, chart, args, current_year: int = 0, gender: str = ""):
     if shi_shen not in resolved:
         return 0
     return 1 if selected.get("rooted") else 0
-
-
-def _daxian_op(chart: dict, current_year: int, args) -> "int | str":
-    """当前公历年所在的紫微大限宫位；年份缺失不可判定，窗口外不适用。"""
-    when, palace = args[0], args[1]
-    if when != "当前":
-        return PredicateState.UNKNOWN
-
-    if not current_year:
-        return PredicateState.UNKNOWN
-    steps = chart.get("ziwei_daxian") or []
-    if not steps:
-        return PredicateState.NOT_APPLICABLE
-
-    selected = next((
-        step for step in steps
-        if step.get("start_year", 0) <= current_year <= step.get("end_year", 0)
-    ), None)
-    if selected is None:
-        return PredicateState.NOT_APPLICABLE
-
-    value = selected.get("gong", "")
-    if palace == FACTOR_WILDCARD:
-        return value
-    return 1 if value == palace else 0
 
 
 def _atomic_facts(chart: dict) -> dict:
