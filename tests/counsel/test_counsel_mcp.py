@@ -461,7 +461,8 @@ def test_counsel_mcp_http_surface():
     assert results["/mcp/bazi"][0] == 404
     assert results["/mcp/naming"][0] == 404
 
-    # The public /counsel prefix is owned by the edge, not this process.
+    # Public aggregate routes are retired; /mcp here is the inner transport path
+    # mounted by main as /free/mcp and /pro/mcp.
     status, _ = _http_request("/counsel/mcp/bazi", method="POST", payload=payload)
     assert status == 404
 

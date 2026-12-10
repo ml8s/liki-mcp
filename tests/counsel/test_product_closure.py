@@ -1,6 +1,7 @@
 """Product closure and fact/assertion boundary checks."""
 
 import json
+import pathlib
 
 import pytest
 from pydantic import ValidationError
@@ -38,6 +39,17 @@ ASSERTION_METHODS = ("natal_query", "natal_liunian_query")
 
 def test_public_surface_is_the_closed_business_set():
     assert {contract.name for contract in COUNSEL_TOOLS} == EXPECTED_TOOLS
+
+
+def test_tool_catalog_declares_one_mcp_product():
+    catalog = json.loads(
+        (pathlib.Path(__file__).resolve().parents[2] / "tools" / "mcp-tool-catalog.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert set(catalog["servers"]) == {"counsel"}
+    assert set(catalog["servers"]["counsel"]) == {"tools"}
+    assert set(catalog["servers"]["counsel"]["tools"]) == EXPECTED_TOOLS
 
 
 @pytest.mark.parametrize("name", FACT_METHODS)
