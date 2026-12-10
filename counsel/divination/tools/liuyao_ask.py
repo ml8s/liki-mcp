@@ -59,12 +59,12 @@ def _reading(case: dict, answer: dict) -> dict:
 
 def ask(**arguments) -> dict:
     """创建一次六爻内部 case，并返回自包含受控 Reading。"""
-    qi_gua = arguments.get("qi_gua")
-    if not isinstance(qi_gua, dict):
-        raise ValueError("liuyao ask requires qi_gua")
-    if set(arguments) != {"qi_gua"}:
+    event = arguments.get("event")
+    if not isinstance(event, dict):
+        raise ValueError("liuyao ask requires event")
+    if set(arguments) != {"event"}:
         raise ValueError("liuyao ask accepts only qi_gua")
-    case = create_case(qi_gua=qi_gua)
+    case = create_case(qi_gua=event)
     answer = build_answer_core(case)
     counts = (
         len(answer.get("primary_evidence_refs", [])),

@@ -97,23 +97,6 @@
           "type": "string",
           "required": true
         },
-        "facts": {
-          "kind": "object_array",
-          "path": "facts",
-          "required": true,
-          "fields": {
-            "layer": {
-              "path": "layer",
-              "type": "string",
-              "required": true
-            },
-            "palace": {
-              "path": "gong",
-              "type": "string",
-              "required": true
-            }
-          }
-        },
         "wang_shuai": {
           "kind": "object",
           "path": "wang_shuai",
@@ -147,23 +130,6 @@
           "path": "gong",
           "type": "string",
           "required": true
-        },
-        "facts": {
-          "kind": "object_array",
-          "path": "facts",
-          "required": true,
-          "fields": {
-            "layer": {
-              "path": "layer",
-              "type": "string",
-              "required": true
-            },
-            "palace": {
-              "path": "gong",
-              "type": "string",
-              "required": true
-            }
-          }
         },
         "wang_shuai": {
           "kind": "object",
@@ -885,7 +851,7 @@
       "kind": "object_array",
       "projection": "lost_facts",
       "path": "zhuan_zhan.lost_facts",
-      "required": true,
+      "required": false,
       "fields": {
         "gong": {
           "path": "gong",
@@ -970,7 +936,7 @@
       "kind": "object_array",
       "projection": "thief_facts",
       "path": "zhuan_zhan.thief_facts",
-      "required": true,
+      "required": false,
       "fields": {
         "role": {
           "path": "role",
@@ -1024,7 +990,7 @@
       "kind": "object_array",
       "projection": "tianwang_facts",
       "path": "zhuan_zhan.tianwang_facts",
-      "required": true,
+      "required": false,
       "fields": {
         "kind": {
           "path": "kind",

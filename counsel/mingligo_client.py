@@ -123,7 +123,10 @@ def _is_auto_casting(params: dict) -> bool:
     """Guard against re-casting an auto (random) qigua on transport retry."""
     if params.get("_auto_cast"):
         return True
-    origin = params.get("origin") or params.get("event", {}).get("casting") or {}
+    origin = params.get("origin")
+    event = params.get("event")
+    if origin is None and isinstance(event, dict):
+        origin = event.get("casting") or {}
     if not isinstance(origin, dict):
         return False
     return origin.get("mode") == "auto" or origin.get("fang_shi") == "auto"

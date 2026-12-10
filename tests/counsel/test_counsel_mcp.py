@@ -207,8 +207,11 @@ def test_natal_liunian_query_over_mcp(subject):
         "natal_liunian_query",
         {
             "subject": subject,
-            "start_year": 2020,
-            "year_count": 21,
+            "window": {
+                "scope": "liu_nian",
+                "start": {"date": "2020-01-01", "timezone": "Asia/Shanghai"},
+                "count": 21,
+            },
             "life_topics": ["marriage"],
         },
     ))
@@ -319,8 +322,11 @@ def test_natal_liunian_query_accepts_subject_only(subject):
         "natal_liunian_query",
         {
             "subject": subject,
-            "start_year": 2026,
-            "year_count": 1,
+            "window": {
+                "scope": "liu_nian",
+                "start": {"date": "2026-01-01", "timezone": "Asia/Shanghai"},
+                "count": 1,
+            },
             "life_topics": ["career"],
         },
     ))

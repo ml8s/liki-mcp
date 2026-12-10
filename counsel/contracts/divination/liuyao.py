@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from counsel.contracts.common import EventContext
 from counsel.contracts.divination.common import DivinationConflict
 from counsel.contracts.schema import ToolContract
 
@@ -91,7 +92,7 @@ class LiuyaoAskInput(BaseModel):
     """解读一个已存在的六爻卦象事件所需的输入。"""
 
     model_config = ConfigDict(extra="forbid")
-    qi_gua: LiuyaoQiguaEvent = Field(
+    event: LiuyaoQiguaEvent = Field(
         description="liuyao_qigua 返回的不可变卦象事件；ask 只读取 qi_gua_ji_lu 与 qi_gua_qing_jing.qu_yong。",
     )
 
@@ -222,6 +223,17 @@ class LiuyaoYongShenView(BaseModel):
     candidates: list[LiuyaoYongShenCandidate] = Field(default_factory=list)
 
 
+class LiuyaoEvidenceBasis(BaseModel):
+    """Structured classic / product provenance embedded in chart facts."""
+
+    model_config = ConfigDict(extra="forbid")
+    basis_kind: str
+    basis_source: str
+    basis_chapter: str | None = None
+    basis_quote: str
+    review_status: str
+
+
 class LiuyaoPattern(BaseModel):
     """格局 pattern."""
 
@@ -231,6 +243,7 @@ class LiuyaoPattern(BaseModel):
     zi_lei: str
     yao_wei: int
     shi_zhen_ge: bool
+    basis: LiuyaoEvidenceBasis | None = None
 
 
 class LiuyaoSanHeCandidate(BaseModel):
@@ -254,6 +267,7 @@ class LiuyaoSanHeCandidate(BaseModel):
     conclusion_scope: str
     missing: list[str] = Field(default_factory=list)
     targets: list[str] = Field(default_factory=list)
+    basis: LiuyaoEvidenceBasis | None = None
 
 
 class LiuyaoGeJu(BaseModel):
@@ -393,6 +407,27 @@ class LiuyaoFangFaKouJing(BaseModel):
     mu_ku_liu_pai: LiuyaoTombSchool
 
 
+class LiuyaoChartEvidenceDetail(BaseModel):
+    """Classic / product provenance attached to the MingliGo chart."""
+
+    model_config = ConfigDict(extra="forbid")
+    basis_kind: str = Field(description="依据类型。")
+    basis_source: str = Field(description="依据来源。")
+    basis_chapter: str | None = Field(default=None, description="依据章节。")
+    basis_quote: str = Field(description="依据原文。")
+    review_status: Literal["verified", "disclosed", "review"] = Field(
+        description="依据复核状态。",
+    )
+
+
+class LiuyaoChartEvidence(BaseModel):
+    """One chart provenance item."""
+
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(description="稳定 evidence ID。")
+    evidence: LiuyaoChartEvidenceDetail = Field(description="依据内容。")
+
+
 class LiuyaoGuaCi(BaseModel):
     """卦辞/爻辞."""
 
@@ -418,6 +453,7 @@ class LiuyaoChart(BaseModel):
     zhi_guan_xi: LiuyaoZhiGuanXi = Field(description="地支关系。")
     mao_dun_xin_hao: LiuyaoMaoDunXinHao = Field(description="矛盾信号。")
     fang_fa_kou_jing: LiuyaoFangFaKouJing = Field(description="方法口径。")
+    evidence: list[LiuyaoChartEvidence] = Field(default_factory=list, description="图表依据。")
     gua_ci: LiuyaoGuaCi | None = Field(default=None, description="卦爻辞。")
 
 
@@ -483,23 +519,7 @@ LiuyaoReferenceOnlyFact = (
 )
 
 
-LiuyaoEvidenceFact = (
-    LiuyaoLine
-    | LiuyaoYongShenView
-    | LiuyaoYongshenState
-    | LiuyaoHiddenLine
-    | LiuyaoBranchRelationFact
-    | LiuyaoDayClashFact
-    | LiuyaoMovingRelation
-    | LiuyaoMovingTransformation
-    | LiuyaoSanHeCandidate
-    | LiuyaoForceChain
-    | LiuyaoFuShenItem
-    | LiuyaoPattern
-    | LiuyaoGuaCi
-    | LiuyaoLiuShouFact
-    | LiuyaoNameFact
-)
+LiuyaoEvidenceFact = dict[str, object]
 
 
 class LiuyaoEvidenceReference(BaseModel):
@@ -687,4 +707,92 @@ TOOL_LIUYAO_ASK = ToolContract(
     input=LiuyaoAskInput,
     output=LiuyaoAskOutput,
     annotations={"readOnlyHint": True, "idempotentHint": True},
+)
+
+
+# ── qigua input projection ──
+
+
+class LiuyaoAutoOrigin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    fang_shi: Literal["auto"] = Field(description="线上安全随机起卦；同一事项不得自动重试。")
+
+
+class LiuyaoCoinsOrigin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    fang_shi: Literal["coins"] = Field(description="用户手动摇币。")
+    tong_qian_ji_lu: Annotated[
+        list[list[Literal["正", "反"]]],
+        Field(min_length=6, max_length=6, description="六组铜钱记录，初爻至上爻；每组三枚。"),
+    ] = Field(description="用户原始铜钱记录。")
+
+
+class LiuyaoYaosOrigin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    fang_shi: Literal["yaos"] = Field(description="用户已有爻值。")
+    yao_zhi: Annotated[
+        list[Annotated[int, Field(ge=6, le=9)]],
+        Field(min_length=6, max_length=6, description="六个爻值，初爻至上爻。"),
+    ] = Field(description="用户提供的爻值。")
+
+
+LiuyaoOrigin = LiuyaoAutoOrigin | LiuyaoCoinsOrigin | LiuyaoYaosOrigin
+
+
+class LiuyaoMatterFocus(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["matter"] = Field(description="焦点类型：普通事象。")
+    matter: Literal[
+        "self", "other", "parents", "children", "siblings", "wealth", "career",
+        "study", "health", "legal", "home", "travel", "lost_item", "general",
+        "family", "competition",
+    ] = Field(description="普通事象。")
+
+
+class LiuyaoRelationshipFocus(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["matter"] = Field(description="焦点类型：关系事象。")
+    matter: Literal["relationship"] = Field(description="关系事象。")
+    perspective: Literal["male", "female"] = Field(description="视角性别。")
+
+
+class LiuyaoExplicitFocus(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["qu_yong"] = Field(description="焦点类型：显式用神。")
+    qu_yong: Literal["父母", "兄弟", "官鬼", "妻财", "子孙", "世爻", "应爻"] = Field(description="显式用神。")
+
+
+LiuyaoFocus = LiuyaoMatterFocus | LiuyaoRelationshipFocus | LiuyaoExplicitFocus
+
+
+class LiuyaoQiguaInput(BaseModel):
+    """Unified event creation input; output is the immutable event consumed by ask."""
+
+    model_config = ConfigDict(extra="forbid")
+    origin: LiuyaoOrigin = Field(description="起卦来源。")
+    context: EventContext = Field(description="起卦时间与地点。")
+    focus: LiuyaoFocus = Field(description="问测焦点；后端解析为唯一取用。")
+
+
+class LiuyaoQiguaOutput(BaseModel):
+    """Canonical immutable qigua event plus digest for client-side reuse."""
+
+    model_config = ConfigDict(extra="forbid")
+    event: LiuyaoQiguaEvent = Field(description="不可变卦象事件。")
+    event_digest: str = Field(description="canonical event 稳定摘要。")
+
+
+TOOL_LIUYAO_QIGUA_DESCRIPTION = (
+    "创建或归一化六爻 canonical 事件；支持 auto、coins、yaos。"
+    "auto 由服务端安全随机起卦且不可自动重试；手动输入原样归一化。"
+    "返回 qi_gua 后用 liuyao_ask 解读；同一事项不得重新起卦。"
+)
+
+TOOL_LIUYAO_QIGUA = ToolContract(
+    name="liuyao_qigua",
+    description=TOOL_LIUYAO_QIGUA_DESCRIPTION,
+    input=LiuyaoQiguaInput,
+    output=LiuyaoQiguaOutput,
+    output_description="canonical 不可变卦象事件。",
+    annotations={"readOnlyHint": False, "idempotentHint": False},
 )

@@ -5,12 +5,15 @@
 """
 
 
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
+from counsel.contracts.bazi import BaziChart
+from counsel.contracts.common import FlowWindow
 from counsel.contracts.schema import ToolContract, unique_list
 from counsel.contracts.yongshen import SelectedYongShen
+from counsel.contracts.ziwei import ZiweiChart, ZiweiDaXianStep
 
 
 class NatalSubjectInput(BaseModel):
@@ -32,7 +35,7 @@ class NatalSubjectInput(BaseModel):
 
 
 # ── bazi_yongshen ──
-TOOL_BAZI_YONGSHEN_DESCRIPTION = "schema 合法的已归一化出生主体 → 确定性唯一用神裁决。subject 可由用户明确事实组装，也可取自用户确认后的 subject_candidates；时间模糊或多候选时先归一化并确认。返回 status、selected_yongshen、conflicts、命中规则、格局上下文与 support_items；conflicts 非空或 status 需复核时不静默改选。只要原始八字盘时用 bazi_chart；起名只消费 selected_yongshen.yong。"
+TOOL_BAZI_YONGSHEN_DESCRIPTION = "schema 合法的已归一化出生主体 → 确定性唯一用神裁决。subject 可由用户明确事实组装，也可取自用户确认后的 subject_candidates；时间模糊或多候选时先归一化并确认。返回 status、selected_yongshen、conflicts、命中规则、格局上下文与 support_items；conflicts 非空或 status 需复核时不静默改选。只要原始八字盘时用 natal_chart；起名只消费 selected_yongshen.yong。"
 
 class BaziYongshenInput(BaseModel):
     """八字用神裁决输入。"""
@@ -50,7 +53,7 @@ TOOL_BAZI_YONGSHEN = ToolContract(
 
 
 # ── natal_query ──
-TOOL_NATAL_QUERY_DESCRIPTION = "schema 合法的出生主体 + 人生问题 → 八字与紫微本命合参断语。subject 可由用户明确事实组装，也可取自用户确认后的 subject_candidates 候选；时间模糊或多候选时先归一化并确认。只要原始本命盘时改用 bazi_chart / ziwei_chart；逐年流年断语用 natal_liunian_query。因子计算由服务端内部完成，不对外返回。"
+TOOL_NATAL_QUERY_DESCRIPTION = "schema 合法的出生主体 + 人生问题 → 八字与紫微本命合参断语。subject 可由用户明确事实组装，也可取自用户确认后的 subject_candidates 候选；时间模糊或多候选时先归一化并确认。只要原始本命盘时改用 natal_chart；逐年流年断语用 natal_liunian_query。因子计算由服务端内部完成，不对外返回。"
 
 LifeTopic = Literal[
     "marriage", "family", "children", "career", "wealth", "health", "mental",
@@ -156,7 +159,7 @@ TOOL_NATAL_QUERY = ToolContract(
 
 
 # ── natal_liunian_query ──
-TOOL_LIUNIAN_QUERY_DESCRIPTION = "schema 合法出生主体 + start_year/year_count/life_topics → 八字与紫微逐年流年合参断语。subject 必须来自用户确认事实或 subject_candidates；时间模糊先归一化确认。服务端内部计算因子；失败年保留结构化 error，不中断整批。只要单个原始流盘用 bazi_liunian / ziwei_liunian；本命断语用 natal_query。"
+TOOL_LIUNIAN_QUERY_DESCRIPTION = "schema 合法出生主体 + window(life=liu_nian, start, count) + life_topics → 八字与紫微逐年流年合参断语。subject 必须来自用户确认事实或 subject_candidates；时间模糊先归一化确认。服务端内部计算因子；失败年保留结构化 error，不中断整批。流盘事实时用 natal_liupan，流月 / 流日 / 流时当前无断语层；本命断语用 natal_query。"
 
 
 class LiunianQueryInput(BaseModel):
@@ -164,15 +167,17 @@ class LiunianQueryInput(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     subject: NatalSubjectInput = Field(description="已考时归一化的出生主体。")
-    start_year: Annotated[int, Field(ge=1, description="起始流年年号；八字按公历立春年，紫微按农历年。")] = Field(
-        description="起始流年年号。",
-    )
-    year_count: Annotated[int, Field(ge=1, le=50, description="连续查询年数；1 表示单年，最多 50 年。")] = Field(
-        description="连续查询年数。",
-    )
+    window: FlowWindow = Field(description="统一流年时间窗口；scope 必须为 liu_nian。")
     life_topics: LifeTopicList = Field(
         description="人生问题域（同 natal_query）。",
     )
+
+    @model_validator(mode="after")
+    def _require_annual_scope(self) -> "LiunianQueryInput":
+        """This is the annual assertion layer; flow facts use natal_liupan."""
+        if self.window.scope != "liu_nian":
+            raise ValueError("natal_liunian_query 只支持 window.scope=liu_nian")
+        return self
 
 
 class LiunianYearError(BaseModel):
@@ -230,3 +235,126 @@ NATAL_TOOLS = (
     TOOL_NATAL_QUERY,
     TOOL_LIUNIAN_QUERY,
 )
+
+
+# ── natal_chart / natal_liupan / natal_bond ──
+
+
+class NatalSubjectsInput(BaseModel):
+    """Two canonical subjects for cross-chart facts."""
+
+    model_config = ConfigDict(extra="forbid")
+    a: NatalSubjectInput = Field(description="甲方：已归一化的出生主体。")
+    b: NatalSubjectInput = Field(description="乙方：已归一化的出生主体。")
+
+
+class NatalBondInput(BaseModel):
+    """Canonical subject wrapper for cross-person chart facts."""
+
+    model_config = ConfigDict(extra="forbid")
+    subjects: NatalSubjectsInput = Field(description="甲乙双方已归一化的出生主体。")
+
+
+class NatalChartInput(BaseModel):
+    """Canonical subject wrapper for base chart facts."""
+
+    model_config = ConfigDict(extra="forbid")
+    subject: NatalSubjectInput = Field(description="已考时归一化的出生主体。")
+
+
+class NatalChartOutput(BaseModel):
+    """Canonical cross-system natal chart facts; no judgment payload."""
+
+    model_config = ConfigDict(extra="forbid")
+    subject: NatalSubjectInput = Field(description="已归一化的出生主体。")
+    bazi: BaziChart = Field(description="八字完整盘面事实。")
+    ziwei: ZiweiChart = Field(description="紫微完整盘面事实。")
+    ziwei_daxian: list[ZiweiDaXianStep] | None = Field(
+        default=None,
+        description="紫微大限序列事实。",
+    )
+    natal_chart_digest: Annotated[
+        str,
+        Field(pattern=r"^[a-f0-9]{64}$", description="本命盘完整事实摘要。"),
+    ] = Field(description="本命盘完整事实摘要。")
+
+
+class NatalLiupanInput(BaseModel):
+    """Unified flow-chart selector for year/month/day/hour scopes."""
+
+    model_config = ConfigDict(extra="forbid")
+    subject: NatalSubjectInput = Field(description="已归一化的出生主体。")
+    window: FlowWindow = Field(description="流盘层级与时间范围。")
+
+
+class NatalFlowPeriod(BaseModel):
+    """One paired Bazi/Ziwei flow period; each side retains its own boundaries."""
+
+    model_config = ConfigDict(extra="forbid")
+    index: Annotated[int, Field(ge=0)] = Field(description="从 0 开始的序列序号。")
+    bazi: dict[str, Any] = Field(description="八字流盘领域事实。")
+    ziwei: dict[str, Any] = Field(description="紫微流盘领域事实。")
+
+
+class NatalLiupanOutput(BaseModel):
+    """Cross-system flow-chart facts; assertions intentionally excluded."""
+
+    model_config = ConfigDict(extra="forbid")
+    scope: Literal["liu_nian", "liu_yue", "liu_ri", "liu_shi"] = Field(description="流盘层级。")
+    count: Annotated[int, Field(ge=1, le=50)] = Field(description="连续序列数量。")
+    resolved_standard_time: str = Field(description="后端解析出的起点标准时间。")
+    periods: list[NatalFlowPeriod] = Field(description="逐期八字 / 紫微成对盘面事实。")
+
+
+class NatalBondOutput(BaseModel):
+    """Cross-person chart facts; relationship assertions are intentionally excluded."""
+
+    model_config = ConfigDict(extra="forbid")
+    bazi: dict[str, Any] = Field(description="八字合盘领域事实。")
+    ziwei: dict[str, Any] = Field(description="紫微合盘领域事实。")
+
+
+TOOL_NATAL_CHART_DESCRIPTION = (
+    "schema 合法的已归一化出生主体 → 八字与紫微完整本命盘事实。"
+    "subject 来自用户明确事实或 subject_candidates 候选；多候选须先确认。"
+    "本方法只返回确定性盘面事实，不做断语。本命断语用 natal_query。"
+)
+
+TOOL_NATAL_LIUPAN_DESCRIPTION = (
+    "schema 合法的已归一化出生主体 + 统一 flow window → 八字与紫微流盘事实。"
+    "scope=liu_nian/liu_yue/liu_ri/liu_shi；本方法只返回确定性盘面事实，不做断语。"
+    "当前仅有流年断语层，逐年断语用 natal_liunian_query。流日与流时必须提供查询地经度。"
+)
+
+TOOL_NATAL_BOND_DESCRIPTION = (
+    "两个已归一化出生主体 → 八字与紫微交叉盘面事实。"
+    "双方 subject 都必须来自用户确认事实或 subject_candidates；多候选须分别确认。"
+    "本方法只返回合盘领域事实，不做关系断语。"
+)
+
+
+TOOL_NATAL_CHART = ToolContract(
+    name="natal_chart",
+    description=TOOL_NATAL_CHART_DESCRIPTION,
+    input=NatalChartInput,
+    output=NatalChartOutput,
+    output_description="八字与紫微本命盘事实。",
+)
+
+TOOL_NATAL_LIUPAN = ToolContract(
+    name="natal_liupan",
+    description=TOOL_NATAL_LIUPAN_DESCRIPTION,
+    input=NatalLiupanInput,
+    output=NatalLiupanOutput,
+    output_description="八字与紫微流盘事实。",
+)
+
+TOOL_NATAL_BOND = ToolContract(
+    name="natal_bond",
+    description=TOOL_NATAL_BOND_DESCRIPTION,
+    input=NatalBondInput,
+    output=NatalBondOutput,
+    output_description="八字与紫微合盘事实。",
+)
+
+NATAL_FACT_TOOLS = (TOOL_NATAL_CHART, TOOL_NATAL_LIUPAN, TOOL_NATAL_BOND)

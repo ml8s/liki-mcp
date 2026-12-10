@@ -18,6 +18,13 @@ _CONTRACTS = {contract.name: contract for contract in COUNSEL_TOOLS}
 def _add_input_helper_tools(server: MCPServer, policy: SurfacePolicy) -> None:
     """Register only the subject-building facts needed by counsel callers."""
     from counsel.mingligo_client import call
+    from counsel.natal.tools.subject_candidates import subject_candidates
+
+    implementations = {
+        "time_now": lambda **arguments: call("time_now", arguments)["data"],
+        "city_info": lambda **arguments: call("city_info", arguments)["data"],
+        "subject_candidates": subject_candidates,
+    }
 
     for contract in (
         _CONTRACTS["time_now"],
@@ -29,7 +36,7 @@ def _add_input_helper_tools(server: MCPServer, policy: SurfacePolicy) -> None:
         _add_contract_tool(
             server,
             contract,
-            lambda name=contract.name, **arguments: call(name, arguments)["data"],
+            implementations[contract.name],
         )
 
 
@@ -43,6 +50,9 @@ def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
         "bazi_yongshen",
         "natal_query",
         "natal_liunian_query",
+        "natal_chart",
+        "natal_liupan",
+        "natal_bond",
     ):
         if name not in policy.allowed_tools:
             continue
@@ -56,12 +66,29 @@ def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
                     subject=arguments["subject"],
                     life_topics=arguments["life_topics"],
                 )
-            return counsel.natal_liunian_query(
-                subject=arguments["subject"],
-                start_year=arguments["start_year"],
-                year_count=arguments["year_count"],
-                life_topics=arguments["life_topics"],
-            )
+            if _name == "natal_liunian_query":
+                from counsel.contracts.common import FlowWindow
+
+                window = FlowWindow.model_validate(arguments["window"])
+                return counsel.natal_liunian_query(
+                    subject=arguments["subject"],
+                    start_year=int(window.start.date[:4]),
+                    year_count=window.count,
+                    life_topics=arguments["life_topics"],
+                )
+
+            from counsel.contracts.common import FlowWindow
+            from counsel.contracts.natal import NatalSubjectsInput
+            from counsel.natal.tools.chart_facts import natal_bond, natal_chart, natal_liupan
+
+            if _name == "natal_chart":
+                return natal_chart(subject=arguments["subject"])
+            if _name == "natal_liupan":
+                return natal_liupan(
+                    subject=arguments["subject"],
+                    window=FlowWindow.model_validate(arguments["window"]),
+                )
+            return natal_bond(subjects=NatalSubjectsInput.model_validate(arguments["subjects"]))
 
         _add_contract_tool(server, contract, invoke_natal)
 
@@ -91,21 +118,41 @@ def create_counsel_root_mcp(policy: SurfacePolicy = FREE_POLICY) -> MCPServer:
     _add_naming_tools(server, policy)
     _add_divination_tools(server, "liuyao", policy)
     _add_divination_tools(server, "qimen", policy)
+    _add_fact_tools(server, policy)
     return server
 
 
 def _add_divination_tools(server: MCPServer, domain: str, policy: SurfacePolicy) -> None:
     """Register the one-shot ask capability for a divination technique."""
     name = f"{domain}_ask"
+    if domain == "liuyao" and "liuyao_qigua" in policy.allowed_tools:
+        from counsel.divination.tools.liuyao_qigua import qigua
+
+        _add_contract_tool(server, _CONTRACTS["liuyao_qigua"], qigua)
+
     if name not in policy.allowed_tools:
         return
 
     if domain == "liuyao":
         from counsel.divination.tools.liuyao_ask import ask
-    else:
-        from counsel.divination.tools.qimen_ask import ask
 
-    _add_contract_tool(server, _CONTRACTS[name], ask)
+        def invoke_liuyao(**arguments):
+            return ask(**arguments)
+    else:
+        from counsel.contracts.common import EventContext
+        from counsel.divination.tools.qimen_ask import ask
+        from counsel.time_resolution import resolve_standard_time
+
+        def invoke_qimen(**arguments):
+            context = EventContext.model_validate(arguments["context"])
+            arguments["standard_time"] = resolve_standard_time(context.start)
+            arguments["longitude"] = context.longitude
+            arguments.pop("context", None)
+            return ask(**arguments)
+
+        invoke_liuyao = invoke_qimen
+
+    _add_contract_tool(server, _CONTRACTS[name], invoke_liuyao)
 
 
 def _naming_check(**arguments):
@@ -152,6 +199,20 @@ def _add_naming_tools(server: MCPServer, policy: SurfacePolicy) -> None:
         "naming_character": _char,
         "naming_compose": _compose,
         "naming_check": _naming_check,
+    }
+    for name, implementation in implementations.items():
+        if name not in policy.allowed_tools:
+            continue
+        _add_contract_tool(server, _CONTRACTS[name], implementation)
+
+
+def _add_fact_tools(server: MCPServer, policy: SurfacePolicy) -> None:
+    """Register calendar and Feng Shui fact transactions."""
+    from counsel.domain_facts import fengshui_ask, huangli_ask
+
+    implementations = {
+        "huangli_ask": huangli_ask,
+        "fengshui_ask": fengshui_ask,
     }
     for name, implementation in implementations.items():
         if name not in policy.allowed_tools:

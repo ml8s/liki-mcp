@@ -30,8 +30,7 @@ LEGACY_INPUT_FIELDS = {
     "start_time": "standard_time",
     "casting": "qi_gua.qi_gua_ji_lu",
     "casting_context": "qi_gua.qi_gua_qing_jing",
-    "event": "qi_gua",
-    "coin_convention": "qi_gua_ji_lu.tong_qian_yue_ding",
+        "coin_convention": "qi_gua_ji_lu.tong_qian_yue_ding",
     "rounds": "qi_gua_ji_lu.tong_qian_ji_lu",
 }
 
@@ -83,7 +82,7 @@ def test_published_input_schemas_have_no_legacy_fields(name):
         if not isinstance(value, dict):
             return
         for key, child in value.items():
-            if key in LEGACY_INPUT_FIELDS:
+            if key in LEGACY_INPUT_FIELDS and not (name == "huangli_ask" and key == "event"):
                 canonical = LEGACY_INPUT_FIELDS[key]
                 violations.append(f"{path}.{key}: use {canonical}")
             walk(f"{path}.{key}", child)
@@ -156,7 +155,12 @@ def test_unique_items_is_projected_and_enforced():
         CONTRACTS["qimen_ask"].input.model_validate(
             {
                 "question": "该往哪里推进？",
-                "longitude": 121.47,
+                "context": {
+                    "start": {
+                        "date": "2026-10-01", "time": "10:00", "timezone": "Asia/Shanghai"
+                    },
+                    "longitude": 121.47,
+                },
                 "focus": {"kind": "yong_shen", "yong_shen": ["生门", "生门"]},
             }
         )
@@ -198,15 +202,25 @@ def test_yongshen_contracts_publish_the_typed_core():
 
 def test_event_tools_are_not_marked_idempotent():
     expected = {contract.name: contract.annotations for contract in COUNSEL_TOOLS}
+    assert expected["liuyao_qigua"] == {
+        "readOnlyHint": False,
+        "idempotentHint": False,
+    }
     assert expected["qimen_ask"] == {
         "readOnlyHint": True,
         "idempotentHint": True,
     }
-    for annotations in expected.values():
+    assert expected["liuyao_ask"] == {
+        "readOnlyHint": True,
+        "idempotentHint": True,
+    }
+    for name, annotations in expected.items():
+        if name == "liuyao_qigua":
+            continue
         assert annotations == {
             "readOnlyHint": True,
             "idempotentHint": True,
-        }
+        }, name
 
 
 def test_yongshen_candidate_state_is_valid_and_empty_is_rejected():
@@ -317,7 +331,7 @@ def test_natal_tools_have_closed_args():
     required = {
         "bazi_yongshen": ["subject"],
         "natal_query": ["subject", "life_topics"],
-        "natal_liunian_query": ["subject", "start_year", "year_count", "life_topics"],
+        "natal_liunian_query": ["subject", "window", "life_topics"],
     }
     assert set(NATAL_FUNCTIONS) == set(required)
     for name, schema in NATAL_FUNCTIONS.items():

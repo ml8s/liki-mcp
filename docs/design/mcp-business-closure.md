@@ -1,0 +1,53 @@
+# Counsel MCP business closure
+
+## Goal
+
+The public MCP surface is a business surface, not a MingliGo passthrough. It
+must expose the smallest set of closed transactions while keeping domain facts
+and judgment layers explicit.
+
+## Method families
+
+| Family | Methods | Semantics |
+| --- | --- | --- |
+| Input helpers | `time_now`, `city_info`, `subject_candidates` | Normalize current time, place, and birth subject. `subject_candidates` is MingliGo-aligned by name and contract. |
+| Natal facts | `natal_chart`, `natal_liupan`, `natal_bond` | Deterministic chart facts only; no assertions. |
+| Natal judgment | `bazi_yongshen`, `natal_query`, `natal_liunian_query` | Deterministic useful-god and sourced assertion layers. |
+| Naming | `naming_surname`, `naming_pick`, `naming_character`, `naming_compose`, `naming_check` | Ordered naming workflow with user confirmation gates. |
+| Divination | `liuyao_qigua`, `liuyao_ask`, `qimen_ask` | Event creation and bounded readings. |
+| Calendar / Feng Shui | `huangli_ask`, `fengshui_ask` | Business-facing fact transactions. |
+
+## Fact / assertion boundary
+
+`natal_chart`, `natal_liupan`, and `natal_bond` return canonical domain facts.
+They must not return `assertions`, rule IDs, classic citations, or judgment
+counts. Currently the natal assertion layers are only:
+
+- `natal_query`: natal Bazi + Ziwei assertions.
+- `natal_liunian_query`: annual assertions.
+
+`natal_liupan` returns paired `periods`; each Bazi/Ziwei period retains its own
+boundary facts. Flow month/day/hour and relationship compatibility must not
+pretend to have a query layer until sourced rule tables exist. They return facts
+and Skill must label the boundary.
+
+## Unified inputs
+
+- `Subject` is the canonical resolved birth subject from `subject_candidates`. Counsel proxies the same MingliGo method name; it does not expose a competing resolver.
+- `CivilDateTime` is unresolved civil input. The backend owns standard-time
+  resolution.
+- `FlowWindow` / `DateWindow` are bounded civil windows.
+- `EventContext` is the casting / charting time and place.
+- Query longitude is separate from birth longitude.
+
+## Internal dependencies
+
+Counsel may call MingliGo atomic or aggregate methods internally. MingliGo
+atomic methods are not exposed as public MCP tools. Feng Shui, almanac, bond,
+base chart, and flow chart methods are business transactions above those facts.
+
+## Current scope
+
+`liuyao_qigua` supports `auto`, `coins`, and `yaos`. Existing-hexagram input by
+name plus moving lines is not accepted until MingliGo owns that domain mapping.
+Auto casting is non-idempotent and must not be retried.

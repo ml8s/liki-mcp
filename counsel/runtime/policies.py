@@ -18,13 +18,19 @@ FREE_TOOL_NAMES = frozenset({
     "bazi_yongshen",
     "natal_query",
     "natal_liunian_query",
+    "natal_chart",
+    "natal_liupan",
+    "natal_bond",
     "naming_surname",
     "naming_pick",
     "naming_character",
     "naming_compose",
     "naming_check",
+    "liuyao_qigua",
     "liuyao_ask",
     "qimen_ask",
+    "huangli_ask",
+    "fengshui_ask",
 })
 
 PRO_TOOL_NAMES = FREE_TOOL_NAMES

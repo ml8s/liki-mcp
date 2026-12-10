@@ -1,0 +1,95 @@
+{
+  "schema_version": "mcp-provenance.v1",
+  "source_kinds": ["user", "confirmed_candidate", "tool_output", "schema_default", "policy", "server_generated"],
+  "tools": {
+    "time_now": {
+      "timezone": {"source": "user_or_confirmed_candidate", "tool": "city_info"}
+    },
+    "city_info": {
+      "city": {"source": "user"},
+      "locale": {"source": "user"}
+    },
+    "subject_candidates": {
+      "calendar_kind": {"source": "user"},
+      "recorded_date": {"source": "user"},
+      "recorded_lunar": {"source": "user"},
+      "record_timezone": {"source": "user_or_confirmed_candidate"},
+      "longitude": {"source": "user_or_confirmed_candidate", "tool": "city_info"},
+      "subject_gender": {"source": "user"}
+    },
+    "bazi_yongshen": {
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"}
+    },
+    "natal_chart": {
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"}
+    },
+    "natal_liupan": {
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"},
+      "window.scope": {"source": "user_intent"},
+      "window.start": {"source": "user_or_tool", "tool": "time_now"},
+      "window.count": {"source": "user"},
+      "window.longitude": {"source": "user_or_confirmed_candidate", "tool": "city_info"}
+    },
+    "natal_query": {
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"},
+      "life_topics": {"source": "user_intent"}
+    },
+    "natal_liunian_query": {
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"},
+      "window.start": {"source": "user_or_tool", "tool": "time_now"},
+      "window.count": {"source": "user"},
+      "life_topics": {"source": "user_intent"}
+    },
+    "natal_bond": {
+      "subjects.a": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"},
+      "subjects.b": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"}
+    },
+    "naming_surname": {
+      "source_surname": {"source": "user"},
+      "max_candidates": {"source": "schema_default_or_user"}
+    },
+    "naming_pick": {
+      "selected_yongshen": {"source": "tool_output", "tool": "bazi_yongshen"},
+      "roles": {"source": "user_or_schema_default"}
+    },
+    "naming_character": {
+      "char": {"source": "user_or_tool", "tool": "naming_pick"}
+    },
+    "naming_compose": {
+      "chars": {"source": "tool_output", "tool": "naming_pick"}
+    },
+    "naming_check": {
+      "given_names": {"source": "tool_output", "tool": "naming_compose", "or": "user"},
+      "selected_yongshen": {"source": "tool_output", "tool": "bazi_yongshen"},
+      "constraints": {"source": "user"}
+    },
+    "liuyao_qigua": {
+      "origin": {"source": "user_or_server_generated"},
+      "context.start": {"source": "user_or_tool", "tool": "time_now"},
+      "context.longitude": {"source": "user_or_confirmed_candidate", "tool": "city_info"},
+      "focus": {"source": "user_intent"}
+    },
+    "liuyao_ask": {
+      "event": {"source": "tool_output", "tool": "liuyao_qigua", "or": "persisted_canonical_event"}
+    },
+    "qimen_ask": {
+      "question": {"source": "user"},
+      "method": {"source": "user_or_schema_default"},
+      "focus": {"source": "user_intent"},
+      "context.start": {"source": "user_or_tool", "tool": "time_now"},
+      "context.longitude": {"source": "user_or_confirmed_candidate", "tool": "city_info"},
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "optional": true}
+    },
+    "huangli_ask": {
+      "event": {"source": "user"},
+      "window.start": {"source": "user_or_tool", "tool": "time_now"},
+      "window.count": {"source": "user"}
+    },
+    "fengshui_ask": {
+      "mode": {"source": "user_or_schema_default"},
+      "subject": {"source": "tool_output", "tool": "subject_candidates"},
+      "property": {"source": "user"},
+      "context.start": {"source": "user_or_tool", "tool": "time_now"}
+    }
+  }
+}

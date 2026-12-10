@@ -33,8 +33,8 @@ called `liki-mcp`.
 
 ## Overview
 
-`counsel-mcp` exposes judgment, naming, divination, and useful-god tools through
-a governed MCP contract. It never invents charts from prompts: deterministic
+`counsel-mcp` exposes chart facts, sourced judgments, naming, divination,
+almanac and Feng Shui facts through a governed MCP contract. It never invents charts from prompts: deterministic
 facts come from the MingliGo domain API, and Counsel turns those facts into
 structured, evidence-backed answers.
 

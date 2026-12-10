@@ -62,6 +62,13 @@ def _project_root_field(chart: dict, name: str, spec: dict):
     if spec.get("projection"):
         found, source = _read_path(chart, spec["path"])
         if not found:
+            if not spec.get("required", True):
+                if spec["kind"] in {"object_array", "value_array"}:
+                    return []
+                if spec["kind"] in {"scalar", "boolean"} and spec.get("nullable"):
+                    return None
+                if spec["kind"] == "object":
+                    return {}
             raise ValueError(f"qimen chart lacks source field: {spec['path']}")
         return _project_stable_factors(source, chart, spec)
     found, source = _read_path(chart, spec["path"])

@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from counsel.contracts.common import EventContext
 from counsel.contracts.divination.common import (
     DivinationFollowupPolicy,
 )
@@ -165,14 +166,11 @@ class QimenAskInput(BaseModel):
     question: str = Field(
         description="本次要判断的一个具体目标",
     )
-    standard_time: Annotated[str, Field(json_schema_extra={"format": "date-time"})] = Field(
-        description="起局地标准时间 RFC3339（无 DST）；来自用户明确事实或既有工具结果，节气换局按此时刻判定。",
+    context: EventContext = Field(
+        description="统一事件上下文：civil start + 查询地经度。",
     )
     method: QimenMethod = Field(
         description="奇门方法事实；用户未指定高级方法时按 schema 描述选择常规组合，不臆造高级参数。",
-    )
-    longitude: Annotated[float, Field(ge=-180, le=180)] = Field(
-        description="起局地经度（-180..180）；必须显式传入，城市需先转换为经度。",
     )
     focus: QimenFocus | None = Field(
         default=None,

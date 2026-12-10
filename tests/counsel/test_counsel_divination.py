@@ -6,7 +6,7 @@ from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from counsel.divination.tools.divination_rpc import mingligo_data  # noqa: E402
 
 LIUYAO_ARGS = {
-    "qi_gua": {
+    "event": {
         "qi_gua_ji_lu": {
             "fang_shi": "yaos", "yao_xu": "bottom_up",
             "yao_zhi": [7, 8, 7, 8, 7, 8], "dong_yao": [],
@@ -30,8 +30,12 @@ LIUYAO_COINS_ROUNDS = [
 
 QIMEN_ARGS = {
     "question": "测试谈判时机",
-    "longitude": 116.4,
-    "standard_time": "2026-10-01T10:00:00+08:00",
+    "context": {
+        "start": {
+            "date": "2026-10-01", "time": "10:00", "timezone": "Asia/Shanghai"
+        },
+        "longitude": 116.4,
+    },
     "method": {"scope": "hour", "school": "zhuanpan", "dingju_method": "chaibu"},
     "focus": {"kind": "matter", "matter": "career"},
 }
@@ -70,7 +74,7 @@ def test_liuyao_ask_uses_canonical_mingligo_coins_view():
         },
     })["qi_gua"]
     got = asyncio.run(
-        srv.call_tool("liuyao_ask", {"qi_gua": qigua})
+        srv.call_tool("liuyao_ask", {"event": qigua})
     ).structured_content
 
     assert qigua["qi_gua_ji_lu"]["fang_shi"] == "coins"

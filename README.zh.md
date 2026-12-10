@@ -23,8 +23,7 @@ Web / Agent / MCP client
       → mingligo-api /mingligo/api/*
 ```
 
-`counsel-mcp` 负责断语、起名、用神、六爻和奇门问事能力。确定性排盘事实由
-`mingligo-api` 提供，不在提示词中生成。
+`counsel-mcp` 负责本命/流盘/合盘事实、本命与流年断语、起名、六爻、奇门、黄历择日与风水事实能力。确定性领域事实由 `mingligo-api` 提供，不在提示词中生成。
 
 ## 本地运行
 

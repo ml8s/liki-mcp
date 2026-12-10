@@ -32,8 +32,10 @@ class BaziDaYunRootRef(BaseModel):
         default=None,
         description="相关柱；部分通根来源不绑定柱位。",
     )
-    stem: Gan = Field(description="通根天干。")
-    branch: Zhi = Field(description="通根地支。")
+    stem: Gan | None = Field(default=None, description="兼容字段：通根天干。")
+    branch: Zhi | None = Field(default=None, description="兼容字段：通根地支。")
+    gan: Gan | None = Field(default=None, description="通根天干。")
+    zhi: Zhi | None = Field(default=None, description="通根地支。")
 
 
 class BaziDaYunStep(BaseModel):

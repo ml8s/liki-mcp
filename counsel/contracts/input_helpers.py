@@ -48,6 +48,12 @@ class LongitudeRange(BaseModel):
     east: Annotated[float, Field(ge=-180, le=180)]
 
 
+class SubjectCandidateReason(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    reason_kind: str = Field(description="候选原因类型。")
+    explanation: str = Field(description="候选原因说明。")
+
+
 class SubjectCandidatesInput(BaseModel):
     """MingliGo 的 subject_candidates 输入契约投影。"""
 
@@ -55,7 +61,7 @@ class SubjectCandidatesInput(BaseModel):
     calendar_kind: Literal["solar", "lunar"]
     recorded_date: str | None = Field(default=None, description="公历日期 YYYY-MM-DD。")
     recorded_lunar: LunarDate | None = None
-    record_timezone: str | None = None
+    record_timezone: str = Field(min_length=1, description="记录时间所在 IANA 时区。")
     longitude: Annotated[float, Field(ge=-180, le=180)]
     subject_gender: Literal["male", "female"]
     longitude_range: LongitudeRange | None = None
@@ -87,9 +93,9 @@ class CityInfoOutput(BaseModel):
 
 
 class SubjectCandidate(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
     subject: dict[str, Any]
-    reasons: list[str]
+    reasons: list[SubjectCandidateReason]
 
 
 class SubjectCandidatesOutput(BaseModel):

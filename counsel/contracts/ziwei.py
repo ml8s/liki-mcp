@@ -61,10 +61,32 @@ class ZiweiKongGongJieXing(BaseModel):
     jie_gong: Palace = Field(description="借星来源宫。")
 
 
+class ZiweiEvidenceDetail(BaseModel):
+    """Classic / compatibility provenance attached to a Ziwei chart fact."""
+
+    model_config = ConfigDict(extra="forbid")
+    basis_kind: str = Field(description="依据类型。")
+    basis_source: str = Field(description="依据来源。")
+    basis_chapter: str | None = Field(default=None, description="依据章节。")
+    basis_quote: str = Field(description="依据原文。")
+    review_status: Literal["verified", "disclosed", "review"] = Field(
+        description="依据复核状态。",
+    )
+
+
+class ZiweiEvidence(BaseModel):
+    """One chart provenance item."""
+
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(description="稳定 evidence ID。")
+    evidence: ZiweiEvidenceDetail = Field(description="依据内容。")
+
+
 class ZiweiGeJu(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: Annotated[str, Field(min_length=1)] = Field(description="格局名。")
     description: str | None = Field(default=None, description="结构说明。")
+    evidence: ZiweiEvidenceDetail | None = Field(default=None, description="格局依据。")
 
 
 class ZiweiSanFangSiZheng(BaseModel):
@@ -173,6 +195,7 @@ class ZiweiChart(BaseModel):
         description="大限时间轴。",
     )
     ming_zhu_shen_zhu: ZiweiMingZhuShenZhu = Field(description="命主身主定星。")
+    evidence: list[ZiweiEvidence] = Field(default_factory=list, description="图表依据。")
 
 
 __all__ = [
@@ -181,6 +204,8 @@ __all__ = [
     "SiHua",
     "StarLei",
     "ZiweiChart",
+    "ZiweiEvidence",
+    "ZiweiEvidenceDetail",
     "ZiweiGong",
     "ZiweiXiaoxianItem",
     "ZiweiXiaoxianNianJie",

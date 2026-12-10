@@ -31,8 +31,10 @@ _UNSET = object()
 def _metric_domain(tool: str) -> str:
     if tool.startswith(("bazi_", "ziwei_", "liuyao_", "qimen_", "naming_")):
         return tool.split("_", 1)[0]
-    if tool in {"natal_query", "natal_liunian_query"}:
+    if tool.startswith("natal_"):
         return "natal"
+    if tool in {"huangli_ask", "fengshui_ask"}:
+        return tool.rsplit("_", 1)[0]
     return "aggregate"
 
 
@@ -71,10 +73,10 @@ def tool_argument_model(contract: Any) -> type[RawToolArguments]:
     The carrier only transports values; :func:`validate_arguments` runs the real
     validation through the contract model.
     """
-    fields = {
-        name: (Any, ... if info.is_required() else _UNSET)
-        for name, info in _input_model_fields(contract).items()
-    }
+    fields = {}
+    for name, info in _input_model_fields(contract).items():
+        required = info.is_required() if hasattr(info, "is_required") else False
+        fields[name] = (Any, ... if required else _UNSET)
     return create_model(
         f"{contract.name}_Arguments",
         __base__=RawToolArguments,
@@ -107,8 +109,11 @@ def _input_model_fields(contract: Any) -> dict[str, Any]:
         fields: dict[str, Any] = {}
         for member in annotation.__args__:
             if isinstance(member, type) and issubclass(member, BaseModel):
-                for name, info in member.model_fields.items():
-                    fields.setdefault(name, info)
+                for name, _info in member.model_fields.items():
+                    # A top-level union's branch fields are not independently
+                    # required. The contract model validates discriminator and
+                    # branch requirements after the SDK carrier accepts the call.
+                    fields.setdefault(name, _UNSET)
         return fields
     return {}
 
