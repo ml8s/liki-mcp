@@ -20,7 +20,7 @@ TOOL_WIRE_BUDGETS = {
     "naming_compose": 2_000,
     "naming_check": 12_500,
     "liuyao_qigua": 7_500,
-    "liuyao_ask": 9_000,
+    "liuyao_ask": 15_000,
     "qimen_ask": 23_000,
     "huangli_ask": 6_000,
     "fengshui_ask": 14_000,

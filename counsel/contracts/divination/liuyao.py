@@ -247,6 +247,18 @@ class LiuyaoPattern(BaseModel):
     basis: LiuyaoEvidenceBasis | None = None
 
 
+class LiuyaoHexagramNameFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    gua_name: str
+
+
+class LiuyaoHexagramTextFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    gua_ming: str
+    gua_ci: str
+    yao_ci: list[str]
+
+
 class LiuyaoSanHeCandidate(BaseModel):
     """三合结构候选（非吉凶结论）。"""
 
@@ -520,7 +532,21 @@ LiuyaoReferenceOnlyFact = (
 )
 
 
-LiuyaoEvidenceFact = dict[str, object]
+LiuyaoEvidenceFact = (
+    LiuyaoFuShenItem
+    | LiuyaoYongshenState
+    | LiuyaoForceChain
+    | LiuyaoMovingRelation
+    | LiuyaoMovingTransformation
+    | LiuyaoPattern
+    | LiuyaoSanHeCandidate
+    | LiuyaoBranchRelationFact
+    | LiuyaoDayClashFact
+    | LiuyaoHiddenLine
+    | LiuyaoHexagramNameFact
+    | LiuyaoHexagramTextFact
+    | LiuyaoLiuShouFact
+)
 
 
 class LiuyaoEvidenceReference(BaseModel):
@@ -667,11 +693,10 @@ class LiuyaoReadingEvidence(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: Annotated[str, Field(min_length=1, description="稳定 evidence ID。")]
     source_kind: Literal[
-        "yongshen_context", "chart", "analysis", "pattern",
-        "moving_relation", "timing", "condition",
+        "chart", "analysis",
     ] = Field(description="证据来源类别。")
-    layer: Literal["primary", "secondary", "reference", "conflict"] = Field(description="证据层级。")
-    fact: dict[str, object] = Field(description="自包含事实内容。")
+    layer: Literal["primary", "secondary", "reference"] = Field(description="证据层级。")
+    fact: LiuyaoEvidenceFact = Field(description="自包含事实内容。")
 
 
 class LiuyaoInterpretation(BaseModel):
