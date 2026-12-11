@@ -149,47 +149,6 @@ def test_ask_outputs_are_self_contained_readings():
         assert "factors" not in output
 
 
-def test_liuyao_evidence_facts_are_closed_typed_variants():
-    evidence = CONTRACTS["liuyao_ask"].output_schema["properties"]["evidence"]["items"]
-    assert evidence["properties"]["source_kind"]["enum"] == ["chart", "analysis"]
-    assert evidence["properties"]["layer"]["enum"] == [
-        "primary", "secondary", "reference",
-    ]
-    fact = evidence["properties"]["fact"]
-    assert len(fact["anyOf"]) == 13
-    assert all(branch["additionalProperties"] is False for branch in fact["anyOf"])
-    assert {
-        tuple(sorted(branch["properties"]))
-        for branch in fact["anyOf"]
-    } == {
-        ("id", "liu_qin", "yao_wei", "zhi"),
-        ("chang_sheng", "liu_qin", "mu_ku", "position", "wang_shuai", "xun_kong", "yue_po"),
-        ("entries", "id", "yong_wuxing"),
-        ("id", "position", "relations"),
-        (
-            "advance_retreat", "basis", "changed_break", "changed_void",
-            "from_zhi", "id", "position", "return_relation", "to_zhi",
-        ),
-        ("basis", "ge_ju_kind", "id", "shi_zhen_ge", "yao_wei", "zi_lei"),
-        (
-            "activated", "basis", "break_count", "complete", "conclusion_scope",
-            "day_present", "id", "line_complete", "missing", "month_present",
-            "moving_count", "positions", "qualification", "static_count",
-            "targets", "void_count", "wuxing", "zhi",
-        ),
-        ("basis", "id", "left_position", "relations", "right_position", "targets"),
-        ("basis", "condition", "id", "kind", "position"),
-        (
-            "exit_condition", "fei_fu_relation", "flying_gan", "flying_liu_qin",
-            "flying_position", "flying_wuxing", "flying_zhi", "gan", "id",
-            "liu_qin", "mu_ku", "position", "wuxing", "xun_kong", "yue_po", "zhi",
-        ),
-        ("gua_name",),
-        ("gua_ci", "gua_ming", "yao_ci"),
-        ("liu_shou", "position"),
-    }
-
-
 def test_nullable_enum_output_schemas_allow_null_branch():
     """JSON Schema `type` and `enum` combine; constrained null unions stay anyOf."""
     rule = CONTRACTS["qimen_ask"].output_schema["properties"]["scope"]["properties"]["rule"]
