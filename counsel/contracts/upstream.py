@@ -121,11 +121,31 @@ def fengshui_view() -> ProjectedJSONSchemaContract:
     )
 
 
+def _definition_ref(definition: str, description: str | None = None) -> dict[str, Any]:
+    reference = {"$ref": f"#/$defs/{definition}"}
+    if description is not None:
+        reference["description"] = description
+    return reference
+
+
+
 @lru_cache(maxsize=1)
 def _natal_chart_schema() -> dict[str, Any]:
     subject = copy.deepcopy(component_schema("BaziChartInput"))["properties"]["subject"]
     ziwei = component_schema("ZiweiChartOutput")
     daxian = copy.deepcopy(ziwei["properties"]["da_xian"])
+    bazi = component_schema("BaziChartOutput")
+    pillars = copy.deepcopy(bazi["properties"]["pillars"])
+    pillar_source = copy.deepcopy(pillars["properties"]["nian"])
+    pillar_descriptions = {
+        key: value.get("description")
+        for key, value in pillars["properties"].items()
+    }
+    pillars["properties"] = {
+        key: _definition_ref("BaziPillar", pillar_descriptions[key])
+        for key in ("nian", "yue", "ri", "shi")
+    }
+    bazi["properties"]["pillars"] = pillars
     return {
         "type": "object",
         "additionalProperties": False,
@@ -151,7 +171,8 @@ def _natal_chart_schema() -> dict[str, Any]:
             },
         },
         "$defs": {
-            "BaziChartOutput": component_schema("BaziChartOutput"),
+            "BaziPillar": pillar_source,
+            "BaziChartOutput": bazi,
             "ZiweiChartOutput": ziwei,
         },
     }
@@ -166,8 +187,44 @@ def natal_chart_view() -> ProjectedJSONSchemaContract:
     )
 
 
+def natal_bond_view() -> ProjectedJSONSchemaContract:
+    return ProjectedJSONSchemaContract(
+        _natal_bond_schema,
+        NATAL_BOND_PROFILE,
+        schema_name="Counsel.natal_bond",
+        description="跨人合盘产品事实；内部推导依据不发布。",
+    )
+
+
 @lru_cache(maxsize=1)
 def _natal_bond_schema() -> dict[str, Any]:
+    ziwei = component_schema("ZiweiBondOutput")
+    palace_source = copy.deepcopy(ziwei["properties"]["cai_bo_gong"])
+    palace_side = copy.deepcopy(palace_source["properties"]["a"])
+    palace_descriptions = {
+        key: value.get("description")
+        for key, value in copy.deepcopy(ziwei["properties"]).items()
+    }
+    palace_source["properties"] = {
+        key: _definition_ref(
+            "ZiweiBondPalaceSide",
+            value.get("description"),
+        )
+        for key, value in palace_source["properties"].items()
+        if key in {"a", "b"}
+    } | {
+        key: copy.deepcopy(value)
+        for key, value in palace_source["properties"].items()
+        if key not in {"a", "b"}
+    }
+    ziwei["properties"] = {
+        key: (
+            value
+            if key == "jiao_hu_si_hua"
+            else _definition_ref("ZiweiBondPalace", palace_descriptions[key])
+        )
+        for key, value in ziwei["properties"].items()
+    }
     return {
         "type": "object",
         "additionalProperties": False,
@@ -185,18 +242,11 @@ def _natal_bond_schema() -> dict[str, Any]:
         },
         "$defs": {
             "BaziBondOutput": component_schema("BaziBondOutput"),
-            "ZiweiBondOutput": component_schema("ZiweiBondOutput"),
+            "ZiweiBondOutput": ziwei,
+            "ZiweiBondPalace": palace_source,
+            "ZiweiBondPalaceSide": palace_side,
         },
     }
-
-
-def natal_bond_view() -> ProjectedJSONSchemaContract:
-    return ProjectedJSONSchemaContract(
-        _natal_bond_schema,
-        NATAL_BOND_PROFILE,
-        schema_name="Counsel.natal_bond",
-        description="跨人合盘产品事实；内部推导依据不发布。",
-    )
 
 
 @lru_cache(maxsize=1)

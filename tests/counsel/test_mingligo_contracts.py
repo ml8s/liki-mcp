@@ -239,6 +239,45 @@ def test_natal_bond_and_flow_outputs_have_no_domain_dicts():
         assert period["properties"]["ziwei"]["$ref"].startswith("#/$defs/Ziwei")
 
 
+def test_natal_chart_shows_repeated_pillars_through_defs():
+    schema = CONTRACTS["natal_chart"].output_schema
+    assert "BaziPillar" in schema["$defs"]
+    pillar_refs = {
+        pillar: schema["$defs"]["BaziChartOutput"]["properties"]["pillars"][
+            "properties"
+        ][pillar]["$ref"]
+        for pillar in ("nian", "yue", "ri", "shi")
+    }
+    assert pillar_refs == {
+        pillar: "#/$defs/BaziPillar"
+        for pillar in ("nian", "yue", "ri", "shi")
+    }
+
+
+def test_natal_bond_shows_repeated_palaces_through_defs():
+    schema = CONTRACTS["natal_bond"].output_schema
+    palace_keys = {
+        "ming_gong", "fu_qi_gong", "zi_nv_gong",
+        "cai_bo_gong", "fu_de_gong", "guan_lu_gong",
+    }
+    palace_refs = {
+        key: schema["$defs"]["ZiweiBondOutput"]["properties"][key]["$ref"]
+        for key in palace_keys
+    }
+    assert palace_refs == {
+        key: "#/$defs/ZiweiBondPalace"
+        for key in palace_keys
+    }
+    side_refs = {
+        side: schema["$defs"]["ZiweiBondPalace"]["properties"][side]["$ref"]
+        for side in ("a", "b")
+    }
+    assert side_refs == {
+        side: "#/$defs/ZiweiBondPalaceSide"
+        for side in ("a", "b")
+    }
+
+
 def test_natal_liupan_shows_repeated_flow_fields_through_defs():
     schema = CONTRACTS["natal_liupan"].output_schema
     shared = {
@@ -379,4 +418,4 @@ def test_tool_surface_has_size_budget():
         for tool in tools
     )
     assert len(tools) == 19
-    assert total <= 220_000
+    assert total <= 200_000

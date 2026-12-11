@@ -84,3 +84,4 @@ typed Pydantic contracts owned by Counsel.
 Repeated flow-chart field schemas are shared through local JSON Schema
 `$defs`. Sharing is publication compaction only: it never changes a field,
 required set, enum, or runtime value.
+Repeated Bazi pillars and Ziwei bond palaces use the same mechanism.

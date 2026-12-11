@@ -61,6 +61,8 @@ optional paths are explicit and reserved for documented branch variance.
 
 The public tool surface has a repository test size budget. Semantics-preserving
 `$defs` sharing is preferred over removing domain facts or widening schemas.
+The budget is tightened as repeated canonical structures are shared; it is not
+a reason to remove product-relevant domain facts.
 
 ## Current scope
 
