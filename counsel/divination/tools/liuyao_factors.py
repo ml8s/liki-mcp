@@ -208,7 +208,14 @@ def project_factors(
 
     try:
         validated_conflicts = TypeAdapter(list[DivinationConflict]).validate_python(
-            analysis.get("conflicts", [])
+            [
+                {
+                    "id": item.get("id"),
+                    "reason": item.get("reason"),
+                    "facts": item.get("guan_xi") or item.get("facts") or [],
+                }
+                for item in analysis.get("conflicts", [])
+            ]
         )
     except ValidationError as exc:
         raise ValueError(f"liuyao analysis conflicts are invalid: {exc}") from exc

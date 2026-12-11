@@ -20,19 +20,22 @@ BENCHMARK_OUTPUT=/tmp/liki-mcp-surface-benchmark.json
 
 ## Covered task families
 
-The benchmark covers representative product tasks rather than merely calling
-every tool once:
+The benchmark covers every public tool at least once, then adds branches that
+are invisible in a minimal happy path:
 
 - birth-time calibration
-- Bazi useful-god resolution
+- Bazi useful-god resolution and an unresolved conflict case
 - natal career reading
 - annual career reading
 - complete chart facts
 - daily flow facts
 - compatibility facts
-- surname discovery, character picking, composition, and name checking
+- surname discovery, character picking, composition, accepted-name checking,
+  and forbidden-character rejection
 - LiuYao casting and reading
-- QiMen timing decision
+- QiMen timing decision, a specialized missing-person assertion, and an
+  adverse judgment candidate
+- canonical current time and ambiguous place resolution
 - HuangLi date suitability
 - Bazhai and XuanKong facts
 
@@ -45,6 +48,9 @@ For every call, the benchmark validates:
 - `TextContent` presence
 - `TextContent` JSON equals `structuredContent`
 - task-specific domain facts are present and internally consistent
+
+A static gate also asserts that the scenarios use the complete closed set of
+public tools.
 
 For example, natal career calls require both Bazi and Ziwei assertion arrays to
 have stable assertion IDs, matching return counts, and only the requested life
@@ -102,3 +108,18 @@ wire bytes, and token estimate. It labels fields as:
 
 The report is observational. It does not authorize deletion by itself; any
 field removal still requires product review and a quality regression run.
+
+After expanding the scenarios to observe every public field at least once, the
+remaining review labels are `sometimes empty`, not `not observed`. The review
+result is to keep the current fields:
+
+- Bazi conflict, selected auxiliary-element, and pattern-source fields are
+  conditional traceability for unresolved or unclear charts.
+- LiuYao condition requirements and safety advisory fields preserve the
+  conditional-restoration and caller-owned safety boundary.
+- QiMen rule, special/judgment assertion, safety advisory, and timing-mechanism
+  fields cover specialized or adverse branches and keep conclusions traceable.
+
+Empty observations in these families are valid branch states; they are not
+authorization to delete fields. Future field removal still requires a product
+decision plus benchmark, schema, and distribution updates.

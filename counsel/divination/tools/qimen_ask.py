@@ -39,7 +39,9 @@ def _build_scope(case: dict) -> dict:
         if focus_kind == "yong_shen" else None
     )
     rule = special.get("rule") if isinstance(special, dict) else None
-    included = [value for value in (focus_value, rule, "timing", "palace_relation") if value]
+    included = list(dict.fromkeys(
+        value for value in (focus_value, rule, "timing", "palace_relation") if value
+    ))
     return {
         "focus_kind": focus_kind,
         "focus_value": focus_value,
@@ -168,6 +170,7 @@ def _project_evidence(case: dict, answer: dict) -> list[dict]:
             continue
         projected.append({
             "id": ref,
+            "fact_ref": ref,
             "layer": "assertion",
             "fact": assertion,
         })

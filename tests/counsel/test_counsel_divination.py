@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from counsel.contracts import COUNSEL_TOOLS  # noqa: E402
 from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from counsel.divination.tools.divination_rpc import mingligo_data  # noqa: E402
+from counsel.divination.tools.liuyao_factors import project_factors  # noqa: E402
 
 LIUYAO_ARGS = {
     "event": {
@@ -42,6 +43,13 @@ QIMEN_ARGS = {
     },
     "method": {"scope": "hour", "school": "zhuanpan", "dingju_method": "chaibu"},
     "focus": {"kind": "matter", "matter": "career"},
+}
+
+QIMEN_MISSING_PERSON_ARGS = {
+    **QIMEN_ARGS,
+    "question": "测试走失方向线索",
+    "focus": {"kind": "matter", "matter": "missing_person"},
+    "rule": "missing_person",
 }
 
 
@@ -89,7 +97,28 @@ def test_liuyao_ask_uses_canonical_mingligo_coins_view():
         assert round_value["position"] == position
         assert round_value["yao_value"] in {6, 7, 8, 9}
         assert round_value["is_dong_yao"] == (round_value["yao_value"] in {6, 9})
+    conditions = [item for item in got["condition_candidates"] if item["requires"]]
+    assert conditions
+    assert all(item["state"] in {"strong", "weak", "conditional"} for item in conditions)
     assert got["interpretation"]["headline"]
+
+
+def test_liuyao_projects_upstream_conflict_relations_as_facts():
+    result = project_factors(
+        chart={"yong_shen": {"yao_wei": 3}},
+        analysis={
+            "conflicts": [{
+                "id": "relation-conflict",
+                "reason": "同一动爻既有克用又有冲用",
+                "guan_xi": ["克用", "冲用"],
+            }],
+        },
+    )
+    assert result["evidence"]["conflicts"] == [{
+        "id": "relation-conflict",
+        "reason": "同一动爻既有克用又有冲用",
+        "facts": ["克用", "冲用"],
+    }]
 
 
 def test_qimen_ask_returns_self_contained_reading():
@@ -117,6 +146,32 @@ def test_qimen_ask_returns_self_contained_reading():
     assert all("applies" not in item for item in got["judgment_assertions"])
     assert len(result.content) == 1
     assert json.loads(result.content[0].text) == got
+
+
+def test_qimen_special_assertion_keeps_evidence_source_and_unique_scope():
+    """Exercise the specialized branch that is hidden by ordinary readings."""
+    srv = create_counsel_root_mcp()
+    result = asyncio.run(
+        srv.call_tool("qimen_ask", dict(QIMEN_MISSING_PERSON_ARGS))
+    )
+    got = result.structured_content
+    contract = next(c for c in COUNSEL_TOOLS if c.name == "qimen_ask")
+    errors = list(
+        Draft202012Validator(
+            contract.output_schema,
+            format_checker=FormatChecker(),
+        ).iter_errors(got)
+    )
+    assert errors == []
+    assert got["special_assertions"]
+    assertion_ids = {item["id"] for item in got["special_assertions"]}
+    assertions = [item for item in got["evidence"] if item["layer"] == "assertion"]
+    assert assertions
+    assert {item["fact_ref"] for item in assertions} == {
+        f"assertion:{assertion_id}" for assertion_id in assertion_ids
+    }
+    included = got["scope"]["included_domains"]
+    assert len(included) == len(set(included))
 
 
 def test_qimen_ask_compacts_relation_evidence_without_dropping_pairs():

@@ -34,9 +34,19 @@ _SECOND_SUBJECT = {
     "longitude": 116.4,
     "gender": "female",
 }
+_UNRESOLVED_SUBJECT = {
+    "standard_time": "1984-02-15T08:00:00+08:00",
+    "longitude": 123.75,
+    "gender": "male",
+}
 _EVENT_CONTEXT = {
     "date": "2026-10-01",
     "time": "10:00",
+    "timezone": "Asia/Shanghai",
+}
+_QIMEN_ADVERSE_CONTEXT = {
+    "date": "2026-02-28",
+    "time": "16:00",
     "timezone": "Asia/Shanghai",
 }
 _DATE_CONTEXT = {"date": "2026-10-01", "timezone": "Asia/Shanghai"}
@@ -109,6 +119,18 @@ def _assertions_are_consistent(result: dict[str, Any]) -> list[str]:
 
 
 TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
+    "time_now": lambda calls: (
+        _nonempty(_require(calls[0], ("local_standard_time",)), "local_standard_time")
+    ),
+    "city_resolution": lambda calls: (
+        _nonempty(_require(calls[0], ("candidates",)), "city candidates")
+        + [
+            failure
+            for candidate in _require(calls[0], ("candidates",))
+            for field in ("name", "region", "country", "level", "longitude", "latitude")
+            for failure in _nonempty(candidate.get(field), f"city candidate.{field}")
+        ]
+    ),
     "calibration": lambda calls: (
         _nonempty(_require(calls[0], ("candidates",)), "candidates")
     ),
@@ -119,6 +141,14 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
             if _require(calls[0], ("status",)) not in {"resolved", "partial"}
             else []
         )
+    ),
+    "bazi_unresolved": lambda calls: (
+        (
+            ["expected unresolved yongshen"]
+            if _require(calls[0], ("status",)) != "unresolved"
+            else []
+        )
+        + _nonempty(_require(calls[0], ("conflicts",)), "yongshen conflicts")
     ),
     "bazi_career": lambda calls: _assertions_are_consistent(calls[0]),
     "annual_career": lambda calls: (
@@ -170,6 +200,10 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
         _nonempty(_require(calls[0], ("pools",)), "name pools")
         + _nonempty(_require(calls[1], ("evaluations",)), "name evaluations")
     ),
+    "naming_validation": lambda calls: (
+        _nonempty(_require(calls[1], ("evaluations",)), "name evaluations")
+        + _nonempty(_require(calls[1], ("evaluations",))[0].get("errors"), "name errors")
+    ),
     "liuyao_reading": lambda calls: (
         _nonempty(_require(calls[0], ("event",)), "liuyao event")
         + _nonempty(_require(calls[1], ("evidence",)), "liuyao evidence")
@@ -179,6 +213,27 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
         _nonempty(_require(calls[0], ("evidence",)), "qimen evidence")
         + _nonempty(_require(calls[0], ("interpretation",)), "qimen interpretation")
         + _nonempty(_require(calls[0], ("safety_advisory",)), "qimen safety")
+    ),
+    "qimen_missing_person": lambda calls: (
+        _nonempty(_require(calls[0], ("special_assertions",)), "qimen special assertions")
+        + [
+            "empty assertion evidence fact_ref"
+            for evidence in _require(calls[0], ("evidence",))
+            if not evidence.get("fact_ref")
+        ]
+        + (
+            ["duplicate qimen included domains"]
+            if len(_require(calls[0], ("scope", "included_domains")))
+            != len(set(_require(calls[0], ("scope", "included_domains"))))
+            else []
+        )
+    ),
+    "qimen_adverse_judgment": lambda calls: (
+        _nonempty(_require(calls[0], ("judgment_assertions",)), "qimen judgments")
+        + _nonempty(
+            _require(calls[0], ("judgment_assertions",))[0].get("forbidden"),
+            "qimen judgment forbidden statements",
+        )
     ),
     "huangli_date": lambda calls: (
         [
@@ -200,6 +255,16 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
 
 
 SCENARIOS: tuple[dict[str, Any], ...] = (
+    {
+        "name": "time_now",
+        "task": "read canonical standard time",
+        "steps": [{"tool": "time_now", "arguments": {"timezone": "Asia/Shanghai"}}],
+    },
+    {
+        "name": "city_resolution",
+        "task": "resolve an ambiguous place and wait for user confirmation",
+        "steps": [{"tool": "city_info", "arguments": {"city": "长沙县"}}],
+    },
     {
         "name": "calibration",
         "task": "resolve an uncertain birth time",
@@ -300,6 +365,21 @@ SCENARIOS: tuple[dict[str, Any], ...] = (
         ],
     },
     {
+        "name": "naming_validation",
+        "task": "reject a forbidden character in a candidate name",
+        "steps": [
+            {"tool": "bazi_yongshen", "arguments": {"subject": _SUBJECT}},
+            {"tool": "naming_check", "arguments": "USE_FORBIDDEN_NAMING_CHECK"},
+        ],
+    },
+    {
+        "name": "bazi_unresolved",
+        "task": "surface an unresolved useful-god case without inventing a choice",
+        "steps": [
+            {"tool": "bazi_yongshen", "arguments": {"subject": _UNRESOLVED_SUBJECT}}
+        ],
+    },
+    {
         "name": "character_fact",
         "task": "lookup one naming character",
         "steps": [{"tool": "naming_character", "arguments": {"char": "伟"}}],
@@ -352,6 +432,45 @@ SCENARIOS: tuple[dict[str, Any], ...] = (
                 "arguments": {
                     "question": "近期推进合作谈判的时机如何？",
                     "context": {"start": _EVENT_CONTEXT, "longitude": 116.4},
+                    "method": {
+                        "scope": "hour",
+                        "school": "zhuanpan",
+                        "dingju_method": "chaibu",
+                    },
+                    "focus": {"kind": "matter", "matter": "career"},
+                },
+            }
+        ],
+    },
+    {
+        "name": "qimen_missing_person",
+        "task": "specialized missing-person direction assertion",
+        "steps": [
+            {
+                "tool": "qimen_ask",
+                "arguments": {
+                    "question": "近期寻找失踪亲属的线索如何？",
+                    "context": {"start": _EVENT_CONTEXT, "longitude": 116.4},
+                    "method": {
+                        "scope": "hour",
+                        "school": "zhuanpan",
+                        "dingju_method": "chaibu",
+                    },
+                    "focus": {"kind": "matter", "matter": "missing_person"},
+                    "rule": "missing_person",
+                },
+            }
+        ],
+    },
+    {
+        "name": "qimen_adverse_judgment",
+        "task": "surface an adverse judgment candidate without softening it",
+        "steps": [
+            {
+                "tool": "qimen_ask",
+                "arguments": {
+                    "question": "近期推进合作谈判的时机如何？",
+                    "context": {"start": _QIMEN_ADVERSE_CONTEXT, "longitude": 116.4},
                     "method": {
                         "scope": "hour",
                         "school": "zhuanpan",
@@ -532,6 +651,13 @@ async def _run() -> dict[str, Any]:
                             "given_names": ["伟轩"],
                             "selected_yongshen": previous["bazi_yongshen"],
                             "forbidden_chars": [],
+                            "required_chars": [],
+                        }
+                    elif arguments == "USE_FORBIDDEN_NAMING_CHECK":
+                        arguments = {
+                            "given_names": ["伟轩"],
+                            "selected_yongshen": previous["bazi_yongshen"],
+                            "forbidden_chars": ["伟"],
                             "required_chars": [],
                         }
                     elif arguments == "USE_PREVIOUS_LIUYAO_EVENT":
