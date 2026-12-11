@@ -4,11 +4,12 @@ These are deliberately narrow: they resolve facts needed to compose a subject.
 Raw charts and life readings are never exposed on the counsel surface.
 """
 
-from typing import Annotated, Any, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from counsel.contracts.schema import ToolContract
+from counsel.contracts.upstream import upstream_view
 
 
 class TimeNowInput(BaseModel):
@@ -46,12 +47,6 @@ class LongitudeRange(BaseModel):
     model_config = ConfigDict(extra="forbid")
     west: Annotated[float, Field(ge=-180, le=180, description="地点西界经度。")]
     east: Annotated[float, Field(ge=-180, le=180, description="地点东界经度。")]
-
-
-class SubjectCandidateReason(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    reason_kind: str = Field(description="候选原因类型。")
-    explanation: str = Field(description="候选原因说明。")
 
 
 class SolarWallClockSubjectInput(BaseModel):
@@ -243,46 +238,11 @@ SubjectCandidatesInput = (
 )
 
 
-class TimeNowOutput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    local_standard_time: str = Field(description="请求时区的当前标准时间。")
-
-
-class CityCandidate(BaseModel):
-    model_config = ConfigDict(extra="allow")
-    name: str
-    region: str
-    city: str | None = None
-    country: str | None = None
-    level: str
-    longitude: float
-    latitude: float
-    timezone: str | None = None
-
-
-class CityInfoOutput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    candidates: list[CityCandidate] = Field(description="地点候选列表。")
-
-
-class SubjectCandidate(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    subject: dict[str, Any]
-    reasons: list[SubjectCandidateReason]
-
-
-class SubjectCandidatesOutput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    candidates: list[SubjectCandidate] = Field(
-        description="出生时间候选列表；多候选时必须让用户确认。"
-    )
-
-
 TOOL_TIME_NOW = ToolContract(
     name="time_now",
     description="按用户提供的 IANA 时区读取标准时间；不得用进程本地时间或用户声称时间代替。",
     input=TimeNowInput,
-    output=TimeNowOutput,
+    output=upstream_view("TimeNowOutput"),
     output_description="当前标准时间事实。",
 )
 
@@ -290,7 +250,7 @@ TOOL_CITY_INFO = ToolContract(
     name="city_info",
     description="把用户提供的地点解析为候选地点；多于一个候选时必须由用户确认。",
     input=CityInfoInput,
-    output=CityInfoOutput,
+    output=upstream_view("CityInfoOutput"),
     output_description="地点候选事实。",
 )
 
@@ -298,7 +258,7 @@ TOOL_SUBJECT_CANDIDATES = ToolContract(
     name="subject_candidates",
     description="把模糊出生时间归一化为候选 subject；多候选时必须让用户确认，不得静默选择。",
     input=SubjectCandidatesInput,
-    output=SubjectCandidatesOutput,
+    output=upstream_view("SubjectCandidatesOutput"),
     output_description="出生时间候选事实。",
 )
 

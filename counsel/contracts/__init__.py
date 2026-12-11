@@ -1,9 +1,10 @@
 """Counsel MCP tool contracts.
 
-Every counsel tool's published schema, argument validation, result validation and
-serialization derive from the Pydantic v2 models in this package: the models are
-the single source of truth, and no JSON manifest is read or written at runtime.
-The schemas a client sees come from the MCP server's `tools/list` response.
+Every counsel tool has one contract authority. Product-shaped tools project
+Pydantic models to their published schema and runtime validator. Canonical
+MingliGo facts project from the generated contract snapshot and use that same
+schema at runtime. The schemas a client sees come from the MCP server's
+`tools/list` response.
 """
 
 from counsel.contracts.divination import DIVINATION_TOOLS

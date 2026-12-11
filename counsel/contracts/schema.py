@@ -1,14 +1,15 @@
 """Contract plumbing for the counsel MCP tool surface.
 
-The Pydantic v2 models in this package are the single source of truth for every
-counsel tool: the published MCP `inputSchema` / `outputSchema`, the runtime
-argument and result validation, and the JSON serialization all project from the
-same models. The published schemas are emitted by Pydantic's own JSON Schema
-generator; nothing about a tool's shape is written by hand.
+Product models are Pydantic models: the published MCP `inputSchema`, argument
+validation, output validation, serialization and `outputSchema` all project from
+one model. Canonical MingliGo facts instead use `JSONSchemaContract`, so the
+synced upstream schema is likewise both the runtime validator and the published
+wire contract.
 """
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -16,6 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Annotated, Any, TypeVar
 
+from jsonschema import Draft202012Validator, FormatChecker
 from pydantic import AfterValidator, TypeAdapter
 from pydantic.json_schema import GenerateJsonSchema
 from pydantic_core import CoreSchema, core_schema
@@ -72,6 +74,77 @@ def _reject_duplicates(values: list[Any]) -> list[Any]:
 
 #: ``unique_list[T]`` = ``list[T]`` with ``uniqueItems: true`` semantics.
 unique_list = Annotated[list[T], UniqueItems(), AfterValidator(_reject_duplicates)]
+
+
+class JSONSchemaContractValidationError(ValueError):
+    """A runtime value failed its published JSON Schema contract."""
+
+    def __init__(self, schema_name: str, errors: list[str]):
+        self.schema_name = schema_name
+        self.errors = errors
+        super().__init__(f"{schema_name}: " + "; ".join(errors))
+
+
+class JSONSchemaContract:
+    """A contract whose published schema and runtime validator are one object.
+
+    Product models still use Pydantic. Canonical domain views use this adapter
+    so the schema synced from MingliGo is the single runtime and wire contract.
+    """
+
+    def __init__(
+        self,
+        schema_provider: Any,
+        *,
+        schema_name: str,
+        description: str | None = None,
+    ):
+        self._schema_provider = schema_provider
+        self._schema_name = schema_name
+        self._description = description
+        self._validator: Draft202012Validator | None = None
+
+    def _base_schema(self) -> dict[str, Any]:
+        schema = self._schema_provider()
+        if not isinstance(schema, dict):
+            raise TypeError(f"{self._schema_name} contract must be a JSON object schema")
+        return schema
+
+    def _contract_validator(self) -> Draft202012Validator:
+        if self._validator is None:
+            schema = self._base_schema()
+            Draft202012Validator.check_schema(schema)
+            self._validator = Draft202012Validator(
+                schema,
+                format_checker=FormatChecker(),
+            )
+        return self._validator
+
+    @property
+    def published_schema(self) -> dict[str, Any]:
+        """Return a defensive copy for publication in `tools/list`."""
+        schema = copy.deepcopy(self._base_schema())
+        if self._description is not None and "description" not in schema:
+            schema["description"] = self._description
+        return schema
+
+    def validate_python(self, value: Any) -> Any:
+        errors = sorted(
+            self._contract_validator().iter_errors(value),
+            key=lambda error: [str(part) for part in error.absolute_path],
+        )
+        if errors:
+            details = [
+                f"{'.'.join(str(part) for part in error.absolute_path) or '$'}: "
+                f"{error.message}"
+                for error in errors
+            ]
+            raise JSONSchemaContractValidationError(self._schema_name, details)
+        return value
+
+    def dump_python(self, value: Any, **_options: Any) -> Any:
+        """The upstream view is already JSON data; do not re-serialize it."""
+        return value
 
 
 def _validate_rfc3339_fixed_offset(value: str) -> str:
@@ -442,6 +515,11 @@ class ToolContract:
     def output_schema(self) -> dict[str, Any] | None:
         if self.output is None:
             return None
+        published = getattr(self.output, "published_schema", None)
+        if isinstance(published, dict):
+            if self._output_schema is None:
+                self._output_schema = copy.deepcopy(published)
+            return self._output_schema
         if self._output_schema is None:
             self._output_schema = emit_schema(self.output, description=self.output_description)
         return self._output_schema

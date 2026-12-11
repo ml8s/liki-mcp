@@ -23,6 +23,15 @@ def _selected_yongshen(yong="木", xi=None, ji=None, status="resolved"):
         "conflicts": [],
         "rule_id": "TEST-RULE",
         "policy_id": "liki.bazi.yongshen",
+        "ge_ju_context": {
+            "pattern": "正官格",
+            "pattern_god_ten_god": "正官",
+            "pattern_god_source": "月令本气",
+            "yong_fa": "身弱扶抑",
+            "is_clear": True,
+            "theme": "测试口径",
+        },
+        "support_items": [],
     }
 
 

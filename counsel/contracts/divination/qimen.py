@@ -240,15 +240,25 @@ class QimenEvidenceReference(BaseModel):
     )
 
 
+class QimenTimingRelation(BaseModel):
+    """One stable symbol related to a timing candidate."""
+
+    model_config = ConfigDict(extra="forbid")
+    symbol: Annotated[str, Field(min_length=1, description="关联符号名。")]
+    role: Annotated[str, Field(min_length=1, description="关联角色。")]
+
+
 class QimenTimingCandidate(BaseModel):
     """A qimen timing candidate with a stable published ID."""
 
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
     id: Annotated[str, Field(min_length=1, description="稳定应期候选 ID。")]
     ying_qi_kind: str | None = Field(default=None, description="应期机制；无明确机制时为 null。")
     palace: str | None = Field(default=None, description="候选相关宫位。")
     branch: str | None = Field(default=None, description="候选相关地支。")
-    related_to: list[dict[str, str]] | None = Field(default=None, description="候选关联主体。")
+    related_to: list[QimenTimingRelation] | None = Field(
+        default=None, description="候选关联主体。"
+    )
 
 
 class QimenSpecialEvidence(BaseModel):

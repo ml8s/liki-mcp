@@ -6,7 +6,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 
-from counsel.mingligo_client import MingligoAPIError, call
+from counsel.mingligo_client import call
 from counsel.natal.tools.charts import _bazi_chart, _ziwei_chart
 from counsel.natal.tools.natal_judgment import _build_natal_chart
 from counsel.time_resolution import resolve_standard_time
@@ -50,10 +50,9 @@ _ATOMIC_METHODS = {
 
 
 def _flow_side(technique: str, subject: dict, window, resolved_standard_time: str) -> list:
-    """Prefer the aggregate liupan contract; fall back to current atomic API."""
-    aggregate = f"{technique}_liupan"
+    """Fetch one technique's canonical period sequence from its atomic API."""
+    method = _ATOMIC_METHODS[window.scope][0 if technique == "bazi" else 1]
     params = {
-        "scope": window.scope,
         "subject": subject,
         "standard_time": resolved_standard_time,
         "count": window.count,
@@ -66,16 +65,7 @@ def _flow_side(technique: str, subject: dict, window, resolved_standard_time: st
     if requires_longitude and window.longitude is not None:
         params["longitude"] = window.longitude
 
-    try:
-        data = call(aggregate, params)["data"]
-    except MingligoAPIError as exc:
-        if exc.status != 404:
-            raise
-        method = _ATOMIC_METHODS[window.scope][0 if technique == "bazi" else 1]
-        atomic_params = {
-            key: value for key, value in params.items() if key != "scope"
-        }
-        data = call(method, atomic_params)["data"]
+    data = call(method, params)["data"]
 
     items = data.get(window.scope) if isinstance(data, dict) else None
     if not isinstance(items, list) or len(items) != window.count:

@@ -303,7 +303,6 @@ def test_unique_items_is_projected_and_enforced():
 
 
 def test_yongshen_contracts_publish_the_typed_core():
-    from counsel.contracts.naming import ConsumableSelectedYongshen
     from counsel.contracts.yongshen import SelectedYongShen
 
     selected_schema = CONTRACTS["bazi_yongshen"].output_schema
@@ -325,7 +324,7 @@ def test_yongshen_contracts_publish_the_typed_core():
         "required_chars",
     }
     naming_selected_schema = naming_schema["properties"]["selected_yongshen"]
-    assert set(naming_selected_schema["required"]) == set(ConsumableSelectedYongshen.model_fields)
+    assert set(naming_selected_schema["required"]) == set(SelectedYongShen.model_fields)
 
     assert "factors" not in naming_selected_schema["properties"]
     assert "alternatives" not in naming_selected_schema["properties"]

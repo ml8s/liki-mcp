@@ -42,9 +42,15 @@ and Skill must label the boundary.
 
 ## Internal dependencies
 
-Counsel may call MingliGo atomic or aggregate methods internally. MingliGo
-atomic methods are not exposed as public MCP tools. Feng Shui, almanac, bond,
-base chart, and flow chart methods are business transactions above those facts.
+Counsel calls explicitly selected MingliGo methods; it must not discover
+capabilities by catching 404 at runtime. MingliGo atomic methods are not exposed
+as public MCP tools. Feng Shui, almanac, bond, base chart, and flow chart
+methods are business transactions above those facts.
+
+Canonical MingliGo output schemas are synced from MingliGo's generated
+OpenAPI document. Product outputs may compose multiple canonical views behind a
+closed envelope, but they must not replace a canonical view with
+`dict[str, Any]` or silently accept undeclared fields.
 
 ## Current scope
 

@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from counsel.contracts.schema import ToolContract, unique_list
-from counsel.contracts.yongshen import YongShenChoice
+from counsel.contracts.yongshen import SelectedYongShen
 
 # ── naming_surname ──
 TOOL_NAMING_SURNAME_DESCRIPTION = "按发音匹配候选姓氏：源姓必须是 Latin 拼音/英文拼写，匹配前会 trim、lowercase 并折叠常见拉丁变体；按 pinyin_exact / romanization_exact / phonetic_close 排序，无匹配时按百家姓顺序回退。max_candidates 是硬上限。仅处理姓氏；取字池用 naming_pick，整名评估用 naming_check。"
@@ -102,19 +102,11 @@ TOOL_NAMING_PICK_DESCRIPTION = "按用/喜五行角色取字池：selected_yongs
 PickWuxing = Literal["木", "火", "土", "金", "水"]
 PickRole = Literal["yong", "xi"]
 
-class ConsumableSelectedYongshen(BaseModel):
-    """起名只消费用神裁决中的五行计划与状态；其他裁决上下文不参与校验。"""
-
-    model_config = ConfigDict(extra="allow")
-    selected_yongshen: YongShenChoice
-    status: Literal["resolved", "partial"] = Field(description="用神裁决状态；起名只接受 resolved 或 partial。")
-
-
 class NamingPickInput(BaseModel):
     """按用/喜角色取字池的输入。"""
 
     model_config = ConfigDict(extra="forbid")
-    selected_yongshen: ConsumableSelectedYongshen = Field(
+    selected_yongshen: SelectedYongShen = Field(
         description="八字用神裁决返回对象。",
     )
     first_role: PickRole = Field(
@@ -298,7 +290,7 @@ class NamingCheckInput(BaseModel):
     given_names: Annotated[unique_list[Annotated[str, Field(min_length=1, max_length=2)]], Field(min_length=1, max_length=200)] = Field(
         description="要评估的名字（单名或双名，1-2 字）。",
     )
-    selected_yongshen: ConsumableSelectedYongshen | None = Field(
+    selected_yongshen: SelectedYongShen | None = Field(
         default=None,
         description="八字用神裁决返回对象；省略时不做五行角色评估。",
     )

@@ -1,8 +1,8 @@
-"""Adapt the Pydantic tool contracts to the Python MCP SDK.
+"""Adapt typed product and upstream contracts to the Python MCP SDK.
 
-The models in :mod:`app.contracts` are the single source of truth: the published
-``inputSchema``/``outputSchema``, the boundary argument validation and the result
-validation all come from them. No JSON Schema is written or parsed by hand here.
+Product models in :mod:`counsel.contracts` own their Pydantic schema and
+runtime validation. Canonical MingliGo views own the synced JSON Schema and use
+the same document for publication and result validation.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError, create_model
 
+from counsel.contracts.schema import JSONSchemaContract, JSONSchemaContractValidationError
 from counsel.metrics import observe_tool_request
 from counsel.mingligo_client import MingligoAPIError
 from counsel.natal.tools.errors import LikiToolError
@@ -154,7 +155,7 @@ def tool_signature(contract: Any) -> inspect.Signature:
 
 
 def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
-    """Register one contract tool: Pydantic in, Pydantic out.
+    """Register one contract tool: typed input in, validated data out.
 
     ``invoke`` 是类型化纯函数，签名为 ``(**kwargs) -> Any``：边界先做入参
     校验（contract.input），以关键字实参直通调用（不做二次 dict 拆包），
@@ -181,25 +182,33 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
             if output is not None:
                 try:
                     output.validate_python(result)
-                except ValidationError as exc:
-                    details = "; ".join(
-                        ".".join(str(part) for part in error["loc"]) or "$"
-                        for error in exc.errors()
-                    )
+                except (ValidationError, JSONSchemaContractValidationError) as exc:
+                    if isinstance(exc, JSONSchemaContractValidationError):
+                        details = "; ".join(exc.errors)
+                    else:
+                        details = "; ".join(
+                            ".".join(str(part) for part in error["loc"]) or "$"
+                            for error in exc.errors()
+                        )
                     raise ToolError(f"invalid_result: {details}") from exc
-            # MCP recommends a text rendering alongside structuredContent for
-            # clients that have not adopted typed outputs. Project the already
-            # validated result through the same Pydantic model so the duplicate
-            # cannot drift from the structured payload.
-            text = (
-                json.dumps(
-                    output_adapter.dump_python(result, mode="json", warnings=False),
+            if isinstance(output_adapter, JSONSchemaContract):
+                # Keep the canonical upstream object untouched after schema
+                # validation; its serialization is already canonical JSON.
+                serialized = output_adapter.dump_python(result)
+            else:
+                serialized = (
+                    output_adapter.dump_python(result, mode="json", warnings=False)
+                    if output_adapter is not None
+                    else None
+                )
+            if serialized is not None:
+                text = json.dumps(
+                    serialized,
                     ensure_ascii=False,
                     separators=(",", ":"),
                 )
-                if output is not None
-                else None
-            )
+            else:
+                text = None
             content = [TextContent(type="text", text=text)] if text is not None else []
             return CallToolResult(content=content, structured_content=result)
         except Exception as exc:
@@ -213,7 +222,13 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
                 time.perf_counter() - started,
             )
 
-    output_adapter = TypeAdapter(contract.output) if contract.output is not None else None
+    output_adapter = (
+        contract.output
+        if isinstance(contract.output, JSONSchemaContract)
+        else TypeAdapter(contract.output)
+        if contract.output is not None
+        else None
+    )
 
     handler.__signature__ = tool_signature(contract)
 
@@ -228,6 +243,11 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
         raise RuntimeError(f"MCP tool was not registered: {contract.name}")
     registered.fn_metadata.arg_model = tool_argument_model(contract)
     if contract.output is not None:
-        registered.fn_metadata.output_model = contract.output
+        # The SDK can only validate Pydantic-readable output models. Canonical
+        # JSON Schema contracts were validated by the boundary above, so hand
+        # the SDK its advertised schema without a second adapter.
+        registered.fn_metadata.output_model = (
+            None if isinstance(contract.output, JSONSchemaContract) else contract.output
+        )
         registered.fn_metadata.output_schema = copy.deepcopy(contract.output_schema)
     registered.parameters = copy.deepcopy(contract.input_schema)

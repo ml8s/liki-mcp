@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Any, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from counsel.contracts.common import CivilDateTime, DateWindow
 from counsel.contracts.natal import NatalSubjectInput
 from counsel.contracts.schema import ToolContract
+from counsel.contracts.upstream import fengshui_view, upstream_view
 
 
 class HuangliAskInput(BaseModel):
@@ -21,11 +22,6 @@ class HuangliAskInput(BaseModel):
         "bed_install", "income", "funeral",
     ] = Field(description="黄历事项；表外事项不得自行映射。")
     window: DateWindow = Field(description="黄历日期范围。")
-
-
-class HuangliAskOutput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    days: list[dict[str, Any]] | None = Field(description="逐日黄历事实。")
 
 
 class BazhaiChartInput(BaseModel):
@@ -74,16 +70,6 @@ FengShuiInput = Annotated[
 ]
 
 
-class FengShuiOutput(BaseModel):
-    """Deterministic Feng Shui facts; no advisory payload is synthesized here."""
-
-    model_config = ConfigDict(extra="forbid")
-    mode: Literal[
-        "bazhai_chart", "bazhai_layout", "xuankong_chart", "xuankong_liunian"
-    ] = Field(description="返回的风水事实类型。")
-    data: dict[str, Any] = Field(description="MingliGo canonical domain View。")
-
-
 TOOL_HUANGLI_ASK_DESCRIPTION = (
     "按受控事项查询连续黄历日期适配事实。日期由后端归一为当地标准时间；"
     "本方法只回答历法适配，不预测现实结果。需要个人流日时编排 natal_liupan。"
@@ -93,7 +79,7 @@ TOOL_HUANGLI_ASK = ToolContract(
     name="huangli_ask",
     description=TOOL_HUANGLI_ASK_DESCRIPTION,
     input=HuangliAskInput,
-    output=HuangliAskOutput,
+    output=upstream_view("HuangliDaysOutput"),
     output_description="连续黄历日期事实。",
 )
 
@@ -106,7 +92,7 @@ TOOL_FENGSHUI_ASK = ToolContract(
     name="fengshui_ask",
     description=TOOL_FENGSHUI_ASK_DESCRIPTION,
     input=FengShuiInput,
-    output=FengShuiOutput,
+    output=fengshui_view(),
     output_description="风水领域事实。",
     annotations={"readOnlyHint": True, "idempotentHint": True},
 )

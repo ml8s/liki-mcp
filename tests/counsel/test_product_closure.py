@@ -54,11 +54,15 @@ def test_tool_catalog_declares_one_mcp_product():
 
 @pytest.mark.parametrize("name", FACT_METHODS)
 def test_fact_methods_do_not_publish_assertions(name):
-    output = CONTRACTS[name].output_schema["properties"]
-    assert "assertions" not in output
-    assert "counts" not in output
-    assert "gated_assertion_ids" not in output
-    assert "classic_basis" not in output
+    output = CONTRACTS[name].output_schema
+    roots = output.get("oneOf", [output])
+    assert roots
+    for root in roots:
+        properties = root.get("properties", {})
+        assert "assertions" not in properties
+        assert "counts" not in properties
+        assert "gated_assertion_ids" not in properties
+        assert "classic_basis" not in properties
 
 
 @pytest.mark.parametrize("name", ASSERTION_METHODS)
@@ -113,10 +117,12 @@ def test_event_context_requires_an_instant():
 
 def test_natal_chart_output_is_typed_and_digest_locked():
     output = CONTRACTS["natal_chart"].output_schema
-    assert "pillars" in output["properties"]["bazi"]["properties"]
-    assert "da_yun" in output["properties"]["bazi"]["properties"]
-    assert "shi_er_gong" in output["properties"]["ziwei"]["properties"]
-    assert "da_xian" in output["properties"]["ziwei"]["properties"]
+    bazi = output["$defs"]["BaziChartOutput"]
+    ziwei = output["$defs"]["ZiweiChartOutput"]
+    assert "pillars" in bazi["properties"]
+    assert "da_yun" in bazi["properties"]
+    assert "shi_er_gong" in ziwei["properties"]
+    assert "da_xian" in ziwei["properties"]
     assert output["properties"]["subject"]["properties"]["standard_time"]["format"] == "date-time"
     assert output["properties"]["natal_chart_digest"]["pattern"] == "^[a-f0-9]{64}$"
 
@@ -128,9 +134,9 @@ def test_natal_liupan_normalizes_paired_periods(monkeypatch):
     def fake_call(method, params, *args, **kwargs):
         assert params["count"] == 2
         assert params["subject"]["gender"] == "male"
-        if method == "bazi_liupan":
+        if method == "bazi_liuri":
             return {"data": {"liu_ri": [{"bazi": 0}, {"bazi": 1}]}}
-        if method == "ziwei_liupan":
+        if method == "ziwei_liuri":
             return {"data": {"liu_ri": [{"ziwei": 0}, {"ziwei": 1}]}}
         raise AssertionError(f"unexpected method: {method}")
 

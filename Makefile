@@ -10,7 +10,7 @@ SKILLS_DIR ?= $(abspath ../liki/skills)
 AGENTGO_DIR ?= $(abspath ../agentgo)
 GO ?= go
 
-.PHONY: help ci check test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
+.PHONY: help ci check contract-sync test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
@@ -25,6 +25,10 @@ check: ## Static checks: compile sources and verify dependency parity
 	$(PYTHON) -m compileall -q counsel/runtime counsel main.py scripts tests
 	$(PYTHON) -m ruff check counsel tests scripts main.py
 	$(PYTHON) scripts/check_dependency_parity.py
+
+contract-sync: ## Sync canonical schemas from a local ../mingligo checkout
+	$(MAKE) -C ../mingligo contract
+	$(PYTHON) scripts/sync_mingligo_contracts.py
 
 test: test-unit test-extra ## Run all service tests
 

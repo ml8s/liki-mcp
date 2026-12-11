@@ -5,19 +5,22 @@
 """
 
 
-from typing import Annotated, Any, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
-from counsel.contracts.bazi import BaziChart
 from counsel.contracts.common import FlowWindow
 from counsel.contracts.schema import (
     RFC3339FixedOffsetDateTime,
     ToolContract,
     unique_list,
 )
+from counsel.contracts.upstream import (
+    natal_bond_view,
+    natal_chart_view,
+    natal_liupan_view,
+)
 from counsel.contracts.yongshen import SelectedYongShen
-from counsel.contracts.ziwei import ZiweiChart, ZiweiDaXianStep
 
 
 class NatalSubjectInput(BaseModel):
@@ -268,56 +271,12 @@ class NatalChartInput(BaseModel):
     )
 
 
-class NatalChartOutput(BaseModel):
-    """Canonical cross-system natal chart facts; no judgment payload."""
-
-    model_config = ConfigDict(extra="forbid")
-    subject: NatalSubjectInput = Field(description="已归一化的出生主体。")
-    bazi: BaziChart = Field(description="八字完整盘面事实。")
-    ziwei: ZiweiChart = Field(description="紫微完整盘面事实。")
-    ziwei_daxian: list[ZiweiDaXianStep] | None = Field(
-        default=None,
-        description="紫微大限序列事实。",
-    )
-    natal_chart_digest: Annotated[
-        str,
-        Field(pattern=r"^[a-f0-9]{64}$", description="本命盘完整事实摘要。"),
-    ] = Field(description="本命盘完整事实摘要。")
-
-
 class NatalLiupanInput(BaseModel):
     """Unified flow-chart selector for year/month/day/hour scopes."""
 
     model_config = ConfigDict(extra="forbid")
     subject: NatalSubjectInput = Field(description="已归一化的出生主体。")
     window: FlowWindow = Field(description="流盘层级与时间范围。")
-
-
-class NatalFlowPeriod(BaseModel):
-    """One paired Bazi/Ziwei flow period; each side retains its own boundaries."""
-
-    model_config = ConfigDict(extra="forbid")
-    index: Annotated[int, Field(ge=0)] = Field(description="从 0 开始的序列序号。")
-    bazi: dict[str, Any] = Field(description="八字流盘领域事实。")
-    ziwei: dict[str, Any] = Field(description="紫微流盘领域事实。")
-
-
-class NatalLiupanOutput(BaseModel):
-    """Cross-system flow-chart facts; assertions intentionally excluded."""
-
-    model_config = ConfigDict(extra="forbid")
-    scope: Literal["liu_nian", "liu_yue", "liu_ri", "liu_shi"] = Field(description="流盘层级。")
-    count: Annotated[int, Field(ge=1, le=50)] = Field(description="连续序列数量。")
-    resolved_standard_time: str = Field(description="后端解析出的起点标准时间。")
-    periods: list[NatalFlowPeriod] = Field(description="逐期八字 / 紫微成对盘面事实。")
-
-
-class NatalBondOutput(BaseModel):
-    """Cross-person chart facts; relationship assertions are intentionally excluded."""
-
-    model_config = ConfigDict(extra="forbid")
-    bazi: dict[str, Any] = Field(description="八字合盘领域事实。")
-    ziwei: dict[str, Any] = Field(description="紫微合盘领域事实。")
 
 
 TOOL_NATAL_CHART_DESCRIPTION = (
@@ -344,7 +303,7 @@ TOOL_NATAL_CHART = ToolContract(
     name="natal_chart",
     description=TOOL_NATAL_CHART_DESCRIPTION,
     input=NatalChartInput,
-    output=NatalChartOutput,
+    output=natal_chart_view(),
     output_description="八字与紫微本命盘事实。",
 )
 
@@ -352,7 +311,7 @@ TOOL_NATAL_LIUPAN = ToolContract(
     name="natal_liupan",
     description=TOOL_NATAL_LIUPAN_DESCRIPTION,
     input=NatalLiupanInput,
-    output=NatalLiupanOutput,
+    output=natal_liupan_view(),
     output_description="八字与紫微流盘事实。",
 )
 
@@ -360,7 +319,7 @@ TOOL_NATAL_BOND = ToolContract(
     name="natal_bond",
     description=TOOL_NATAL_BOND_DESCRIPTION,
     input=NatalBondInput,
-    output=NatalBondOutput,
+    output=natal_bond_view(),
     output_description="八字与紫微合盘事实。",
 )
 
