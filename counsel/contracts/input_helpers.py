@@ -44,8 +44,8 @@ class TimeRange(BaseModel):
 
 class LongitudeRange(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    west: Annotated[float, Field(ge=-180, le=180)]
-    east: Annotated[float, Field(ge=-180, le=180)]
+    west: Annotated[float, Field(ge=-180, le=180, description="地点西界经度。")]
+    east: Annotated[float, Field(ge=-180, le=180, description="地点东界经度。")]
 
 
 class SubjectCandidateReason(BaseModel):
@@ -54,25 +54,198 @@ class SubjectCandidateReason(BaseModel):
     explanation: str = Field(description="候选原因说明。")
 
 
-class SubjectCandidatesInput(BaseModel):
-    """MingliGo 的 subject_candidates 输入契约投影。"""
+class SolarWallClockSubjectInput(BaseModel):
+    """公历日期 + 当地壁钟精确时间。"""
 
     model_config = ConfigDict(extra="forbid")
-    calendar_kind: Literal["solar", "lunar"]
-    recorded_date: str | None = Field(default=None, description="公历日期 YYYY-MM-DD。")
-    recorded_lunar: LunarDate | None = None
-    record_timezone: str = Field(min_length=1, description="记录时间所在 IANA 时区。")
-    longitude: Annotated[float, Field(ge=-180, le=180)]
-    subject_gender: Literal["male", "female"]
-    longitude_range: LongitudeRange | None = None
-    recorded_time: str | None = None
-    recorded_shichen: str | None = None
-    recorded_time_range: TimeRange | None = None
+    calendar_kind: Literal["solar"] = Field(
+        description="壁钟日期口径：公历。", examples=["solar"]
+    )
+    recorded_date: Annotated[
+        str,
+        Field(
+            pattern=r"^\d{4}-\d{2}-\d{2}$",
+            description="公历日期 YYYY-MM-DD。",
+            examples=["1990-05-20"],
+        ),
+    ]
+    recorded_time: Annotated[
+        str,
+        Field(
+            pattern=r"^\d{2}:\d{2}(:\d{2})?$",
+            description="当地壁钟时间 HH:MM 或 HH:MM:SS。",
+            examples=["12:00"],
+        ),
+    ]
+    record_timezone: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description="记录时间所在 IANA 时区。",
+            examples=["Asia/Shanghai"],
+        ),
+    ]
+    longitude: Annotated[
+        float,
+        Field(
+            ge=-180,
+            le=180,
+            description="地点经度；来自用户确认地点或地点检索结果。",
+            examples=[116.4],
+        ),
+    ]
+    subject_gender: Literal["male", "female"] = Field(
+        description="性别；来自用户明确事实。", examples=["male"]
+    )
+    longitude_range: LongitudeRange | None = Field(
+        default=None, description="地点行政范围（东西经度）；可选。"
+    )
+
+
+class LunarWallClockSubjectInput(BaseModel):
+    """农历日期 + 当地壁钟精确时间。"""
+
+    model_config = ConfigDict(extra="forbid")
+    calendar_kind: Literal["lunar"] = Field(
+        description="壁钟日期口径：农历。", examples=["lunar"]
+    )
+    recorded_lunar: LunarDate = Field(
+        description="农历日期（含闰月标记 leap）。",
+        examples=[{"year": 1990, "month": 4, "day": 26}],
+    )
+    recorded_time: Annotated[
+        str,
+        Field(
+            pattern=r"^\d{2}:\d{2}(:\d{2})?$",
+            description="当地壁钟时间 HH:MM 或 HH:MM:SS。",
+            examples=["12:00"],
+        ),
+    ]
+    record_timezone: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description="记录时间所在 IANA 时区。",
+            examples=["Asia/Shanghai"],
+        ),
+    ]
+    longitude: Annotated[
+        float,
+        Field(
+            ge=-180,
+            le=180,
+            description="地点经度；来自用户确认地点或地点检索结果。",
+            examples=[116.4],
+        ),
+    ]
+    subject_gender: Literal["male", "female"] = Field(
+        description="性别；来自用户明确事实。", examples=["male"]
+    )
+    longitude_range: LongitudeRange | None = Field(
+        default=None, description="地点行政范围（东西经度）；可选。"
+    )
+
+
+class SolarShichenSubjectInput(BaseModel):
+    """公历日期 + 已知时辰。"""
+
+    model_config = ConfigDict(extra="forbid")
+    calendar_kind: Literal["solar"] = Field(
+        description="壁钟日期口径：公历。", examples=["solar"]
+    )
+    recorded_date: Annotated[
+        str,
+        Field(
+            pattern=r"^\d{4}-\d{2}-\d{2}$",
+            description="公历日期 YYYY-MM-DD。",
+            examples=["1990-05-20"],
+        ),
+    ]
+    recorded_shichen: str = Field(
+        min_length=1,
+        description="已知时辰（真太阳时基，2 小时），如“午时”。",
+        examples=["午时"],
+    )
+    record_timezone: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description="记录时间所在 IANA 时区。",
+            examples=["Asia/Shanghai"],
+        ),
+    ]
+    longitude: Annotated[
+        float,
+        Field(
+            ge=-180,
+            le=180,
+            description="地点经度；来自用户确认地点或地点检索结果。",
+            examples=[116.4],
+        ),
+    ]
+    subject_gender: Literal["male", "female"] = Field(
+        description="性别；来自用户明确事实。", examples=["male"]
+    )
+    longitude_range: LongitudeRange | None = Field(
+        default=None, description="地点行政范围（东西经度）；可选。"
+    )
+
+
+class SolarTimeRangeSubjectInput(BaseModel):
+    """公历日期 + 同日民用时间区间。"""
+
+    model_config = ConfigDict(extra="forbid")
+    calendar_kind: Literal["solar"] = Field(
+        description="壁钟日期口径：公历。", examples=["solar"]
+    )
+    recorded_date: Annotated[
+        str,
+        Field(
+            pattern=r"^\d{4}-\d{2}-\d{2}$",
+            description="公历日期 YYYY-MM-DD。",
+            examples=["1990-05-20"],
+        ),
+    ]
+    recorded_time_range: TimeRange = Field(
+        description="同日民用时间区间；start 含端点，end 不含端点。",
+        examples=[{"start": "11:00", "end": "13:00"}],
+    )
+    record_timezone: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description="记录时间所在 IANA 时区。",
+            examples=["Asia/Shanghai"],
+        ),
+    ]
+    longitude: Annotated[
+        float,
+        Field(
+            ge=-180,
+            le=180,
+            description="地点经度；来自用户确认地点或地点检索结果。",
+            examples=[116.4],
+        ),
+    ]
+    subject_gender: Literal["male", "female"] = Field(
+        description="性别；来自用户明确事实。", examples=["male"]
+    )
+    longitude_range: LongitudeRange | None = Field(
+        default=None, description="地点行政范围（东西经度）；可选。"
+    )
+
+
+SubjectCandidatesInput = (
+    SolarWallClockSubjectInput
+    | LunarWallClockSubjectInput
+    | SolarShichenSubjectInput
+    | SolarTimeRangeSubjectInput
+)
 
 
 class TimeNowOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    local_standard_time: str
+    local_standard_time: str = Field(description="请求时区的当前标准时间。")
 
 
 class CityCandidate(BaseModel):
@@ -89,7 +262,7 @@ class CityCandidate(BaseModel):
 
 class CityInfoOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    candidates: list[CityCandidate]
+    candidates: list[CityCandidate] = Field(description="地点候选列表。")
 
 
 class SubjectCandidate(BaseModel):
@@ -100,7 +273,9 @@ class SubjectCandidate(BaseModel):
 
 class SubjectCandidatesOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    candidates: list[SubjectCandidate]
+    candidates: list[SubjectCandidate] = Field(
+        description="出生时间候选列表；多候选时必须让用户确认。"
+    )
 
 
 TOOL_TIME_NOW = ToolContract(
@@ -131,6 +306,11 @@ INPUT_HELPER_TOOLS = [TOOL_TIME_NOW, TOOL_CITY_INFO, TOOL_SUBJECT_CANDIDATES]
 
 __all__ = [
     "INPUT_HELPER_TOOLS",
+    "LunarWallClockSubjectInput",
+    "SolarShichenSubjectInput",
+    "SolarTimeRangeSubjectInput",
+    "SolarWallClockSubjectInput",
+    "SubjectCandidatesInput",
     "TOOL_CITY_INFO",
     "TOOL_SUBJECT_CANDIDATES",
     "TOOL_TIME_NOW",

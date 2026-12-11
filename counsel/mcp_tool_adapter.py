@@ -11,7 +11,7 @@ import copy
 import inspect
 import time
 import types
-from typing import Any
+from typing import Annotated, Any, Union, get_args, get_origin
 
 import anyio
 from mcp.server import MCPServer
@@ -70,13 +70,14 @@ class RawToolArguments(BaseModel):
 def tool_argument_model(contract: Any) -> type[RawToolArguments]:
     """Build the SDK argument carrier from the contract's declared fields.
 
-    The carrier only transports values; :func:`validate_arguments` runs the real
-    validation through the contract model.
+    The carrier only transports values. Every declared field is optional at the
+    SDK layer so missing required fields reach :func:`validate_arguments` and
+    return the contract's stable ``invalid_arguments`` error instead of a raw
+    Pydantic SDK validation message.
     """
     fields = {}
-    for name, info in _input_model_fields(contract).items():
-        required = info.is_required() if hasattr(info, "is_required") else False
-        fields[name] = (Any, ... if required else _UNSET)
+    for name, _info in _input_model_fields(contract).items():
+        fields[name] = (Any, _UNSET)
     return create_model(
         f"{contract.name}_Arguments",
         __base__=RawToolArguments,
@@ -89,6 +90,20 @@ def validate_arguments(contract: Any, arguments: dict) -> None:
     try:
         TypeAdapter(contract.input).validate_python(arguments)
     except ValidationError as exc:
+        annotation = contract.input
+        if get_origin(annotation) is Annotated:
+            annotation = get_args(annotation)[0]
+        if get_origin(annotation) in (types.UnionType, Union):
+            errors = exc.errors()
+            if len(errors) == 1 and errors[0].get("type") == "union_tag_not_found":
+                raise ToolError(
+                    "invalid_arguments: mode: Field required; choose one documented mode"
+                ) from exc
+            if len(errors) > 3:
+                raise ToolError(
+                    "invalid_arguments: input: no schema branch matched; "
+                    "provide exactly one documented alternative"
+                ) from exc
         details = []
         for error in exc.errors():
             path = ".".join(str(part) for part in error["loc"]) or "$"
@@ -103,6 +118,8 @@ def _input_model_fields(contract: Any) -> dict[str, Any]:
     (and therefore which required fields) applies during boundary validation.
     """
     annotation = contract.input
+    if get_origin(annotation) is Annotated:
+        annotation = get_args(annotation)[0]
     if isinstance(annotation, type) and issubclass(annotation, BaseModel):
         return dict(annotation.model_fields)
     if isinstance(annotation, types.UnionType):

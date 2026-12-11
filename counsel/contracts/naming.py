@@ -5,9 +5,10 @@
 """
 
 
+import unicodedata
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from counsel.contracts.schema import ToolContract, unique_list
 from counsel.contracts.yongshen import YongShenChoice
@@ -15,12 +16,30 @@ from counsel.contracts.yongshen import YongShenChoice
 # ── naming_surname ──
 TOOL_NAMING_SURNAME_DESCRIPTION = "按发音匹配候选姓氏：源姓必须是 Latin 拼音/英文拼写，匹配前会 trim、lowercase 并折叠常见拉丁变体；按 pinyin_exact / romanization_exact / phonetic_close 排序，无匹配时按百家姓顺序回退。max_candidates 是硬上限。仅处理姓氏；取字池用 naming_pick，整名评估用 naming_check。"
 
+
+def _single_han_character(value: str) -> str:
+    """Reject values that cannot be a single Chinese naming character."""
+    name = unicodedata.name(value, "")
+    if not name.startswith(("CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-")):
+        raise ValueError("must be a single Han character")
+    return value
+
+
+SingleHan = Annotated[
+    str,
+    Field(min_length=1, max_length=1, description="单个汉字。", examples=["伟"]),
+    AfterValidator(_single_han_character),
+]
+
 class NamingSurnameInput(BaseModel):
     """按发音匹配姓氏的输入。"""
 
     model_config = ConfigDict(extra="forbid")
     source_surname: str = Field(
+        min_length=1,
+        max_length=64,
         description="源姓氏的拉丁拼音或英文拼写（如 zhang / chan / lee）。",
+        examples=["zhang"],
     )
     max_candidates: Annotated[int, Field(ge=1, le=12)] = Field(
         default=6,
@@ -78,7 +97,7 @@ TOOL_NAMING_SURNAME = ToolContract(
 
 
 # ── naming_pick ──
-TOOL_NAMING_PICK_DESCRIPTION = "按用/喜五行角色取字池：selected_yongshen 直接使用八字用神裁决返回；first_role 与 second_role 选择字位角色，second_role 省略表示单名；生成阶段不提供 ji 字池。字池产出后组合候选名用 naming_compose，组合前查单字事实用 naming_character。"
+TOOL_NAMING_PICK_DESCRIPTION = "按用/喜五行角色取字池：selected_yongshen 直接使用八字用神裁决返回；first_role 与 second_role 选择字位角色，second_role 省略表示单名；生成阶段不提供 ji 字池。max_chars 限制每个字池返回的字数，默认 100，避免外部客户端上下文爆炸；total_chars 与 truncated 说明是否被截断。字池产出后组合候选名用 naming_compose，组合前查单字事实用 naming_character。"
 
 PickWuxing = Literal["木", "火", "土", "金", "水"]
 PickRole = Literal["yong", "xi"]
@@ -105,6 +124,12 @@ class NamingPickInput(BaseModel):
     second_role: PickRole | None = Field(
         default=None,
         description="第二字位角色；省略表示单名，只能是 yong 或 xi。",
+        examples=["xi"],
+    )
+    max_chars: Annotated[int, Field(ge=1, le=500)] = Field(
+        default=100,
+        description="每个字池返回的字数上限。",
+        examples=[100],
     )
 
     @model_validator(mode="after")
@@ -142,8 +167,15 @@ class NamingPickOutputPoolsItem(BaseModel):
     role: PickRole = Field(
         description="五行角色。",
     )
+    total_chars: int = Field(
+        ge=0,
+        description="该字位在字库中的完整字数。",
+    )
+    truncated: bool = Field(
+        description="chars 是否因 max_chars 被截断。",
+    )
     chars: list[NamingPickOutputPoolsItemCharsItem] = Field(
-        description="Available characters and frequency.",
+        description="按 max_chars 返回的可用字与频层。",
     )
 
 
@@ -169,9 +201,7 @@ class NamingCharInput(BaseModel):
     """单字字库查询输入。"""
 
     model_config = ConfigDict(extra="forbid")
-    char: str = Field(
-        description="要查询的单个汉字。",
-    )
+    char: SingleHan = Field(description="要查询的单个汉字。")
 
 
 class NamingCharInfo(BaseModel):
@@ -228,12 +258,14 @@ class NamingComposeInput(BaseModel):
     """候选名组合输入。"""
 
     model_config = ConfigDict(extra="forbid")
-    first_chars: Annotated[unique_list[Annotated[str, Field(min_length=1, max_length=4)]], Field(min_length=1, max_length=256)] = Field(
-        description="第一位可选字（1-256 个）。",
+    first_chars: Annotated[unique_list[SingleHan], Field(min_length=1, max_length=256)] = Field(
+        description="第一位可选字（1-256 个，每个字须来自 naming_pick）。",
+        examples=[["伟", "轩"]],
     )
-    second_chars: Annotated[unique_list[Annotated[str, Field(min_length=1, max_length=4)]], Field(min_length=1, max_length=256)] = Field(
+    second_chars: Annotated[unique_list[SingleHan], Field(min_length=1, max_length=256)] = Field(
         default=None,
-        description="第二位可选字（双名用，1-256 个）；省略=单名。",
+        description="第二位可选字（双名用，1-256 个，每个字须来自 naming_pick）；省略=单名。",
+        examples=[["然", "宇"]],
     )
     max_names: Annotated[int, Field(ge=1, le=1000)] = Field(
         default=100,

@@ -23,7 +23,9 @@ def test_pick_yong_yong():
         ("first", "yong", "木"),
         ("second", "yong", "木"),
     ]
-    assert len(r["pools"][0]["chars"]) == 1969
+    assert r["pools"][0]["total_chars"] == 1969
+    assert len(r["pools"][0]["chars"]) == 100
+    assert r["pools"][0]["truncated"] is True
     assert r["pools"][0]["chars"][0] == {"char": "㭎", "frequency": "rare"}
 
 
@@ -31,7 +33,19 @@ def test_pick_single_yong():
     r = naming.pick_chars_by_selected_yongshen(selected_yongshen("水"), "yong")
     assert len(r["pools"]) == 1
     assert (r["pools"][0]["char_position"], r["pools"][0]["role"]) == ("first", "yong")
-    assert len(r["pools"][0]["chars"]) == 1673
+    assert r["pools"][0]["total_chars"] == 1673
+    assert len(r["pools"][0]["chars"]) == 100
+    assert r["pools"][0]["truncated"] is True
+
+
+def test_pick_respects_max_chars():
+    r = naming.pick_chars_by_selected_yongshen(
+        selected_yongshen("水"), "yong", max_chars=2
+    )
+    pool = r["pools"][0]
+    assert pool["total_chars"] == 1673
+    assert len(pool["chars"]) == 2
+    assert pool["truncated"] is True
 
 
 def test_pick_multiple_xi_pools():
@@ -41,7 +55,9 @@ def test_pick_multiple_xi_pools():
         ("second", "xi", "水"),
         ("second", "xi", "木"),
     ]
-    assert [len(p["chars"]) for p in r["pools"]] == [1522, 1673, 1969]
+    assert [p["total_chars"] for p in r["pools"]] == [1522, 1673, 1969]
+    assert all(len(p["chars"]) == 100 for p in r["pools"])
+    assert all(p["truncated"] is True for p in r["pools"])
 
 
 def test_pick_errors():
@@ -51,6 +67,8 @@ def test_pick_errors():
         naming.pick_chars_by_selected_yongshen(selected_yongshen("木", ["水"]), "xi")
     with pytest.raises(ValueError, match="至少一个字位必须是 yong"):
         naming.pick_chars_by_selected_yongshen(selected_yongshen("木", ["水", "火"]), "xi", "xi")
+    with pytest.raises(ValueError, match="max_chars"):
+        naming.pick_chars_by_selected_yongshen(selected_yongshen("木"), "yong", max_chars=0)
 
 
 def test_compose_double():

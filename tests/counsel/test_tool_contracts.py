@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import pytest
+from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 
 from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS
@@ -49,6 +50,49 @@ def test_qimen_ask_input_uses_method_branches():
     assert scopes == {"hour": 3, "day": 3, "quarter": 2, "month": 1, "year": 1}
 
 
+def test_subject_candidates_input_uses_exact_branches():
+    schema = CONTRACTS["subject_candidates"].input_schema
+    assert schema["type"] == "object"
+    assert schema["additionalProperties"] is False
+    branches = schema["oneOf"]
+    assert len(branches) == 4
+    assert all(branch["additionalProperties"] is False for branch in branches)
+    assert all(len(branch["required"]) >= 6 for branch in branches)
+    assert {
+        tuple(sorted(branch["required"]))
+        for branch in branches
+    } == {
+        tuple(sorted([
+            "calendar_kind", "recorded_date", "recorded_time",
+            "record_timezone", "longitude", "subject_gender",
+        ])),
+        tuple(sorted([
+            "calendar_kind", "recorded_lunar", "recorded_time",
+            "record_timezone", "longitude", "subject_gender",
+        ])),
+        tuple(sorted([
+            "calendar_kind", "recorded_date", "recorded_shichen",
+            "record_timezone", "longitude", "subject_gender",
+        ])),
+        tuple(sorted([
+            "calendar_kind", "recorded_date", "recorded_time_range",
+            "record_timezone", "longitude", "subject_gender",
+        ])),
+    }
+
+
+def test_fengshui_input_uses_one_discriminated_branch():
+    schema = CONTRACTS["fengshui_ask"].input_schema
+    assert schema["type"] == "object"
+    assert schema["additionalProperties"] is False
+    assert len(schema["oneOf"]) == 4
+    assert "anyOf" not in schema
+    assert {
+        branch["properties"]["mode"]["const"]
+        for branch in schema["oneOf"]
+    } == {"bazhai_chart", "bazhai_layout", "xuankong_chart", "xuankong_liunian"}
+
+
 def test_ask_outputs_are_self_contained_readings():
     for name in ("liuyao_ask", "qimen_ask"):
         output = CONTRACTS[name].output_schema["properties"]
@@ -71,6 +115,19 @@ def test_ask_outputs_are_self_contained_readings():
 def test_published_input_schemas_are_mcp_objects(name):
     """MCP SDK serializes tool arguments only for object input schemas."""
     assert CONTRACTS[name].input_schema.get("type") == "object"
+
+
+@pytest.mark.parametrize("name", sorted(CONTRACTS))
+def test_published_schemas_are_valid_json_schema(name):
+    for schema in (CONTRACTS[name].input_schema, CONTRACTS[name].output_schema):
+        Draft202012Validator.check_schema(schema)
+
+
+@pytest.mark.parametrize("name", sorted(CONTRACTS))
+def test_published_top_level_fields_have_descriptions(name):
+    for schema in (CONTRACTS[name].input_schema, CONTRACTS[name].output_schema):
+        for field, value in schema.get("properties", {}).items():
+            assert value.get("description"), f"{name}.{field}"
 
 
 @pytest.mark.parametrize("name", sorted(CONTRACTS))
@@ -200,6 +257,27 @@ def test_yongshen_contracts_publish_the_typed_core():
     assert "$defs" in selected_schema
 
 
+def test_naming_contracts_constrain_external_input_and_pool_size():
+    character = CONTRACTS["naming_character"].input_schema["properties"]["char"]
+    assert character["minLength"] == 1
+    assert character["maxLength"] == 1
+
+    pick = CONTRACTS["naming_pick"].input_schema["properties"]
+    assert pick["max_chars"]["minimum"] == 1
+    assert pick["max_chars"]["maximum"] == 500
+    assert pick["max_chars"]["default"] == 100
+    pool = CONTRACTS["naming_pick"].output_schema["properties"]["pools"]["items"]
+    assert set(pool["required"]) == {
+        "wuxing", "char_position", "role", "total_chars", "truncated", "chars"
+    }
+
+    compose = CONTRACTS["naming_compose"].input_schema["properties"]
+    assert compose["first_chars"]["items"]["minLength"] == 1
+    assert compose["first_chars"]["items"]["maxLength"] == 1
+    assert compose["second_chars"]["items"]["minLength"] == 1
+    assert compose["second_chars"]["items"]["maxLength"] == 1
+
+
 def test_event_tools_are_not_marked_idempotent():
     expected = {contract.name: contract.annotations for contract in COUNSEL_TOOLS}
     assert expected["liuyao_qigua"] == {
@@ -326,6 +404,38 @@ def test_registration_publishes_a_copy_of_the_contract_schema():
 
 
 # ── natal tool closed-args & topic routing ──────────────────────────────────
+
+def test_natal_chart_supports_compact_evidence_projection(monkeypatch):
+    from counsel.natal.tools import chart_facts
+
+    full = {
+        "subject": {
+            "standard_time": "1990-05-20T12:00:00+08:00",
+            "longitude": 116.4,
+            "gender": "male",
+        },
+        "bazi": {
+            "pillars": {"nian": {"gan": "庚", "zhi": "午", "basis": {"quote": "..."}}},
+            "evidence": [{"id": "bazi"}],
+        },
+        "ziwei": {"evidence": [{"id": "ziwei"}], "shi_er_gong": []},
+        "natal_chart_digest": "a" * 64,
+    }
+    monkeypatch.setattr(chart_facts, "_build_natal_chart", lambda _subject: full)
+
+    assert chart_facts.natal_chart({"subject": True}) == full
+    compact = chart_facts.natal_chart({"subject": True}, include_evidence=False)
+    assert compact["natal_chart_digest"] == full["natal_chart_digest"]
+    assert compact["bazi"]["pillars"]["nian"] == {"gan": "庚", "zhi": "午"}
+    assert "evidence" not in compact["bazi"]
+    assert "evidence" not in compact["ziwei"]
+
+
+def test_natal_chart_input_documents_evidence_projection():
+    field = CONTRACTS["natal_chart"].input_schema["properties"]["include_evidence"]
+    assert field["type"] == "boolean"
+    assert field["default"] is True
+    assert "digest" in field["description"]
 
 def test_natal_tools_have_closed_args():
     required = {

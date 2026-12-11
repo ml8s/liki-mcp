@@ -101,9 +101,38 @@ def test_naming_char_matches_baseline(srv, baseline):
     assert result.structured_content == baseline["char"]
 
 
+def test_naming_character_rejects_non_single_han_characters(srv):
+    for char in ("", " ", "张三", "A"):
+        result = _call(srv, "naming_character", {"char": char})
+        assert result.is_error is True, char
+        assert "invalid_arguments" in result.content[0].text
+
+
 def test_naming_compose_matches_baseline(srv, baseline):
     result = _call(srv, "naming_compose", {"first_chars": ["伟"]})
     assert result.structured_content == baseline["compose"]
+
+
+def test_naming_compose_rejects_non_single_character_items(srv):
+    result = _call(srv, "naming_compose", {"first_chars": ["伟轩"]})
+    assert result.is_error is True
+    assert "invalid_arguments" in result.content[0].text
+
+
+def test_naming_pick_limits_pool_size(srv):
+    result = _call(
+        srv,
+        "naming_pick",
+        {
+            "selected_yongshen": _selected_yongshen("水"),
+            "first_role": "yong",
+            "max_chars": 2,
+        },
+    )
+    pool = result.structured_content["pools"][0]
+    assert pool["total_chars"] == 1673
+    assert len(pool["chars"]) == 2
+    assert pool["truncated"] is True
 
 
 def test_naming_check_classifies_each_character(srv, baseline):

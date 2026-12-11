@@ -367,6 +367,22 @@ def test_counsel_tool_rejects_argument_outside_manifest_schema():
     assert "Extra inputs are not permitted" in text
 
 
+def test_missing_required_argument_uses_contract_error_prefix():
+    result = _call_tool_over_mcp(create_counsel_root_mcp(), "time_now", {})
+    assert result.is_error is True
+    text = result.content[0].text
+    assert text.startswith("Error executing tool time_now: invalid_arguments:")
+    assert "timezone: Field required" in text
+
+
+def test_fengshui_requires_one_documented_mode():
+    result = _call_tool_over_mcp(create_counsel_root_mcp(), "fengshui_ask", {})
+    assert result.is_error is True
+    text = result.content[0].text
+    assert "invalid_arguments: mode: Field required" in text
+    assert "choose one documented mode" in text
+
+
 def _probe_contract(name: str, description: str = "test known failure mapping") -> ToolContract:
     """A throwaway no-argument contract for exercising the registration adapter."""
     empty = create_model(f"{name}_input", __config__=ConfigDict(extra="forbid"))

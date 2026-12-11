@@ -65,12 +65,13 @@ class XuankongLiunianInput(XiangShanMixin):
     count: Annotated[int, Field(ge=1, le=50, description="连续查询年数。")] = 1
 
 
-FengShuiInput = (
+FengShuiInput = Annotated[
     BazhaiChartInput
     | BazhaiLayoutInput
     | XuankongChartInput
-    | XuankongLiunianInput
-)
+    | XuankongLiunianInput,
+    Field(discriminator="mode"),
+]
 
 
 class FengShuiOutput(BaseModel):

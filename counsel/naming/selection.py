@@ -6,6 +6,8 @@ from counsel.naming.wuxing import wuxing_from_chinese
 from counsel.natal.tools.errors import LikiToolError
 
 PICK_ROLES = ("yong", "xi")
+PICK_DEFAULT_CHARS = 100
+PICK_MAX_CHARS = 500
 
 
 def _normalize_selected_yongshen(selected_yongshen: object) -> SelectedYongshenPlan:
@@ -60,12 +62,15 @@ def pick_chars_by_selected_yongshen(
     selected_yongshen: object,
     first_role: str = "yong",
     second_role: str | None = None,
+    max_chars: int = PICK_DEFAULT_CHARS,
 ) -> dict:
     """按 用/喜 角色取字池；一个 role 对多个五行时返回多个 pool。"""
     _ensure_loaded()
     normalized_plan = _normalize_selected_yongshen(selected_yongshen)
     if first_role not in PICK_ROLES or (second_role is not None and second_role not in PICK_ROLES):
         raise ValueError("naming_pick 只支持 yong/xi 角色")
+    if not 1 <= max_chars <= PICK_MAX_CHARS:
+        raise ValueError(f"max_chars must be between 1 and {PICK_MAX_CHARS}")
     if second_role is None:
         if first_role != "yong":
             raise LikiToolError("单名 first_role 只能是 yong")
@@ -77,12 +82,15 @@ def pick_chars_by_selected_yongshen(
             chars = _char_by_element.get(element, [])
             if not chars:
                 raise LikiToolError(f"no characters available for wuxing {element!r}")
+            total_chars = len(chars)
             result["pools"].append(
                 {
                     "char_position": char_position,
                     "role": role,
                     "wuxing": element,
-                    "chars": [_picked(character) for character in chars],
+                    "total_chars": total_chars,
+                    "truncated": total_chars > max_chars,
+                    "chars": [_picked(character) for character in chars[:max_chars]],
                 }
             )
 

@@ -315,15 +315,26 @@ def emit_schema(annotation: Any, *, description: str | None = None) -> dict[str,
     schema = adapter.json_schema(schema_generator=ContractSchema)
     defs = schema.pop("$defs", {})
     schema = _inline_refs(schema, defs)
+    # Branches are inlined for MCP clients. A Pydantic discriminator mapping
+    # would then point to model definitions that are no longer published, so
+    # keep the standard `oneOf` and let branch `const` values discriminate.
+    if "discriminator" in schema and "oneOf" in schema:
+        schema.pop("discriminator")
     # MCP tool input schemas must be typed objects. A union whose branches are
     # all objects projects as bare anyOf; decorate it with the common object
     # type while preserving branch-specific properties and required sets.
-    if "type" not in schema and schema.get("anyOf") and all(
+    branches = schema.get("anyOf") or schema.get("oneOf")
+    if "type" not in schema and branches and all(
         isinstance(branch, dict) and branch.get("type") == "object"
-        for branch in schema["anyOf"]
+        for branch in branches
     ):
         schema["type"] = "object"
-        if all(branch.get("additionalProperties") is False for branch in schema["anyOf"]):
+        # Top-level tool arguments are exactly one object branch. `oneOf` makes
+        # that exclusivity visible to external clients; nested field unions can
+        # continue to use Pydantic's anyOf projection.
+        if "anyOf" in schema:
+            schema["oneOf"] = schema.pop("anyOf")
+        if all(branch.get("additionalProperties") is False for branch in branches):
             schema["additionalProperties"] = False
     schema = _slim_published_schema(schema)
     if description is not None and "description" not in schema:

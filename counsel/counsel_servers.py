@@ -82,7 +82,10 @@ def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
             from counsel.natal.tools.chart_facts import natal_bond, natal_chart, natal_liupan
 
             if _name == "natal_chart":
-                return natal_chart(subject=arguments["subject"])
+                return natal_chart(
+                    subject=arguments["subject"],
+                    include_evidence=arguments.get("include_evidence", True),
+                )
             if _name == "natal_liupan":
                 return natal_liupan(
                     subject=arguments["subject"],
@@ -185,6 +188,7 @@ def _add_naming_tools(server: MCPServer, policy: SurfacePolicy) -> None:
             arguments["selected_yongshen"],
             arguments.get("first_role", "yong"),
             arguments.get("second_role"),
+            max_chars=arguments.get("max_chars", 100),
         )
 
     def _compose(first_chars, second_chars=None, max_names=100):
