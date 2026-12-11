@@ -136,11 +136,11 @@ def create(
     evidence = [
         {
             "id": f"case:{evidence_id}",
-            "fact_ref": fact_ref,
+            "source_ref": source_ref,
             "layer": layer,
         }
-        for evidence_id, fact_ref, layer in evidence_specs
-        if published_factors.get(fact_ref.removeprefix("factors.")) not in (None, [], {}, "")
+        for evidence_id, source_ref, layer in evidence_specs
+        if published_factors.get(source_ref.removeprefix("factors.")) not in (None, [], {}, "")
     ]
     case = build_case(
         technique="qimen",

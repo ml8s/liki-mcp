@@ -234,7 +234,7 @@ class QimenEvidenceReference(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     id: Annotated[str, Field(min_length=1, description="稳定 evidence ID。")]
-    fact_ref: Annotated[str, Field(min_length=1, description="factors 内的事实引用。")]
+    source_ref: Annotated[str, Field(min_length=1, description="factors 内的事实引用。")]
     layer: Literal["context", "structure", "relation", "focus", "timing"] = Field(
         description="证据层级。",
     )
@@ -397,10 +397,11 @@ class QimenReadingEvidence(BaseModel):
     """Self-contained evidence returned with a one-shot Qimen reading."""
 
     model_config = ConfigDict(extra="forbid")
-    id: Annotated[str, Field(min_length=1, description="稳定 evidence ID。")]
-    fact_ref: str = Field(description="因子或断语来源引用。")
-    layer: Literal["context", "structure", "relation", "focus", "assertion"] = Field(description="证据层级。")
-    fact: object = Field(description="自包含事实内容。")
+    id: Annotated[str, Field(min_length=1)]
+    source_kind: Literal["factor", "assertion"]
+    source_ref: Annotated[str, Field(min_length=1)]
+    layer: Literal["context", "structure", "relation", "focus", "assertion"]
+    fact: object
 
 
 class QimenInterpretation(BaseModel):

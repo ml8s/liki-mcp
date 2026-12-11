@@ -139,7 +139,10 @@ def test_qimen_ask_returns_self_contained_reading():
     assert got["interpretation"]["headline"]
     assert got["evidence"]
     assert isinstance(got["timing_candidates"], list)
-    assert all(item["fact_ref"] for item in got["evidence"])
+    assert all(item["source_kind"] for item in got["evidence"])
+    assert all(item["source_ref"] for item in got["evidence"])
+    assert all(item["source_kind"] == "factor" for item in got["evidence"] if item["layer"] != "assertion")
+    assert all(item["source_ref"].startswith("factors.") for item in got["evidence"] if item["layer"] != "assertion")
     assert all("ying_qi_kind" in item for item in got["timing_candidates"])
     assert "used_evidence_ids" not in got["interpretation"]
     assert "used_timing_ids" not in got["interpretation"]
@@ -167,7 +170,8 @@ def test_qimen_special_assertion_keeps_evidence_source_and_unique_scope():
     assertion_ids = {item["id"] for item in got["special_assertions"]}
     assertions = [item for item in got["evidence"] if item["layer"] == "assertion"]
     assert assertions
-    assert {item["fact_ref"] for item in assertions} == {
+    assert all(item["source_kind"] == "assertion" for item in assertions)
+    assert {item["source_ref"] for item in assertions} == {
         f"assertion:{assertion_id}" for assertion_id in assertion_ids
     }
     included = got["scope"]["included_domains"]
@@ -179,7 +183,7 @@ def test_qimen_ask_compacts_relation_evidence_without_dropping_pairs():
     got = asyncio.run(srv.call_tool("qimen_ask", dict(QIMEN_ARGS))).structured_content
     relation = next(
         item for item in got["evidence"]
-        if item["fact_ref"] == "factors.spirit_star_relations"
+        if item["source_ref"] == "factors.spirit_star_relations"
     )
 
     assert isinstance(relation["fact"], list)

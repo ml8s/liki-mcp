@@ -52,10 +52,10 @@ def _build_scope(case: dict) -> dict:
     }
 
 
-def _fact_by_ref(case: dict, fact_ref: str):
-    if not fact_ref.startswith("factors."):
+def _fact_by_ref(case: dict, source_ref: str):
+    if not source_ref.startswith("factors."):
         return None
-    key = fact_ref.removeprefix("factors.")
+    key = source_ref.removeprefix("factors.")
     raw_key = key
     if key == "palace_wang_shuai":
         raw_key = "gong_wang_shuai"
@@ -68,10 +68,10 @@ def _fact_by_ref(case: dict, fact_ref: str):
     return public_palace_keys(case.get("factors", {}).get(raw_key))
 
 
-def _public_fact_ref(fact_ref: str) -> str:
-    if not fact_ref.startswith("factors."):
-        return fact_ref
-    key = fact_ref.removeprefix("factors.")
+def _public_source_ref(source_ref: str) -> str:
+    if not source_ref.startswith("factors."):
+        return source_ref
+    key = source_ref.removeprefix("factors.")
     if key.startswith("gong_"):
         key = "palace_" + key[len("gong_"):]
     elif key.endswith("_gong"):
@@ -154,12 +154,14 @@ def _project_evidence(case: dict, answer: dict) -> list[dict]:
             )
             if item is None:
                 continue
-            fact = item.get("fact") or _fact_by_ref(case, item.get("fact_ref", ""))
-            source = _public_fact_ref(item.get("fact_ref", ""))
+            source_ref = item["source_ref"]
+            fact = item.get("fact") or _fact_by_ref(case, source_ref)
+            source = _public_source_ref(source_ref)
             fact = _compact_relation_fact(source, public_palace_keys(fact))
             projected.append({
                 "id": evidence_id,
-                "fact_ref": source,
+                "source_kind": "factor",
+                "source_ref": source,
                 "layer": item.get("layer", "context"),
                 "fact": fact,
             })
@@ -170,7 +172,8 @@ def _project_evidence(case: dict, answer: dict) -> list[dict]:
             continue
         projected.append({
             "id": ref,
-            "fact_ref": ref,
+                "source_kind": "assertion",
+                "source_ref": ref,
             "layer": "assertion",
             "fact": assertion,
         })

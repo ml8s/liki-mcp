@@ -665,13 +665,11 @@ class LiuyaoReadingEvidence(BaseModel):
     """Self-contained evidence returned with a Liuyao reading."""
 
     model_config = ConfigDict(extra="forbid")
-    id: Annotated[str, Field(min_length=1, description="稳定 evidence ID。")]
-    source_kind: Literal[
-        "yongshen_context", "chart", "analysis", "pattern",
-        "moving_relation", "timing", "condition",
-    ] = Field(description="证据来源类别。")
-    layer: Literal["primary", "secondary", "reference", "conflict"] = Field(description="证据层级。")
-    fact: dict[str, object] = Field(description="自包含事实内容。")
+    id: Annotated[str, Field(min_length=1)]
+    source_kind: Literal["chart", "analysis"]
+    source_ref: Annotated[str, Field(min_length=1)]
+    layer: Literal["primary", "secondary", "reference"]
+    fact: object
 
 
 class LiuyaoInterpretation(BaseModel):

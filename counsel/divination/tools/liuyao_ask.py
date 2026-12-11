@@ -20,10 +20,12 @@ def _project_evidence(case: dict, answer: dict) -> list[dict]:
     projected = []
     for ref in answer.get("primary_evidence_refs", []):
         layer, item = index[ref]
-        projected.append({"id": ref, "source_kind": _source_kind(item.get("source_ref", "")), "layer": layer, "fact": item.get("fact", item)})
+        source_ref = item["source_ref"]
+        projected.append({"id": ref, "source_kind": _source_kind(source_ref), "source_ref": source_ref, "layer": layer, "fact": item.get("fact", item)})
     for ref in answer.get("secondary_evidence_refs", []):
         layer, item = index[ref]
-        projected.append({"id": ref, "source_kind": _source_kind(item.get("source_ref", "")), "layer": layer, "fact": item.get("fact", item)})
+        source_ref = item["source_ref"]
+        projected.append({"id": ref, "source_kind": _source_kind(source_ref), "source_ref": source_ref, "layer": layer, "fact": item.get("fact", item)})
     return projected
 
 
@@ -32,7 +34,7 @@ def _source_kind(source_ref: str) -> str:
         return "chart"
     if source_ref.startswith("analysis."):
         return "analysis"
-    return "analysis"
+    raise ValueError(f"unsupported liuyao evidence source_ref: {source_ref}")
 
 
 def _reading(case: dict, answer: dict) -> dict:

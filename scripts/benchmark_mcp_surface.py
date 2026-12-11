@@ -207,6 +207,12 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
     "liuyao_reading": lambda calls: (
         _nonempty(_require(calls[0], ("event",)), "liuyao event")
         + _nonempty(_require(calls[1], ("evidence",)), "liuyao evidence")
+        + [
+            failure
+            for evidence in _require(calls[1], ("evidence",))
+            for field in ("source_kind", "source_ref")
+            for failure in _nonempty(evidence.get(field), f"liuyao evidence.{field}")
+        ]
         + _nonempty(_require(calls[1], ("interpretation",)), "liuyao interpretation")
     ),
     "qimen_decision": lambda calls: (
@@ -217,9 +223,9 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
     "qimen_missing_person": lambda calls: (
         _nonempty(_require(calls[0], ("special_assertions",)), "qimen special assertions")
         + [
-            "empty assertion evidence fact_ref"
+            "empty assertion evidence source_ref"
             for evidence in _require(calls[0], ("evidence",))
-            if not evidence.get("fact_ref")
+            if not evidence.get("source_ref") or not evidence.get("source_kind")
         ]
         + (
             ["duplicate qimen included domains"]
