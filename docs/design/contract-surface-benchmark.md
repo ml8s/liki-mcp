@@ -72,3 +72,5 @@ result.
 `tests/counsel/test_surface_benchmark.py` locks scenario coverage and quality
 callback coverage. `tests/counsel/test_mingligo_contracts.py` enforces the
 public `tools/list` size budget.
+The CI-safe size budget and benchmark coverage checks run through
+`make ci`; the full HTTP benchmark remains a local or deployed-environment gate.

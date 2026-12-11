@@ -408,14 +408,3 @@ def test_natal_liupan_projected_result_validates_every_scope(scope):
     assert_public_result("natal_liupan", result)
     for drop in NATAL_FLOW_PROFILE.drop_paths:
         assert not path_exists(result.structured_content, drop.segments)
-
-
-def test_tool_surface_has_size_budget():
-    server = create_counsel_root_mcp()
-    tools = asyncio.run(server.list_tools())
-    total = sum(
-        len(tool.model_dump_json(by_alias=True, exclude_none=True).encode())
-        for tool in tools
-    )
-    assert len(tools) == 19
-    assert total <= 200_000
