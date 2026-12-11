@@ -1,7 +1,11 @@
 """六爻事件链 / 奇门 ask MCP wiring tests."""
 
 import asyncio
+import json
 
+from jsonschema import Draft202012Validator, FormatChecker
+
+from counsel.contracts import COUNSEL_TOOLS  # noqa: E402
 from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from counsel.divination.tools.divination_rpc import mingligo_data  # noqa: E402
 
@@ -90,7 +94,16 @@ def test_liuyao_ask_uses_canonical_mingligo_coins_view():
 
 def test_qimen_ask_returns_self_contained_reading():
     srv = create_counsel_root_mcp()
-    got = asyncio.run(srv.call_tool("qimen_ask", dict(QIMEN_ARGS))).structured_content
+    result = asyncio.run(srv.call_tool("qimen_ask", dict(QIMEN_ARGS)))
+    got = result.structured_content
+    contract = next(c for c in COUNSEL_TOOLS if c.name == "qimen_ask")
+    errors = list(
+        Draft202012Validator(
+            contract.output_schema,
+            format_checker=FormatChecker(),
+        ).iter_errors(got)
+    )
+    assert errors == []
     assert got["technique"] == "qimen"
     assert "reading_digest" not in got
     assert got["scope"]["focus_value"] == "career"
@@ -102,6 +115,8 @@ def test_qimen_ask_returns_self_contained_reading():
     assert "used_evidence_ids" not in got["interpretation"]
     assert "used_timing_ids" not in got["interpretation"]
     assert all("applies" not in item for item in got["judgment_assertions"])
+    assert len(result.content) == 1
+    assert json.loads(result.content[0].text) == got
 
 
 def test_qimen_ask_compacts_relation_evidence_without_dropping_pairs():

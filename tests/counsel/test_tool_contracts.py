@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from pydantic import ValidationError
 
 from counsel.contracts import COUNSEL_TOOLS, NATAL_TOOLS
@@ -53,7 +53,7 @@ def test_qimen_ask_input_uses_method_branches():
 def test_subject_candidates_input_uses_exact_branches():
     schema = CONTRACTS["subject_candidates"].input_schema
     assert schema["type"] == "object"
-    assert schema["additionalProperties"] is False
+    assert "additionalProperties" not in schema
     branches = schema["oneOf"]
     assert len(branches) == 4
     assert all(branch["additionalProperties"] is False for branch in branches)
@@ -84,13 +84,51 @@ def test_subject_candidates_input_uses_exact_branches():
 def test_fengshui_input_uses_one_discriminated_branch():
     schema = CONTRACTS["fengshui_ask"].input_schema
     assert schema["type"] == "object"
-    assert schema["additionalProperties"] is False
+    assert "additionalProperties" not in schema
     assert len(schema["oneOf"]) == 4
     assert "anyOf" not in schema
     assert {
         branch["properties"]["mode"]["const"]
         for branch in schema["oneOf"]
     } == {"bazhai_chart", "bazhai_layout", "xuankong_chart", "xuankong_liunian"}
+
+
+def test_top_level_union_inputs_accept_their_documented_branches():
+    """A root union has no root properties; branches own exact-field checks."""
+    subject = {
+        "standard_time": "1990-05-20T11:49:00+08:00",
+        "longitude": 116.4,
+        "gender": "male",
+    }
+    cases = {
+        "subject_candidates": {
+            "calendar_kind": "solar",
+            "recorded_date": "1990-05-20",
+            "recorded_time": "11:49",
+            "record_timezone": "Asia/Shanghai",
+            "longitude": 116.4,
+            "subject_gender": "male",
+        },
+        "fengshui_ask": {"mode": "bazhai_chart", "subject": subject},
+    }
+    for name, arguments in cases.items():
+        errors = list(
+            Draft202012Validator(
+                CONTRACTS[name].input_schema,
+                format_checker=FormatChecker(),
+            ).iter_errors(arguments)
+        )
+        assert errors == []
+
+
+    unknown = dict(cases["subject_candidates"])
+    unknown["unexpected"] = True
+    errors = list(
+        Draft202012Validator(
+            CONTRACTS["subject_candidates"].input_schema
+        ).iter_errors(unknown)
+    )
+    assert errors and "unexpected" in errors[0].message
 
 
 def test_ask_outputs_are_self_contained_readings():
@@ -109,6 +147,47 @@ def test_ask_outputs_are_self_contained_readings():
         assert "reading_digest" not in output
         assert "case_digest" not in output and "snapshot_digest" not in output
         assert "factors" not in output
+
+
+def test_nullable_enum_output_schemas_allow_null_branch():
+    """JSON Schema `type` and `enum` combine; constrained null unions stay anyOf."""
+    rule = CONTRACTS["qimen_ask"].output_schema["properties"]["scope"]["properties"]["rule"]
+    branches = rule["anyOf"]
+    enum_branch = next(branch for branch in branches if "enum" in branch)
+    null_branch = next(branch for branch in branches if branch.get("type") == "null")
+    assert enum_branch["type"] == "string"
+    assert enum_branch["enum"]
+    assert null_branch == {"type": "null"}
+    assert Draft202012Validator(rule).is_valid(None)
+    assert Draft202012Validator(rule).is_valid(enum_branch["enum"][0])
+    assert not Draft202012Validator(rule).is_valid("not-a-rule")
+
+
+def test_rfc3339_fixed_offset_dates_are_validated_at_runtime():
+    from counsel.contracts.natal import NatalSubjectInput
+
+    schema = (
+        CONTRACTS["bazi_yongshen"]
+        .input_schema["properties"]["subject"]["properties"]["standard_time"]
+    )
+    assert schema["type"] == "string"
+    assert schema["format"] == "date-time"
+    assert schema["pattern"]
+
+    valid = {
+        "standard_time": "1990-05-20T11:49:00+08:00",
+        "longitude": 116.4,
+        "gender": "male",
+    }
+    assert NatalSubjectInput.model_validate(valid)
+    for standard_time in (
+        "not-a-date",
+        "1990-05-20T11:49:00",
+        "1990-05-20 11:49:00+08:00",
+        "1990-05-20T11:49:00+0800",
+    ):
+        with pytest.raises(ValidationError):
+            NatalSubjectInput.model_validate({**valid, "standard_time": standard_time})
 
 
 @pytest.mark.parametrize("name", sorted(CONTRACTS))

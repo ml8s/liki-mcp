@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import inspect
+import json
 import time
 import types
 from typing import Annotated, Any, Union, get_args, get_origin
@@ -16,7 +17,7 @@ from typing import Annotated, Any, Union, get_args, get_origin
 import anyio
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import CallToolResult, ToolAnnotations
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError, create_model
 
 from counsel.metrics import observe_tool_request
@@ -186,11 +187,21 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
                         for error in exc.errors()
                     )
                     raise ToolError(f"invalid_result: {details}") from exc
-            # Structured-only wire: every contract publishes a typed outputSchema,
-            # and the duplicated text payload was removed as a size optimization.
-            # Consumers (browser, experts SDK, external agents) read
-            # structuredContent; failures still surface as text tool errors above.
-            return CallToolResult(content=[], structured_content=result)
+            # MCP recommends a text rendering alongside structuredContent for
+            # clients that have not adopted typed outputs. Project the already
+            # validated result through the same Pydantic model so the duplicate
+            # cannot drift from the structured payload.
+            text = (
+                json.dumps(
+                    output_adapter.dump_python(result, mode="json", warnings=False),
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                )
+                if output is not None
+                else None
+            )
+            content = [TextContent(type="text", text=text)] if text is not None else []
+            return CallToolResult(content=content, structured_content=result)
         except Exception as exc:
             terminal_error = exc
             raise

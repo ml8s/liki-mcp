@@ -13,7 +13,11 @@ from counsel.contracts.divination.common import (
     DivinationFollowupPolicy,
 )
 from counsel.contracts.natal import NatalSubjectInput
-from counsel.contracts.schema import ToolContract, unique_list
+from counsel.contracts.schema import (
+    RFC3339FixedOffsetDateTime,
+    ToolContract,
+    unique_list,
+)
 
 
 class QimenHourZhuanpanMethod(BaseModel):
@@ -218,9 +222,8 @@ class QimenQiJu(BaseModel):
     model_config = ConfigDict(extra="forbid")
     longitude: Annotated[float, Field(ge=-180, le=180, description="起局经度。")]
     standard_time: Annotated[
-        str,
+        RFC3339FixedOffsetDateTime,
         Field(
-            json_schema_extra={"format": "date-time"},
             description="起局地标准时间。",
         ),
     ]

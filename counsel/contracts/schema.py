@@ -11,16 +11,40 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Annotated, Any, TypeVar
 
 from pydantic import AfterValidator, TypeAdapter
 from pydantic.json_schema import GenerateJsonSchema
+from pydantic_core import CoreSchema, core_schema
 
 T = TypeVar("T")
 
 #: JSON Schema keyword Pydantic does not project on its own.
 _UNIQUE_ITEMS = "uniqueItems"
+_RFC3339_FIXED_OFFSET_PATTERN = re.compile(
+    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+    r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$"
+)
+# These constraints can also match a null instance, so `[null, T]` must stay a
+# union instead of being compacted into a nullable type array.
+_NULL_UNSAFE_SCHEMA_KEYWORDS = frozenset(
+    {
+        "const",
+        "enum",
+        "allOf",
+        "anyOf",
+        "oneOf",
+        "not",
+        "if",
+        "then",
+        "else",
+        "$ref",
+        "$dynamicRef",
+    }
+)
 # Reader-facing metadata can remain beside a `$ref` so the field still explains
 # itself without requiring the client to dereference the shared definition.
 _REF_READER_METADATA = {"description", "title", "default", "examples"}
@@ -48,6 +72,45 @@ def _reject_duplicates(values: list[Any]) -> list[Any]:
 
 #: ``unique_list[T]`` = ``list[T]`` with ``uniqueItems: true`` semantics.
 unique_list = Annotated[list[T], UniqueItems(), AfterValidator(_reject_duplicates)]
+
+
+def _validate_rfc3339_fixed_offset(value: str) -> str:
+    """Require the RFC3339 fixed-offset form promised by published schemas."""
+    if _RFC3339_FIXED_OFFSET_PATTERN.fullmatch(value) is None:
+        raise ValueError("value must be an RFC3339 date-time with a fixed offset")
+    try:
+        datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("value must be a valid RFC3339 date-time") from exc
+    return value
+
+
+class RFC3339FixedOffsetDateTime:
+    """A string carrying an RFC3339 date-time with an explicit fixed offset.
+
+    Pydantic does not validate ``format: date-time`` annotations. This marker
+    keeps the wire type a string while making runtime validation and the JSON
+    Schema projection agree.
+    """
+
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, _source: Any, _handler: Any
+    ) -> CoreSchema:
+        return core_schema.no_info_after_validator_function(
+            _validate_rfc3339_fixed_offset,
+            core_schema.str_schema(),
+        )
+
+    @classmethod
+    def __get_pydantic_json_schema__(
+        cls, _schema: Any, _handler: Any
+    ) -> dict[str, Any]:
+        return {
+            "type": "string",
+            "format": "date-time",
+            "pattern": _RFC3339_FIXED_OFFSET_PATTERN.pattern,
+        }
 
 
 def _inline_refs(
@@ -85,7 +148,11 @@ def _normalize_nullable_any_of(node: Any) -> None:
                 non_null = branch
             if null_count == 1 and isinstance(non_null, dict):
                 kind = non_null.get("type")
-                if isinstance(kind, str) and kind != "null":
+                if (
+                    isinstance(kind, str)
+                    and kind != "null"
+                    and not _NULL_UNSAFE_SCHEMA_KEYWORDS.intersection(non_null)
+                ):
                     replacement = {
                         key: value for key, value in non_null.items() if key != "type"
                     }
@@ -331,11 +398,12 @@ def emit_schema(annotation: Any, *, description: str | None = None) -> dict[str,
         schema["type"] = "object"
         # Top-level tool arguments are exactly one object branch. `oneOf` makes
         # that exclusivity visible to external clients; nested field unions can
-        # continue to use Pydantic's anyOf projection.
+        # continue to use Pydantic's anyOf projection. The root has no
+        # properties of its own, so branch-level `additionalProperties: false`
+        # must own extra-field rejection; a root-level copy would reject every
+        # branch property under JSON Schema semantics.
         if "anyOf" in schema:
             schema["oneOf"] = schema.pop("anyOf")
-        if all(branch.get("additionalProperties") is False for branch in branches):
-            schema["additionalProperties"] = False
     schema = _slim_published_schema(schema)
     if description is not None and "description" not in schema:
         schema["description"] = description

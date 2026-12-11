@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from counsel.contracts.common import EventContext
 from counsel.contracts.divination.common import DivinationConflict
-from counsel.contracts.schema import ToolContract
+from counsel.contracts.schema import RFC3339FixedOffsetDateTime, ToolContract
 
 LIUYAO_YONGSHEN_NAMES = ["父母", "兄弟", "官鬼", "妻财", "子孙", "世爻", "应爻"]
 
@@ -67,9 +67,10 @@ class LiuyaoQiguaContext(BaseModel):
     """Canonical immutable qigua context bound at casting time."""
 
     model_config = ConfigDict(extra="forbid")
-    shi_jian: Annotated[str, Field(json_schema_extra={"format": "date-time"})] = Field(
-        description="起卦地标准时间 RFC3339（无 DST）。",
-    )
+    shi_jian: Annotated[
+        RFC3339FixedOffsetDateTime,
+        Field(description="起卦地标准时间 RFC3339（无 DST）。"),
+    ]
     jing_du: Annotated[float, Field(ge=-180, le=180)] = Field(
         description="起卦地经度（-180..180）。",
     )

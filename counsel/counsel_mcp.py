@@ -5,6 +5,7 @@ aggregate surface. Bazi/ziwei/liuyao/qimen/naming are internal technique
 groups, not separate products or experts.
 """
 
+import json
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -24,6 +25,30 @@ from counsel.metrics import render_metrics  # noqa: E402
 from counsel.runtime.policies import FREE_POLICY, SurfacePolicy  # noqa: E402
 
 logger = logging.getLogger(__name__)
+
+
+async def _jsonrpc_request_id(receive) -> str | int | None:
+    """Read the request ID before rejecting a JSON-RPC request at the edge."""
+    chunks: list[bytes] = []
+    while True:
+        message = await receive()
+        if message["type"] == "http.request":
+            chunks.append(message.get("body", b""))
+            if not message.get("more_body", False):
+                break
+        elif message["type"] == "http.disconnect":
+            return None
+
+    try:
+        request = json.loads(b"".join(chunks))
+        request_id = request.get("id") if isinstance(request, dict) else None
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if isinstance(request_id, str):
+        return request_id
+    if isinstance(request_id, int) and not isinstance(request_id, bool):
+        return request_id
+    return None
 
 
 def _prewarm_caches() -> None:
@@ -123,10 +148,11 @@ def make_counsel_app(policy: SurfacePolicy = FREE_POLICY):
                 "",
             )
             if method == "subscriptions/listen":
+                request_id = await _jsonrpc_request_id(receive)
                 await JSONResponse(
                     {
                         "jsonrpc": "2.0",
-                        "id": None,
+                        "id": request_id,
                         "error": {
                             "code": -32601,
                             "message": "method not found: subscriptions/listen",

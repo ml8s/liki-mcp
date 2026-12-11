@@ -712,7 +712,10 @@ def test_counsel_mcp_does_not_advertise_change_streams():
     assert not capabilities.get("resources", {}).get("subscribe", False)
 
     assert listen[0] == 404
-    assert json.loads(listen[1])["error"]["code"] == -32601
+    response = json.loads(listen[1])
+    assert response["jsonrpc"] == "2.0"
+    assert response["id"] == 2
+    assert response["error"]["code"] == -32601
     assert get[0] == 405
 
 

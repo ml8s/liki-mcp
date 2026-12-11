@@ -11,7 +11,11 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
 from counsel.contracts.bazi import BaziChart
 from counsel.contracts.common import FlowWindow
-from counsel.contracts.schema import ToolContract, unique_list
+from counsel.contracts.schema import (
+    RFC3339FixedOffsetDateTime,
+    ToolContract,
+    unique_list,
+)
 from counsel.contracts.yongshen import SelectedYongShen
 from counsel.contracts.ziwei import ZiweiChart, ZiweiDaXianStep
 
@@ -19,10 +23,8 @@ from counsel.contracts.ziwei import ZiweiChart, ZiweiDaXianStep
 class NatalSubjectInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     standard_time: Annotated[
-        str,
+        RFC3339FixedOffsetDateTime,
         Field(
-            min_length=1,
-            json_schema_extra={"format": "date-time"},
             description="出生地标准时间，RFC3339 fixed offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
         ),
     ]
