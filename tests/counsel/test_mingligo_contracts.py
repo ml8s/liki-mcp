@@ -1,4 +1,4 @@
-"""Lock the synced MingliGo domain contracts and their Counsel projections."""
+"""Lock the synced MingliGo domain contracts and their public projections."""
 
 import asyncio
 import json
@@ -8,7 +8,16 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from counsel.contracts import COUNSEL_TOOLS
-from counsel.contracts.product_projection import PRODUCT_DROP_FIELDS
+from counsel.contracts.product_projection import (
+    ARRAY,
+    FENGSHUI_PROFILE,
+    HUANGLI_DAYS_PROFILE,
+    INTERNAL_FIELD_NAMES,
+    NATAL_BOND_PROFILE,
+    NATAL_CHART_PROFILE,
+    NATAL_FLOW_PROFILE,
+    ArrayItem,
+)
 from counsel.contracts.upstream import source_identity
 from counsel.counsel_mcp import create_counsel_root_mcp
 
@@ -20,6 +29,72 @@ SNAPSHOT_PATH = (
 )
 SNAPSHOT = SNAPSHOT_PATH.read_text(encoding="utf-8")
 DOCUMENT = json.loads(SNAPSHOT)
+SUBJECT = {
+    "standard_time": "1990-05-20T11:49:00+08:00",
+    "longitude": 116.4,
+    "gender": "male",
+}
+SECOND_SUBJECT = {
+    "standard_time": "1992-08-15T15:30:00+08:00",
+    "longitude": 116.4,
+    "gender": "female",
+}
+
+PROJECTED_TOOLS = {
+    "huangli_ask",
+    "fengshui_ask",
+    "natal_chart",
+    "natal_liupan",
+    "natal_bond",
+}
+
+
+def path_exists(node, segments, root=None):
+    if not segments:
+        return True
+    if root is None:
+        root = node
+    if isinstance(node, dict) and "$ref" in node and "properties" not in node:
+        target = root
+        for part in node["$ref"][2:].split("/"):
+            target = target[part]
+        return path_exists(target, segments, root)
+    if isinstance(node, dict) and "oneOf" in node and "properties" not in node:
+        return any(path_exists(branch, segments, root) for branch in node["oneOf"])
+    segment, remaining = segments[0], segments[1:]
+    if isinstance(segment, ArrayItem):
+        return isinstance(node, list) and any(
+            path_exists(item, remaining, root) for item in node
+        )
+    return isinstance(node, dict) and segment in node and path_exists(
+        node[segment], remaining, root
+    )
+
+
+def assert_public_result(contract_name, result):
+    assert result.is_error is False, (contract_name, result.content)
+    errors = list(
+        Draft202012Validator(CONTRACTS[contract_name].output_schema).iter_errors(
+            result.structured_content
+        )
+    )
+    assert errors == []
+    assert len(result.content) == 1
+    assert json.loads(result.content[0].text) == result.structured_content
+    if contract_name in PROJECTED_TOOLS:
+        assert_no_internal_fields(result.structured_content)
+
+
+def assert_no_internal_fields(node):
+    if isinstance(node, dict):
+        properties = node.get("properties")
+        if isinstance(properties, dict):
+            assert not INTERNAL_FIELD_NAMES.intersection(properties)
+        for value in node.values():
+            assert_no_internal_fields(value)
+    elif isinstance(node, list):
+        for value in node:
+            assert_no_internal_fields(value)
 
 
 def test_snapshot_is_generated_from_json_schema_2020_12():
@@ -56,36 +131,56 @@ def test_snapshot_schemas_are_valid():
     ],
 )
 def test_proxy_outputs_publish_mingligo_components_unchanged(tool, component):
-    assert CONTRACTS[tool].output_schema == DOCUMENT["schemas"][component]
+    published = dict(CONTRACTS[tool].output_schema)
+    published.pop("description", None)
+    assert published == DOCUMENT["schemas"][component]
 
 
-def test_public_fact_schemas_remove_internal_derivation_fields():
-    from counsel.contracts.product_projection import PRODUCT_DROP_FIELDS, project_schema
-
-    tools = (
-        "huangli_ask",
-        "fengshui_ask",
-        "natal_chart",
-        "natal_liupan",
-        "natal_bond",
+def test_projection_profiles_are_path_scoped_and_explicit():
+    assert HUANGLI_DAYS_PROFILE.drop_paths[0].segments == (
+        "days",
+        ARRAY,
+        "evidence",
     )
+    assert FENGSHUI_PROFILE.drop_paths[0].segments == ("data", "evidence")
+    assert len(NATAL_CHART_PROFILE.drop_paths) == 17
+    assert len(NATAL_BOND_PROFILE.drop_paths) == 3
+    assert len(NATAL_FLOW_PROFILE.drop_paths) == 1
+    assert NATAL_FLOW_PROFILE.drop_paths[0].optional is True
 
-    def walk(node):
-        if isinstance(node, dict):
-            properties = node.get("properties")
-            if isinstance(properties, dict):
-                assert not PRODUCT_DROP_FIELDS.intersection(properties)
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
 
-    for tool in tools:
-        walk(CONTRACTS[tool].output_schema)
-    assert CONTRACTS["huangli_ask"].output_schema == project_schema(
-        DOCUMENT["schemas"]["HuangliDaysOutput"]
+def test_public_fact_schemas_remove_declared_internal_paths_only():
+    for tool in PROJECTED_TOOLS:
+        assert_no_internal_fields(CONTRACTS[tool].output_schema)
+
+    huangli = CONTRACTS["huangli_ask"].output_schema
+    assert not path_exists(
+        huangli,
+        (
+            "days",
+            ARRAY,
+            "evidence",
+        ),
     )
+    assert "evidence" not in huangli["properties"]["days"]["items"]["properties"]
+
+    fengshui = CONTRACTS["fengshui_ask"].output_schema
+    for drop in FENGSHUI_PROFILE.drop_paths:
+        assert not path_exists(fengshui, drop.segments), drop.segments
+
+    chart = CONTRACTS["natal_chart"].output_schema
+    for drop in NATAL_CHART_PROFILE.drop_paths:
+        assert not path_exists(chart, drop.segments), drop.segments
+    assert "pillars" in chart["$defs"]["BaziChartOutput"]["properties"]
+    assert "shi_er_gong" in chart["$defs"]["ZiweiChartOutput"]["properties"]
+
+    bond = CONTRACTS["natal_bond"].output_schema
+    for drop in NATAL_BOND_PROFILE.drop_paths:
+        assert not path_exists(bond, drop.segments), drop.segments
+
+    flow = CONTRACTS["natal_liupan"].output_schema
+    for drop in NATAL_FLOW_PROFILE.drop_paths:
+        assert not path_exists(flow, drop.segments), drop.segments
 
 
 def test_city_output_describes_the_real_boundary_fact():
@@ -128,18 +223,6 @@ def test_fengshui_output_uses_one_typed_view_per_mode():
     assert set(schema["$defs"]) == set(expected.values())
 
 
-def test_natal_chart_projects_both_full_canonical_views():
-    schema = CONTRACTS["natal_chart"].output_schema
-    bazi = schema["$defs"]["BaziChartOutput"]
-    ziwei = schema["$defs"]["ZiweiChartOutput"]
-    assert {"pillars", "da_yun"} <= set(bazi["properties"])
-    assert "shi_er_gong" in ziwei["properties"]
-    assert schema["properties"]["subject"] == DOCUMENT["schemas"]["BaziChartInput"][
-        "properties"
-    ]["subject"]
-    assert schema["properties"]["natal_chart_digest"]["pattern"] == "^[a-f0-9]{64}$"
-
-
 def test_natal_bond_and_flow_outputs_have_no_domain_dicts():
     bond = CONTRACTS["natal_bond"].output_schema
     assert bond["properties"]["bazi"]["$ref"] == "#/$defs/BaziBondOutput"
@@ -157,11 +240,6 @@ def test_natal_bond_and_flow_outputs_have_no_domain_dicts():
 
 
 def test_mingligo_backed_results_validate_published_contracts():
-    subject = {
-        "standard_time": "1990-05-20T11:49:00+08:00",
-        "longitude": 116.4,
-        "gender": "male",
-    }
     cases = {
         "time_now": {"timezone": "Asia/Shanghai"},
         "city_info": {"city": "北京", "locale": "zh-Hans"},
@@ -173,25 +251,16 @@ def test_mingligo_backed_results_validate_published_contracts():
             "longitude": 116.4,
             "subject_gender": "male",
         },
-        "natal_chart": {"subject": subject},
+        "natal_chart": {"subject": SUBJECT},
         "natal_liupan": {
-            "subject": subject,
+            "subject": SUBJECT,
             "window": {
                 "scope": "liu_nian",
                 "start": {"date": "2026-01-01", "timezone": "Asia/Shanghai"},
                 "count": 1,
             },
         },
-        "natal_bond": {
-            "subjects": {
-                "a": subject,
-                "b": {
-                    "standard_time": "1992-08-15T15:30:00+08:00",
-                    "longitude": 116.4,
-                    "gender": "female",
-                },
-            }
-        },
+        "natal_bond": {"subjects": {"a": SUBJECT, "b": SECOND_SUBJECT}},
         "huangli_ask": {
             "event": "travel",
             "window": {
@@ -200,7 +269,7 @@ def test_mingligo_backed_results_validate_published_contracts():
                 "count": 1,
             },
         },
-        "fengshui_ask": {"mode": "bazhai_chart", "subject": subject},
+        "fengshui_ask": {"mode": "bazhai_chart", "subject": SUBJECT},
     }
     server = create_counsel_root_mcp()
 
@@ -210,27 +279,83 @@ def test_mingligo_backed_results_validate_published_contracts():
             for name, arguments in cases.items()
         }
 
-    results = asyncio.run(call_all())
-    projected_tools = {"huangli_ask", "fengshui_ask", "natal_chart", "natal_liupan", "natal_bond"}
+    for name, result in asyncio.run(call_all()).items():
+        assert_public_result(name, result)
 
-    def walk(node):
-        if isinstance(node, dict):
-            assert not PRODUCT_DROP_FIELDS.intersection(node)
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
 
-    for name, result in results.items():
-        assert result.is_error is False, (name, result.content)
-        schema = CONTRACTS[name].output_schema
-        errors = [
-            f"{list(error.absolute_path)}: {error.message}"
-            for error in Draft202012Validator(schema).iter_errors(
-                result.structured_content
-            )
-        ]
-        assert errors == [], name
-        if name in projected_tools:
-            walk(result.structured_content)
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"mode": "bazhai_chart", "subject": SUBJECT},
+        {
+            "mode": "bazhai_layout",
+            "ming_gua": "坎",
+            "men_gua": "坎",
+            "master_gua": "坎",
+            "stove_gua": "坎",
+        },
+        {
+            "mode": "xuankong_chart",
+            "zuo_shan": 0,
+            "xiang_shan": 12,
+            "start": {
+                "date": "2026-10-01",
+                "time": "10:00",
+                "timezone": "Asia/Shanghai",
+            },
+        },
+        {
+            "mode": "xuankong_liunian",
+            "zuo_shan": 0,
+            "xiang_shan": 12,
+            "start": {
+                "date": "2026-10-01",
+                "time": "10:00",
+                "timezone": "Asia/Shanghai",
+            },
+            "count": 1,
+        },
+    ],
+    ids=("bazhai_chart", "bazhai_layout", "xuankong_chart", "xuankong_liunian"),
+)
+def test_fengshui_projected_result_validates_every_mode(arguments):
+    server = create_counsel_root_mcp()
+    result = asyncio.run(server.call_tool("fengshui_ask", arguments))
+    assert_public_result("fengshui_ask", result)
+    assert not path_exists(result.structured_content, ("data", "evidence"))
+
+
+@pytest.mark.parametrize(
+    "scope",
+    ["liu_nian", "liu_yue", "liu_ri", "liu_shi"],
+)
+def test_natal_liupan_projected_result_validates_every_scope(scope):
+    arguments = {
+        "subject": SUBJECT,
+        "window": {
+            "scope": scope,
+            "start": {
+                "date": "2026-10-01",
+                "timezone": "Asia/Shanghai",
+                **({"time": "10:00"} if scope == "liu_shi" else {}),
+            },
+            "count": 1,
+            "longitude": 116.4,
+        },
+    }
+    server = create_counsel_root_mcp()
+    result = asyncio.run(server.call_tool("natal_liupan", arguments))
+    assert_public_result("natal_liupan", result)
+    for drop in NATAL_FLOW_PROFILE.drop_paths:
+        assert not path_exists(result.structured_content, drop.segments)
+
+
+def test_tool_surface_has_size_budget():
+    server = create_counsel_root_mcp()
+    tools = asyncio.run(server.list_tools())
+    total = sum(
+        len(tool.model_dump_json(by_alias=True, exclude_none=True).encode())
+        for tool in tools
+    )
+    assert len(tools) == 19
+    assert total <= 250_000

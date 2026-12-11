@@ -158,20 +158,27 @@ class ProjectedJSONSchemaContract(JSONSchemaContract):
     def __init__(
         self,
         source_schema_provider: Any,
-        public_schema_provider: Any,
-        project: Any,
+        profile: Any,
         *,
         schema_name: str,
         description: str | None = None,
     ):
         super().__init__(
-            public_schema_provider,
+            lambda: profile.project_schema(source_schema_provider()),
             schema_name=schema_name,
             description=description,
         )
         self._source_schema_provider = source_schema_provider
-        self._project = project
+        self._profile = profile
         self._source_validator: Draft202012Validator | None = None
+
+    @property
+    def published_schema(self) -> dict[str, Any]:
+        """Publish the projected schema with explicit product wording."""
+        schema = super().published_schema
+        if self._description is not None:
+            schema["description"] = self._description
+        return schema
 
     def _source_contract_validator(self) -> Draft202012Validator:
         if self._source_validator is None:
@@ -203,7 +210,7 @@ class ProjectedJSONSchemaContract(JSONSchemaContract):
                 details,
             )
 
-        projected = self._project(copy.deepcopy(value))
+        projected = self._profile.project_value(value)
         public_errors = sorted(
             self._contract_validator().iter_errors(projected),
             key=lambda error: [str(part) for part in error.absolute_path],
@@ -593,6 +600,8 @@ class ToolContract:
         if isinstance(published, dict):
             if self._output_schema is None:
                 self._output_schema = copy.deepcopy(published)
+                if self.output_description is not None and "description" not in self._output_schema:
+                    self._output_schema["description"] = self.output_description
             return self._output_schema
         if self._output_schema is None:
             self._output_schema = emit_schema(self.output, description=self.output_description)

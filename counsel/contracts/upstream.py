@@ -1,10 +1,4 @@
-"""Canonical MingliGo contract projections used by Counsel MCP tools.
-
-MingliGo owns these schemas. The checked-in snapshot is generated from
-MingliGo's OpenAPI document. Exact proxy views use a component unchanged;
-product views validate the canonical source first and then publish a typed,
-closed projection of that same value.
-"""
+"""Canonical MingliGo contracts and their public product projections."""
 
 from __future__ import annotations
 
@@ -14,7 +8,13 @@ from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
 
-from counsel.contracts.product_projection import project_schema, project_value
+from counsel.contracts.product_projection import (
+    FENGSHUI_PROFILE,
+    NATAL_BOND_PROFILE,
+    NATAL_CHART_PROFILE,
+    NATAL_FLOW_PROFILE,
+    ProjectionProfile,
+)
 from counsel.contracts.schema import (
     JSONSchemaContract,
     ProjectedJSONSchemaContract,
@@ -67,21 +67,21 @@ def upstream_view(component: str, *, description: str | None = None) -> JSONSche
 
 def projected_upstream_view(
     component: str,
+    profile: ProjectionProfile,
     *,
     description: str | None = None,
 ) -> ProjectedJSONSchemaContract:
-    """Publish a typed product projection of one canonical MingliGo view."""
+    """Publish a typed, path-scoped projection of one canonical component."""
     return ProjectedJSONSchemaContract(
         lambda: component_schema(component),
-        lambda: project_schema(component_schema(component)),
-        project_value,
+        profile,
         schema_name=f"Counsel.{component}",
         description=description,
     )
 
 
-@lru_cache(maxsize=2)
-def _fengshui_schema(public: bool) -> dict[str, Any]:
+@lru_cache(maxsize=1)
+def _fengshui_schema() -> dict[str, Any]:
     modes = (
         ("bazhai_chart", "BazhaiChartOutput"),
         ("bazhai_layout", "BazhaiLayoutOutput"),
@@ -89,12 +89,7 @@ def _fengshui_schema(public: bool) -> dict[str, Any]:
         ("xuankong_liunian", "XuankongLiunianOutput"),
     )
     definitions = {
-        definition: (
-            project_schema(component_schema(definition))
-            if public
-            else component_schema(definition)
-        )
-        for _, definition in modes
+        definition: component_schema(definition) for _, definition in modes
     }
     branches = []
     for mode, definition in modes:
@@ -111,7 +106,7 @@ def _fengshui_schema(public: bool) -> dict[str, Any]:
         )
     return {
         "type": "object",
-        "description": "风水确定性领域事实；data 由 mode 选择唯一产品事实投影。",
+        "description": "风水确定性领域事实；data 由 mode 选择唯一 canonical View。",
         "oneOf": branches,
         "$defs": definitions,
     }
@@ -119,37 +114,33 @@ def _fengshui_schema(public: bool) -> dict[str, Any]:
 
 def fengshui_view() -> ProjectedJSONSchemaContract:
     return ProjectedJSONSchemaContract(
-        lambda: _fengshui_schema(False),
-        lambda: _fengshui_schema(True),
-        project_value,
+        _fengshui_schema,
+        FENGSHUI_PROFILE,
         schema_name="Counsel.fengshui_ask",
+        description="风水确定性产品事实；内部推导依据不发布。",
     )
 
 
-@lru_cache(maxsize=2)
-def _natal_chart_schema(public: bool) -> dict[str, Any]:
-    bazi = component_schema("BaziChartOutput")
-    ziwei = component_schema("ZiweiChartOutput")
-    if public:
-        bazi = project_schema(bazi)
-        ziwei = project_schema(ziwei)
+@lru_cache(maxsize=1)
+def _natal_chart_schema() -> dict[str, Any]:
     subject = copy.deepcopy(component_schema("BaziChartInput"))["properties"]["subject"]
+    ziwei = component_schema("ZiweiChartOutput")
     daxian = copy.deepcopy(ziwei["properties"]["da_xian"])
     return {
         "type": "object",
         "additionalProperties": False,
-        "description": "跨体系本命盘确定性产品事实；内部依据字段不对外发布。",
+        "description": "跨体系本命盘 canonical 事实。",
         "required": [
             "subject", "bazi", "ziwei", "ziwei_daxian", "natal_chart_digest",
         ],
         "properties": {
             "subject": subject,
             "bazi": {
-                "description": "八字盘面产品事实。",
+                "description": "八字盘面 canonical 事实。",
                 "$ref": "#/$defs/BaziChartOutput",
             },
             "ziwei": {
-                "description": "紫微盘面产品事实。",
+                "description": "紫微盘面 canonical 事实。",
                 "$ref": "#/$defs/ZiweiChartOutput",
             },
             "ziwei_daxian": daxian,
@@ -160,7 +151,7 @@ def _natal_chart_schema(public: bool) -> dict[str, Any]:
             },
         },
         "$defs": {
-            "BaziChartOutput": bazi,
+            "BaziChartOutput": component_schema("BaziChartOutput"),
             "ZiweiChartOutput": ziwei,
         },
     }
@@ -168,53 +159,48 @@ def _natal_chart_schema(public: bool) -> dict[str, Any]:
 
 def natal_chart_view() -> ProjectedJSONSchemaContract:
     return ProjectedJSONSchemaContract(
-        lambda: _natal_chart_schema(False),
-        lambda: _natal_chart_schema(True),
-        project_value,
+        _natal_chart_schema,
+        NATAL_CHART_PROFILE,
         schema_name="Counsel.natal_chart",
+        description="跨体系本命盘产品事实；内部推导依据不发布。",
     )
 
 
-@lru_cache(maxsize=2)
-def _natal_bond_schema(public: bool) -> dict[str, Any]:
-    bazi = component_schema("BaziBondOutput")
-    ziwei = component_schema("ZiweiBondOutput")
-    if public:
-        bazi = project_schema(bazi)
-        ziwei = project_schema(ziwei)
+@lru_cache(maxsize=1)
+def _natal_bond_schema() -> dict[str, Any]:
     return {
         "type": "object",
         "additionalProperties": False,
-        "description": "跨人合盘确定性产品事实；关系断语不包含在此事实层。",
+        "description": "跨人合盘 canonical 事实；关系断语不包含在此事实层。",
         "required": ["bazi", "ziwei"],
         "properties": {
             "bazi": {
-                "description": "八字合盘产品事实。",
+                "description": "八字合盘 canonical 事实。",
                 "$ref": "#/$defs/BaziBondOutput",
             },
             "ziwei": {
-                "description": "紫微合盘产品事实。",
+                "description": "紫微合盘 canonical 事实。",
                 "$ref": "#/$defs/ZiweiBondOutput",
             },
         },
         "$defs": {
-            "BaziBondOutput": bazi,
-            "ZiweiBondOutput": ziwei,
+            "BaziBondOutput": component_schema("BaziBondOutput"),
+            "ZiweiBondOutput": component_schema("ZiweiBondOutput"),
         },
     }
 
 
 def natal_bond_view() -> ProjectedJSONSchemaContract:
     return ProjectedJSONSchemaContract(
-        lambda: _natal_bond_schema(False),
-        lambda: _natal_bond_schema(True),
-        project_value,
+        _natal_bond_schema,
+        NATAL_BOND_PROFILE,
         schema_name="Counsel.natal_bond",
+        description="跨人合盘产品事实；内部推导依据不发布。",
     )
 
 
-@lru_cache(maxsize=2)
-def _flow_schema(public: bool) -> dict[str, Any]:
+@lru_cache(maxsize=1)
+def _flow_schema() -> dict[str, Any]:
     scopes = (
         ("liu_nian", "LiuNian", "BaziLiunianOutput", "ZiweiLiunianOutput"),
         ("liu_yue", "LiuYue", "BaziLiuyueOutput", "ZiweiLiuyueOutput"),
@@ -231,9 +217,6 @@ def _flow_schema(public: bool) -> dict[str, Any]:
         ziwei_item = copy.deepcopy(
             component_schema(ziwei_component)["properties"][scope]["items"]
         )
-        if public:
-            bazi_item = project_schema(bazi_item)
-            ziwei_item = project_schema(ziwei_item)
         bazi_name = f"Bazi{label}Item"
         ziwei_name = f"Ziwei{label}Item"
         definitions[bazi_name] = bazi_item
@@ -266,7 +249,7 @@ def _flow_schema(public: bool) -> dict[str, Any]:
         )
     return {
         "type": "object",
-        "description": "八字 / 紫微成对流盘产品事实；scope 选择两条 canonical 序列的产品投影。",
+        "description": "八字 / 紫微成对流盘 canonical 事实；scope 选择两条序列。",
         "oneOf": branches,
         "$defs": definitions,
     }
@@ -274,8 +257,8 @@ def _flow_schema(public: bool) -> dict[str, Any]:
 
 def natal_liupan_view() -> ProjectedJSONSchemaContract:
     return ProjectedJSONSchemaContract(
-        lambda: _flow_schema(False),
-        lambda: _flow_schema(True),
-        project_value,
+        _flow_schema,
+        NATAL_FLOW_PROFILE,
         schema_name="Counsel.natal_liupan",
+        description="八字 / 紫微成对流盘产品事实；内部推导依据不发布。",
     )

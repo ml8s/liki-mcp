@@ -276,7 +276,7 @@ class NatalLiupanInput(BaseModel):
 
 
 TOOL_NATAL_CHART_DESCRIPTION = (
-    "schema 合法的已归一化出生主体 → 八字与紫微完整本命盘事实。"
+    "schema 合法的已归一化出生主体 → 八字与紫微本命盘产品事实。"
     "subject 来自用户明确事实或 subject_candidates 候选；多候选须先确认。"
     "本方法只返回确定性盘面事实，不做断语。本命断语用 natal_query。"
     "输出为产品事实投影：内部推导依据不发布，natal_chart_digest 仍锁定完整本命盘。"

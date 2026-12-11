@@ -53,10 +53,11 @@ OpenAPI document. Product outputs may compose multiple canonical views behind a
 closed envelope, but they must not replace a canonical view with
 `dict[str, Any]` or silently accept undeclared fields.
 
-The product boundary uses one deterministic projection per public tool. It does
-not expose a `full` / `compact` switch: the projected schema is the tool's
-formal output contract, while the canonical source schema remains an internal
-validation gate.
+The product boundary uses one deterministic, path-scoped projection per public
+tool. It does not expose a `full` / `compact` switch: the projected schema is the
+tool's formal output contract, while the canonical source schema remains an
+internal validation gate. A missing required projection path is a contract error;
+optional paths are explicit and reserved for documented branch variance.
 
 ## Current scope
 

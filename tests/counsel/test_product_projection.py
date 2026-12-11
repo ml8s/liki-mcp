@@ -1,11 +1,11 @@
-"""Tests for the canonical-to-product projection boundary."""
+"""Tests for path-scoped canonical-to-product projection."""
 
 import pytest
 
 from counsel.contracts.product_projection import (
-    PRODUCT_DROP_FIELDS,
-    project_schema,
-    project_value,
+    ARRAY,
+    DropPath,
+    ProjectionProfile,
 )
 from counsel.contracts.schema import (
     JSONSchemaContractValidationError,
@@ -13,41 +13,14 @@ from counsel.contracts.schema import (
 )
 
 
-def test_projection_removes_the_same_schema_and_value_fields():
+def test_projection_removes_the_same_schema_and_value_paths():
     schema = {
         "type": "object",
         "additionalProperties": False,
-        "required": ["name", "evidence", "rule_basis"],
+        "required": ["name", "basis", "items"],
         "properties": {
             "name": {"type": "string"},
-            "evidence": {"type": "string"},
-            "rule_basis": {"type": "string"},
-        },
-    }
-    value = {
-        "name": "fact",
-        "evidence": "source",
-        "rule_basis": "derivation",
-    }
-
-    projected_schema = project_schema(schema)
-    projected_value = project_value(value)
-
-    assert projected_schema["required"] == ["name"]
-    assert set(projected_schema["properties"]) == {"name"}
-    assert projected_value == {"name": "fact"}
-    assert schema["required"] == ["name", "evidence", "rule_basis"]
-    assert value == {
-        "name": "fact",
-        "evidence": "source",
-        "rule_basis": "derivation",
-    }
-
-
-def test_projection_traverses_arrays_and_nested_objects():
-    schema = {
-        "type": "object",
-        "properties": {
+            "basis": {"type": "string"},
             "items": {
                 "type": "array",
                 "items": {
@@ -56,44 +29,135 @@ def test_projection_traverses_arrays_and_nested_objects():
                     "properties": {
                         "id": {"type": "string"},
                         "basis": {"type": "string"},
+                        "unrelated_basis": {"type": "string"},
                     },
+                },
+            },
+        },
+    }
+    value = {
+        "name": "fact",
+        "basis": "source",
+        "items": [
+            {"id": "one", "basis": "quote", "unrelated_basis": "keep"},
+            {"id": "two", "basis": "quote", "unrelated_basis": "keep"},
+        ],
+    }
+    profile = ProjectionProfile(
+        name="test.product",
+        drop_paths=(
+            DropPath(("basis",)),
+            DropPath(("items", ARRAY, "basis")),
+        ),
+    )
+
+    projected_schema = profile.project_schema(schema)
+    projected_value = profile.project_value(value)
+
+    assert projected_schema["required"] == ["name", "items"]
+    assert set(projected_schema["properties"]) == {"name", "items"}
+    item = projected_schema["properties"]["items"]["items"]
+    assert item["required"] == ["id"]
+    assert set(item["properties"]) == {"id", "unrelated_basis"}
+
+    assert projected_value == {
+        "name": "fact",
+        "items": [
+            {"id": "one", "unrelated_basis": "keep"},
+            {"id": "two", "unrelated_basis": "keep"},
+        ],
+    }
+    assert schema["required"] == ["name", "basis", "items"]
+    assert value["items"][0]["basis"] == "quote"
+
+
+def test_projection_resolves_refs_and_one_of_branches():
+    schema = {
+        "type": "object",
+        "oneOf": [
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["mode", "data"],
+                "properties": {
+                    "mode": {"const": "one"},
+                    "data": {"$ref": "#/$defs/Data"},
+                },
+            },
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["mode"],
+                "properties": {"mode": {"const": "two"}},
+            },
+        ],
+        "$defs": {
+            "Data": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["name", "basis"],
+                "properties": {
+                    "name": {"type": "string"},
+                    "basis": {"type": "string"},
                 },
             }
         },
     }
-    value = {"items": [{"id": "one", "basis": "quote"}, {"id": "two", "basis": "quote"}]}
+    profile = ProjectionProfile(
+        name="test.union",
+        drop_paths=(DropPath(("data", "basis"), optional=True),),
+    )
 
-    assert project_value(value) == {"items": [{"id": "one"}, {"id": "two"}]}
-    item = project_schema(schema)["properties"]["items"]["items"]
-    assert item["required"] == ["id"]
-    assert set(item["properties"]) == {"id"}
+    projected = profile.project_schema(schema)
+    data = projected["$defs"]["Data"]
+    assert data["required"] == ["name"]
+    assert set(data["properties"]) == {"name"}
+
+
+def test_required_missing_path_fails_closed():
+    profile = ProjectionProfile(
+        name="test.missing",
+        drop_paths=(DropPath(("missing", "basis")),),
+    )
+    with pytest.raises(ValueError, match="projection path not found"):
+        profile.project_schema({"type": "object", "properties": {}})
+
+    with pytest.raises(ValueError, match="projection value path not found"):
+        profile.project_value({"name": "fact"})
+
+
+def test_redundant_paths_are_rejected():
+    with pytest.raises(ValueError, match="redundant drop paths"):
+        ProjectionProfile(
+            name="test.redundant",
+            drop_paths=(
+                DropPath(("item", "basis")),
+                DropPath(("item", "basis", ARRAY, "basis")),
+            ),
+        )
 
 
 def test_projected_contract_validates_source_then_public_result():
     source = {
         "type": "object",
         "additionalProperties": False,
-        "required": ["name", "evidence"],
+        "required": ["name", "basis"],
         "properties": {
             "name": {"type": "string"},
-            "evidence": {"type": "string"},
+            "basis": {"type": "string"},
         },
     }
     contract = ProjectedJSONSchemaContract(
         lambda: source,
-        lambda: project_schema(source),
-        project_value,
+        ProjectionProfile(
+            name="test.product",
+            drop_paths=(DropPath(("basis",)),),
+        ),
         schema_name="test.product",
     )
 
-    assert contract.validate_python({"name": "fact", "evidence": "source"}) == {
+    assert contract.validate_python({"name": "fact", "basis": "source"}) == {
         "name": "fact"
     }
     with pytest.raises(JSONSchemaContractValidationError, match="test.product.source"):
         contract.validate_python({"name": "fact"})
-
-
-def test_projection_drop_set_is_explicit():
-    assert PRODUCT_DROP_FIELDS == frozenset(
-        {"evidence", "basis", "rule_basis", "self_he_basis", "root_refs"}
-    )

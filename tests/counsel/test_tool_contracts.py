@@ -484,7 +484,7 @@ def test_registration_publishes_a_copy_of_the_contract_schema():
 # ── natal tool closed-args & topic routing ──────────────────────────────────
 
 def test_product_projection_removes_internal_evidence_only():
-    from counsel.contracts.product_projection import project_value
+    from counsel.contracts.product_projection import DropPath, ProjectionProfile
 
     full = {
         "subject": {
@@ -500,7 +500,15 @@ def test_product_projection_removes_internal_evidence_only():
         "natal_chart_digest": "a" * 64,
     }
 
-    projected = project_value(full)
+    profile = ProjectionProfile(
+        name="test.natal-chart",
+        drop_paths=(
+            DropPath(("bazi", "pillars", "nian", "basis")),
+            DropPath(("bazi", "evidence")),
+            DropPath(("ziwei", "evidence")),
+        ),
+    )
+    projected = profile.project_value(full)
     assert projected["subject"] == full["subject"]
     assert projected["bazi"]["pillars"]["nian"] == {"gan": "庚", "zhi": "午"}
     assert "evidence" not in projected["bazi"]

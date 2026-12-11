@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from counsel.contracts.common import CivilDateTime, DateWindow
 from counsel.contracts.natal import NatalSubjectInput
+from counsel.contracts.product_projection import HUANGLI_DAYS_PROFILE
 from counsel.contracts.schema import ToolContract
 from counsel.contracts.upstream import fengshui_view, projected_upstream_view
 
@@ -79,7 +80,11 @@ TOOL_HUANGLI_ASK = ToolContract(
     name="huangli_ask",
     description=TOOL_HUANGLI_ASK_DESCRIPTION,
     input=HuangliAskInput,
-    output=projected_upstream_view("HuangliDaysOutput"),
+    output=projected_upstream_view(
+        "HuangliDaysOutput",
+        HUANGLI_DAYS_PROFILE,
+        description="连续黄历日期产品事实；内部推导依据不发布。",
+    ),
     output_description="连续黄历日期事实。",
 )
 
