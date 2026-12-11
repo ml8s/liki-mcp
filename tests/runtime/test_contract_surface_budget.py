@@ -11,9 +11,9 @@ TOOL_WIRE_BUDGETS = {
     "bazi_yongshen": 10_000,
     "natal_query": 6_000,
     "natal_liunian_query": 8_000,
-    "natal_chart": 30_000,
-    "natal_liupan": 31_000,
-    "natal_bond": 22_000,
+    "natal_chart": 26_000,
+    "natal_liupan": 26_000,
+    "natal_bond": 16_000,
     "naming_surname": 2_200,
     "naming_pick": 11_000,
     "naming_character": 2_000,
@@ -23,9 +23,9 @@ TOOL_WIRE_BUDGETS = {
     "liuyao_ask": 9_000,
     "qimen_ask": 23_000,
     "huangli_ask": 6_000,
-    "fengshui_ask": 16_000,
+    "fengshui_ask": 14_000,
 }
-TOTAL_WIRE_BUDGET = 200_000
+TOTAL_WIRE_BUDGET = 190_000
 
 
 def test_published_tool_surface_has_stable_count():

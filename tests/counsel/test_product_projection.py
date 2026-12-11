@@ -161,3 +161,43 @@ def test_projected_contract_validates_source_then_public_result():
     }
     with pytest.raises(JSONSchemaContractValidationError, match="test.product.source"):
         contract.validate_python({"name": "fact"})
+
+
+def test_repeated_object_sharing_preserves_named_definitions():
+    from counsel.contracts.schema import share_repeated_object_schemas
+
+    schema = {
+        "type": "object",
+        "additionalProperties": False,
+        "$defs": {
+            "NamedOutput": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["name", "basis"],
+                "properties": {
+                    "name": {"type": "string"},
+                    "basis": {
+                        "type": "object",
+                        "required": ["source", "quote"],
+                        "properties": {
+                            "source": {"type": "string"},
+                            "quote": {"type": "string"},
+                        },
+                    },
+                },
+            }
+        },
+        "properties": {
+            "one": {"$ref": "#/$defs/NamedOutput"},
+            "two": {"$ref": "#/$defs/NamedOutput"},
+        },
+    }
+
+    projected = share_repeated_object_schemas(schema)
+    assert "NamedOutput" in projected["$defs"]
+    assert set(projected["$defs"]) == {"NamedOutput"}
+    assert projected["properties"]["one"]["$ref"] == "#/$defs/NamedOutput"
+    assert projected["properties"]["two"]["$ref"] == "#/$defs/NamedOutput"
+    assert schema["$defs"]["NamedOutput"]["properties"]["basis"]["required"] == [
+        "source", "quote",
+    ]

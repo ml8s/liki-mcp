@@ -220,7 +220,11 @@ def test_fengshui_output_uses_one_typed_view_per_mode():
     } == {
         mode: f"#/$defs/{definition}" for mode, definition in expected.items()
     }
-    assert set(schema["$defs"]) == set(expected.values())
+    assert set(expected.values()) <= set(schema["$defs"])
+    assert all(
+        len(name) == 12
+        for name in set(schema["$defs"]) - set(expected.values())
+    )
 
 
 def test_natal_bond_and_flow_outputs_have_no_domain_dicts():

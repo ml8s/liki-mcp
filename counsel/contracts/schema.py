@@ -164,7 +164,9 @@ class ProjectedJSONSchemaContract(JSONSchemaContract):
         description: str | None = None,
     ):
         super().__init__(
-            lambda: profile.project_schema(source_schema_provider()),
+            lambda: share_repeated_object_schemas(
+                profile.project_schema(source_schema_provider())
+            ),
             schema_name=schema_name,
             description=description,
         )
@@ -497,6 +499,115 @@ def _slim_published_schema(schema: dict[str, Any]) -> dict[str, Any]:
     if definitions:
         slim["$defs"] = definitions
     return slim
+
+
+def share_repeated_object_schemas(
+    schema: dict[str, Any],
+    *,
+    min_schema_bytes: int = 128,
+    min_saved_bytes: int = 256,
+) -> dict[str, Any]:
+    """Share exact repeated object schemas without changing their semantics.
+
+    This is publication compaction for JSON Schema contracts that already have
+    their own ``$defs``. The input schema is not mutated; field-site metadata
+    stays on each ``$ref`` while the shared definition contains only assertions.
+    """
+    published = copy.deepcopy(schema)
+    occurrences: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    _collect_object_schemas(published, "$", occurrences)
+
+    def is_top_level_definition(path: str) -> bool:
+        prefix = "$.$defs."
+        if not path.startswith(prefix):
+            return False
+        return "." not in path[len(prefix):]
+
+    candidates: list[tuple[int, str, list[tuple[str, dict[str, Any]]]]] = []
+    for key, all_sites in occurrences.items():
+        # Preserve the semantic names of top-level definitions. Repeated
+        # structures nested inside them are still eligible for sharing.
+        sites = [
+            site for site in all_sites
+            if not is_top_level_definition(site[0])
+        ]
+        if len(sites) < 2:
+            continue
+        schema_bytes = len(
+            json.dumps(sites[0][1], ensure_ascii=False, separators=(",", ":")).encode()
+        )
+        saved_bytes = schema_bytes * (len(sites) - 1)
+        if schema_bytes >= min_schema_bytes and saved_bytes >= min_saved_bytes:
+            candidates.append((saved_bytes, key, sites))
+
+    def paths_overlap(left: str, right: str) -> bool:
+        return (
+            left == right
+            or left.startswith(f"{right}.")
+            or right.startswith(f"{left}.")
+        )
+
+    candidates.sort(reverse=True, key=lambda item: item[0])
+    selected_paths: set[str] = set()
+    selected_keys: set[str] = set()
+    definitions: dict[str, Any] = {}
+    paths_by_key: dict[str, list[str]] = {}
+    for _saved_bytes, key, sites in candidates:
+        paths = [path for path, _ in sites]
+        if any(
+            paths_overlap(path, selected_path)
+            for selected_path in selected_paths
+            for path in paths
+        ):
+            continue
+        selected_keys.add(key)
+        selected_paths.update(paths)
+        paths_by_key[key] = paths
+        definitions[key] = {
+            definition_key: definition_value
+            for definition_key, definition_value in sites[0][1].items()
+            if definition_key not in _REF_READER_METADATA
+        }
+    if not selected_keys:
+        return published
+
+    selected_by_path = {
+        path: key
+        for key, paths in paths_by_key.items()
+        for path in paths
+    }
+
+    def replace(node: Any, path: str) -> Any:
+        if not isinstance(node, (dict, list)):
+            return node
+        key = _object_schema_key(node) if isinstance(node, dict) else None
+        selected_definition = selected_by_path.get(path)
+        if selected_definition is not None:
+            if key != selected_definition:
+                raise ValueError(f"inconsistent schema at shared path: {path}")
+            ref: dict[str, Any] = {"$ref": f"#/$defs/{key}"}
+            for metadata_key in _REF_READER_METADATA:
+                if metadata_key in node:
+                    ref[metadata_key] = node[metadata_key]
+            return ref
+        if isinstance(node, list):
+            return [
+                replace(value, f"{path}[{index}]")
+                for index, value in enumerate(node)
+            ]
+        return {
+            node_key: replace(value, f"{path}.{node_key}")
+            for node_key, value in node.items()
+        }
+
+    replaced = replace(published, "$")
+    # `replace()` operates on a detached copy of `$defs`, while new shared
+    # definitions are accumulated separately. Merge both: retain semantic
+    # definition names and their nested refs, then add shared definitions.
+    replaced_defs = replaced.pop("$defs", {})
+    replaced_defs.update(definitions)
+    replaced["$defs"] = replaced_defs
+    return replaced
 
 
 class ContractSchema(GenerateJsonSchema):
