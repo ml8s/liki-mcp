@@ -80,3 +80,7 @@ The snapshot records the MingliGo source commit and OpenAPI digest. It is
 updated only by `scripts/sync_mingligo_contracts.py`; canonical fact schemas
 are never hand-edited in `liki-mcp`. Product inputs and product envelopes remain
 typed Pydantic contracts owned by Counsel.
+
+Repeated flow-chart field schemas are shared through local JSON Schema
+`$defs`. Sharing is publication compaction only: it never changes a field,
+required set, enum, or runtime value.

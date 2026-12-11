@@ -207,7 +207,46 @@ def _flow_schema() -> dict[str, Any]:
         ("liu_ri", "LiuRi", "BaziLiuriOutput", "ZiweiLiuriOutput"),
         ("liu_shi", "LiuShi", "BaziLiushiOutput", "ZiweiLiushiOutput"),
     )
-    definitions: dict[str, Any] = {}
+    bazi_reference = component_schema("BaziLiunianOutput")["properties"]["liu_nian"][
+        "items"
+    ]
+    ziwei_reference = component_schema("ZiweiLiunianOutput")["properties"]["liu_nian"][
+        "items"
+    ]
+    bazi_shared = {
+        "gong_li": "BaziFlowGongLi",
+        "guan_xi": "BaziFlowGuanXi",
+        "jie_xian": "BaziFlowJieXian",
+        "liu_qi": "BaziFlowLiuQi",
+        "ri_zhu_zuo_yong": "BaziFlowRiZhuZuoYong",
+        "shen_sha": "BaziFlowShenSha",
+        "fu_yin_fan_yin": "BaziFlowFuYinFanYin",
+    }
+    ziwei_shared = {
+        "gong_wei": "ZiweiFlowGongWei",
+        "liu_ming_zhi": "ZiweiFlowLiuMingZhi",
+        "liu_qi": "ZiweiFlowLiuQi",
+        "ming_gong": "ZiweiFlowMingGong",
+        "si_hua": "ZiweiFlowSiHua",
+    }
+    definitions: dict[str, Any] = {
+        definition: copy.deepcopy(bazi_reference["properties"][field])
+        for field, definition in bazi_shared.items()
+    }
+    definitions.update(
+        {
+            definition: copy.deepcopy(ziwei_reference["properties"][field])
+            for field, definition in ziwei_shared.items()
+        }
+    )
+
+    def shared_property(field: str, definition: str, source: dict[str, Any]):
+        property_schema = {"$ref": f"#/$defs/{definition}"}
+        description = source["properties"][field].get("description")
+        if description is not None:
+            property_schema["description"] = description
+        return property_schema
+
     branches: list[dict[str, Any]] = []
     standard_time = component_schema("BaziLiunianInput")["properties"]["standard_time"]
     for scope, label, bazi_component, ziwei_component in scopes:
@@ -219,6 +258,16 @@ def _flow_schema() -> dict[str, Any]:
         )
         bazi_name = f"Bazi{label}Item"
         ziwei_name = f"Ziwei{label}Item"
+        for field, definition in bazi_shared.items():
+            if field in bazi_item["properties"]:
+                bazi_item["properties"][field] = shared_property(
+                    field, definition, bazi_item
+                )
+        for field, definition in ziwei_shared.items():
+            if field in ziwei_item["properties"]:
+                ziwei_item["properties"][field] = shared_property(
+                    field, definition, ziwei_item
+                )
         definitions[bazi_name] = bazi_item
         definitions[ziwei_name] = ziwei_item
         branches.append(

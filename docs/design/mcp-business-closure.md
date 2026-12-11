@@ -59,6 +59,9 @@ tool's formal output contract, while the canonical source schema remains an
 internal validation gate. A missing required projection path is a contract error;
 optional paths are explicit and reserved for documented branch variance.
 
+The public tool surface has a repository test size budget. Semantics-preserving
+`$defs` sharing is preferred over removing domain facts or widening schemas.
+
 ## Current scope
 
 `liuyao_qigua` supports `auto`, `coins`, and `yaos`. Existing-hexagram input by

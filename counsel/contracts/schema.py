@@ -457,6 +457,7 @@ def _slim_published_schema(schema: dict[str, Any]) -> dict[str, Any]:
     represents the same JSON Schema. Repeated enum and object schemas are shared
     through ``$defs`` while field descriptions remain at the field site.
     """
+    schema = copy.deepcopy(schema)
     _normalize_nullable_any_of(schema)
     counts: dict[str, int] = {}
     _collect_enum_schemas(schema, counts)

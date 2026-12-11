@@ -239,6 +239,27 @@ def test_natal_bond_and_flow_outputs_have_no_domain_dicts():
         assert period["properties"]["ziwei"]["$ref"].startswith("#/$defs/Ziwei")
 
 
+def test_natal_liupan_shows_repeated_flow_fields_through_defs():
+    schema = CONTRACTS["natal_liupan"].output_schema
+    shared = {
+        "BaziFlowGuanXi",
+        "BaziFlowJieXian",
+        "BaziFlowLiuQi",
+        "BaziFlowRiZhuZuoYong",
+        "ZiweiFlowGongWei",
+        "ZiweiFlowSiHua",
+    }
+    assert shared <= set(schema["$defs"])
+    for name in ("BaziLiuNianItem", "BaziLiuYueItem", "BaziLiuRiItem", "BaziLiuShiItem"):
+        item = schema["$defs"][name]
+        assert item["properties"]["guan_xi"]["$ref"] == "#/$defs/BaziFlowGuanXi"
+        assert item["properties"]["jie_xian"]["$ref"] == "#/$defs/BaziFlowJieXian"
+    for name in ("ZiweiLiuNianItem", "ZiweiLiuYueItem", "ZiweiLiuRiItem", "ZiweiLiuShiItem"):
+        item = schema["$defs"][name]
+        assert item["properties"]["gong_wei"]["$ref"] == "#/$defs/ZiweiFlowGongWei"
+        assert item["properties"]["si_hua"]["$ref"] == "#/$defs/ZiweiFlowSiHua"
+
+
 def test_mingligo_backed_results_validate_published_contracts():
     cases = {
         "time_now": {"timezone": "Asia/Shanghai"},
@@ -358,4 +379,4 @@ def test_tool_surface_has_size_budget():
         for tool in tools
     )
     assert len(tools) == 19
-    assert total <= 250_000
+    assert total <= 220_000
