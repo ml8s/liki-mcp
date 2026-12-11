@@ -25,6 +25,7 @@ RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements.l
  && python -m pip check
 
 COPY counsel /app/counsel
+COPY tools/mingligo-contract-snapshot.json /app/tools/mingligo-contract-snapshot.json
 COPY main.py /app/main.py
 
 RUN useradd --uid 10001 --no-create-home liki
