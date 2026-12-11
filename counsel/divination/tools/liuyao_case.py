@@ -33,7 +33,7 @@ def create(*, qi_gua: dict) -> dict:
         technique="liuyao",
         payload={
             "qi_gua": qi_gua,
-            "chart": projected["liuyao_chart"],
+            "chart": projected["chart"],
             "evidence": projected["evidence"],
             "timing_plan": project_timing_plan(projected),
             "condition_candidates": evaluate_conditions(projected)["results"],

@@ -1,6 +1,7 @@
 """Lock the synced MingliGo domain contracts and their public projections."""
 
 import asyncio
+import hashlib
 import json
 from pathlib import Path
 
@@ -120,6 +121,46 @@ def test_snapshot_schemas_are_valid():
             ), name
         else:
             assert schema.get("additionalProperties") is False, name
+
+
+def test_snapshot_has_a_unique_canonical_domain_registry():
+    registry = DOCUMENT["domain_registry"]
+    registry_wire = json.dumps(
+        registry,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    assert (
+        hashlib.sha256(registry_wire).hexdigest()
+        == DOCUMENT["domain_registry_sha256"]
+    )
+    assert registry["kind"] == "mingligo-domain-registry"
+    assert registry["owner"] == "mingligo"
+    semantic_ids = [item["semantic_id"] for item in registry["definitions"]]
+    assert len(semantic_ids) == len(set(semantic_ids))
+    by_id = {item["semantic_id"]: item for item in registry["definitions"]}
+    chart = by_id["liki.domain.liuyao.chart"]
+    conflict = by_id["liki.domain.liuyao.conflict_signal.facts"]
+    assert chart["canonical_key"] == "chart"
+    assert "liuyao_chart" in chart["forbidden_aliases"]
+    assert conflict["canonical_key"] == "facts"
+    assert "guan_xi" in conflict["forbidden_aliases"]
+
+
+def test_canonical_liuyao_conflict_signal_publishes_facts():
+    schema = DOCUMENT["schemas"]["LiuyaoChartOutput"]["properties"]["chart"][
+        "properties"
+    ]["mao_dun_xin_hao"]["properties"]["signals"]["items"]["properties"]
+    assert "facts" in schema
+    assert "guan_xi" not in schema
+
+
+def test_public_liuyao_reading_has_no_conflict_alias():
+    assert "guan_xi" not in json.dumps(
+        CONTRACTS["liuyao_ask"].output_schema,
+        ensure_ascii=False,
+    )
 
 
 @pytest.mark.parametrize(

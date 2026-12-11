@@ -212,7 +212,7 @@ def project_factors(
                 {
                     "id": item.get("id"),
                     "reason": item.get("reason"),
-                    "facts": item.get("guan_xi") or item.get("facts") or [],
+                    "facts": item.get("facts") or [],
                 }
                 for item in analysis.get("conflicts", [])
             ]
@@ -247,7 +247,7 @@ def project_factors(
     }
 
     return {
-        "liuyao_chart": chart,
+        "chart": chart,
         "evidence": evidence,
         "analysis": analysis_output,
         "policy": {

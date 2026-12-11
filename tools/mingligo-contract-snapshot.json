@@ -1,4 +1,52 @@
 {
+  "domain_registry": {
+    "definitions": [
+      {
+        "canonical_key": "chart",
+        "concept": "六爻排盘领域视图",
+        "description": "LiuYao domain context 中的唯一排盘事实视图。",
+        "entity": "LiuyaoChart",
+        "forbidden_aliases": [
+          "liuyao_chart"
+        ],
+        "json_type": "object",
+        "semantic_id": "liki.domain.liuyao.chart"
+      },
+      {
+        "canonical_key": "signals",
+        "concept": "矛盾信号集合",
+        "description": "引擎判定、必须显式解释的矛盾信号集合。",
+        "entity": "LiuyaoConflictSignal",
+        "forbidden_aliases": [],
+        "json_type": "array<object>",
+        "semantic_id": "liki.domain.liuyao.conflict_signal.container"
+      },
+      {
+        "canonical_key": "facts",
+        "concept": "矛盾信号包含的关系事实",
+        "description": "构成矛盾信号的关系谓词，例如克用、冲用、生用。",
+        "entity": "LiuyaoConflictSignal",
+        "forbidden_aliases": [
+          "guan_xi"
+        ],
+        "json_type": "array<string>",
+        "semantic_id": "liki.domain.liuyao.conflict_signal.facts"
+      },
+      {
+        "canonical_key": "relations",
+        "concept": "动爻关系集合",
+        "description": "动爻对用神、原神、忌神等角色的结构关系。",
+        "entity": "LiuyaoDongYaoRelation",
+        "forbidden_aliases": [],
+        "json_type": "array<object>",
+        "semantic_id": "liki.domain.liuyao.dong_yao_relation.container"
+      }
+    ],
+    "kind": "mingligo-domain-registry",
+    "owner": "mingligo",
+    "version": 1
+  },
+  "domain_registry_sha256": "463685e5cad13534fc6292605477a7c64ea827757805ffe0f10345909e667952",
   "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
   "kind": "mingligo-contract-snapshot",
   "openapi_version": "3.1.0",
@@ -10994,7 +11042,7 @@
                   "items": {
                     "additionalProperties": false,
                     "properties": {
-                      "guan_xi": {
+                      "facts": {
                         "items": {
                           "type": "string"
                         },
@@ -19850,6 +19898,6 @@
       "type": "object"
     }
   },
-  "source_commit": "a44ecece17f8e106b487d92bf140f6a573b3a54d",
-  "source_sha256": "4ae1dc97a39cca3f12d1c00e24414b293fefacf07c2d9b518f4bd6588476e288"
+  "source_commit": "ea684347c97edf3102bda979d9ca6cb7d4e6c3b4",
+  "source_sha256": "701690ecde2660d9d3db1f59a916e90ddd58b401f01701466ba7b830d149112b"
 }

@@ -37,5 +37,5 @@ def factors(
     }
 
     factors = project_factors(chart=chart, analysis=analysis)
-    factors["liuyao_chart"] = chart
+    factors["chart"] = chart
     return {"factors": factors}

@@ -52,13 +52,27 @@ def main() -> int:
     if not isinstance(schemas, dict) or not schemas:
         raise ValueError("MingliGo OpenAPI has no component schemas")
 
+    registry_path = args.mingligo / "docs" / "domain-registry.json"
+    registry_raw = registry_path.read_bytes()
+    registry = json.loads(registry_raw)
+    if registry.get("kind") != "mingligo-domain-registry":
+        raise ValueError("MingliGo domain registry is missing")
+    registry_wire = json.dumps(
+        registry,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+
     snapshot = {
         "kind": "mingligo-contract-snapshot",
         "source_commit": git_commit(args.mingligo),
         "openapi_version": document["openapi"],
         "json_schema_dialect": dialect,
         "source_sha256": hashlib.sha256(raw).hexdigest(),
+        "domain_registry_sha256": hashlib.sha256(registry_wire).hexdigest(),
         "schemas": schemas,
+        "domain_registry": registry,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

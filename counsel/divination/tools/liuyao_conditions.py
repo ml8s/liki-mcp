@@ -59,15 +59,7 @@ def _path_has_any(source: dict, path: str, expected) -> bool:
     return expected in flattened
 
 
-def _rule_factors(factors: dict) -> dict:
-    """Expose the projected board under the rule table's `chart` alias."""
-    if "chart" in factors or not isinstance(factors.get("liuyao_chart"), dict):
-        return factors
-    return {"chart": factors["liuyao_chart"], **factors}
-
-
 def _rule_state(rule: dict, factors: dict) -> tuple[bool, str, list[str]]:
-    factors = _rule_factors(factors)
     applies = rule.get("applies_if", {})
     for path, expected in applies.items():
         if "[]" in path:

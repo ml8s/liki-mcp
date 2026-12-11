@@ -28,7 +28,7 @@ def _project_evidence(case: dict, answer: dict) -> list[dict]:
 
 
 def _source_kind(source_ref: str) -> str:
-    if source_ref.startswith("liuyao_chart."):
+    if source_ref.startswith("chart."):
         return "chart"
     if source_ref.startswith("analysis."):
         return "analysis"

@@ -103,14 +103,14 @@ def test_liuyao_ask_uses_canonical_mingligo_coins_view():
     assert got["interpretation"]["headline"]
 
 
-def test_liuyao_projects_upstream_conflict_relations_as_facts():
+def test_liuyao_projects_canonical_conflict_facts_directly():
     result = project_factors(
         chart={"yong_shen": {"yao_wei": 3}},
         analysis={
             "conflicts": [{
                 "id": "relation-conflict",
                 "reason": "同一动爻既有克用又有冲用",
-                "guan_xi": ["克用", "冲用"],
+                "facts": ["克用", "冲用"],
             }],
         },
     )
