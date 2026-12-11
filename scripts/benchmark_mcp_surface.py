@@ -480,6 +480,7 @@ def _call_metrics(
             + sum(estimate_tokens(text) for text in text_parts),
         },
         "started_at_monotonic": started,
+        "structured_content": structured,
     }
 
 

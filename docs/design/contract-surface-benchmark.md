@@ -74,3 +74,31 @@ callback coverage. `tests/counsel/test_mingligo_contracts.py` enforces the
 public `tools/list` size budget.
 The CI-safe size budget and benchmark coverage checks run through
 `make ci`; the full HTTP benchmark remains a local or deployed-environment gate.
+
+## Field necessity matrix
+
+After generating a benchmark report with results, inventory every public field
+against real observations:
+
+```bash
+make audit-surface
+```
+
+Outputs:
+
+```text
+/tmp/liki-surface-field-audit.json
+/tmp/liki-surface-field-audit.md
+```
+
+The matrix records each public field path, schema kind, description, required
+state, nullable state, enum values, benchmark scenarios, empty observations,
+wire bytes, and token estimate. It labels fields as:
+
+- `keep: observed and product-relevant`
+- `review: not observed`
+- `review: sometimes empty`
+- `review: large wire contribution`
+
+The report is observational. It does not authorize deletion by itself; any
+field removal still requires product review and a quality regression run.

@@ -11,8 +11,10 @@ AGENTGO_DIR ?= $(abspath ../agentgo)
 GO ?= go
 MCP_BENCHMARK_URL ?= http://127.0.0.1:18095/free/mcp
 BENCHMARK_OUTPUT ?= /tmp/liki-mcp-surface-benchmark.json
+FIELD_AUDIT_JSON ?= /tmp/liki-surface-field-audit.json
+FIELD_AUDIT_MARKDOWN ?= /tmp/liki-surface-field-audit.md
 
-.PHONY: help ci check contract-sync benchmark-surface test-contract-surface test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
+.PHONY: help ci check contract-sync benchmark-surface audit-surface test-contract-surface test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
@@ -34,6 +36,9 @@ contract-sync: ## Sync canonical schemas from a local ../mingligo checkout
 
 benchmark-surface: ## Benchmark token/context size and task-level facts against a running /free/mcp
 	PYTHONPATH=. $(PYTHON) scripts/benchmark_mcp_surface.py --url $(MCP_BENCHMARK_URL) --output $(BENCHMARK_OUTPUT)
+
+audit-surface: ## Inventory public output fields against the latest benchmark report
+	PYTHONPATH=. $(PYTHON) scripts/audit_surface_fields.py --benchmark $(BENCHMARK_OUTPUT) --json $(FIELD_AUDIT_JSON) --markdown $(FIELD_AUDIT_MARKDOWN)
 
 test-contract-surface: ## Run CI-safe surface budget and benchmark coverage checks
 	PYTHONPATH=. $(PYTHON) -m pytest tests/runtime/test_contract_surface_budget.py tests/counsel/test_surface_benchmark.py -q
