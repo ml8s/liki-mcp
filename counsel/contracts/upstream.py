@@ -1,9 +1,9 @@
 """Canonical MingliGo contract projections used by Counsel MCP tools.
 
 MingliGo owns these schemas. The checked-in snapshot is generated from
-MingliGo's OpenAPI document; the same component schema is used for publication
-and runtime validation. Product envelopes are explicit, closed compositions of
-those canonical views.
+MingliGo's OpenAPI document. Exact proxy views use a component unchanged;
+product views validate the canonical source first and then publish a typed,
+closed projection of that same value.
 """
 
 from __future__ import annotations
@@ -14,7 +14,11 @@ from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
 
-from counsel.contracts.schema import JSONSchemaContract
+from counsel.contracts.product_projection import project_schema, project_value
+from counsel.contracts.schema import (
+    JSONSchemaContract,
+    ProjectedJSONSchemaContract,
+)
 
 _SNAPSHOT_PATH = (
     Path(__file__).resolve().parents[2] / "tools" / "mingligo-contract-snapshot.json"
@@ -61,15 +65,37 @@ def upstream_view(component: str, *, description: str | None = None) -> JSONSche
     )
 
 
-@lru_cache(maxsize=1)
-def _fengshui_schema() -> dict[str, Any]:
+def projected_upstream_view(
+    component: str,
+    *,
+    description: str | None = None,
+) -> ProjectedJSONSchemaContract:
+    """Publish a typed product projection of one canonical MingliGo view."""
+    return ProjectedJSONSchemaContract(
+        lambda: component_schema(component),
+        lambda: project_schema(component_schema(component)),
+        project_value,
+        schema_name=f"Counsel.{component}",
+        description=description,
+    )
+
+
+@lru_cache(maxsize=2)
+def _fengshui_schema(public: bool) -> dict[str, Any]:
     modes = (
         ("bazhai_chart", "BazhaiChartOutput"),
         ("bazhai_layout", "BazhaiLayoutOutput"),
         ("xuankong_chart", "XuankongChartOutput"),
         ("xuankong_liunian", "XuankongLiunianOutput"),
     )
-    definitions = {definition: component_schema(definition) for _, definition in modes}
+    definitions = {
+        definition: (
+            project_schema(component_schema(definition))
+            if public
+            else component_schema(definition)
+        )
+        for _, definition in modes
+    }
     branches = []
     for mode, definition in modes:
         branches.append(
@@ -85,64 +111,45 @@ def _fengshui_schema() -> dict[str, Any]:
         )
     return {
         "type": "object",
-        "description": "风水确定性领域事实；data 由 mode 选择唯一 canonical View。",
+        "description": "风水确定性领域事实；data 由 mode 选择唯一产品事实投影。",
         "oneOf": branches,
         "$defs": definitions,
     }
 
 
-def fengshui_view() -> JSONSchemaContract:
-    return JSONSchemaContract(_fengshui_schema, schema_name="Counsel.fengshui_ask")
+def fengshui_view() -> ProjectedJSONSchemaContract:
+    return ProjectedJSONSchemaContract(
+        lambda: _fengshui_schema(False),
+        lambda: _fengshui_schema(True),
+        project_value,
+        schema_name="Counsel.fengshui_ask",
+    )
 
 
-def _evidence_optional(schema: dict[str, Any]) -> dict[str, Any]:
-    """Accept both full and Counsel's compact evidence projection."""
-    if isinstance(schema, dict):
-        required = schema.get("required")
-        if isinstance(required, list):
-            schema["required"] = [
-                key for key in required if key not in {"basis", "evidence"}
-            ]
-            if not schema["required"]:
-                schema.pop("required")
-        for key in ("properties",):
-            if isinstance(schema.get(key), dict):
-                for value in schema[key].values():
-                    _evidence_optional(value)
-        for key in ("items", "additionalProperties", "contains", "not", "if", "then", "else"):
-            if key in schema:
-                _evidence_optional(schema[key])
-        for key in ("allOf", "anyOf", "oneOf", "prefixItems"):
-            if isinstance(schema.get(key), list):
-                for value in schema[key]:
-                    _evidence_optional(value)
-    elif isinstance(schema, list):
-        for value in schema:
-            _evidence_optional(value)
-    return schema
-
-
-@lru_cache(maxsize=1)
-def _natal_chart_schema() -> dict[str, Any]:
-    bazi = _evidence_optional(component_schema("BaziChartOutput"))
-    ziwei = _evidence_optional(component_schema("ZiweiChartOutput"))
+@lru_cache(maxsize=2)
+def _natal_chart_schema(public: bool) -> dict[str, Any]:
+    bazi = component_schema("BaziChartOutput")
+    ziwei = component_schema("ZiweiChartOutput")
+    if public:
+        bazi = project_schema(bazi)
+        ziwei = project_schema(ziwei)
     subject = copy.deepcopy(component_schema("BaziChartInput"))["properties"]["subject"]
     daxian = copy.deepcopy(ziwei["properties"]["da_xian"])
     return {
         "type": "object",
         "additionalProperties": False,
-        "description": "跨体系本命盘确定性事实；include_evidence=false 为同一事实的紧凑投影。",
+        "description": "跨体系本命盘确定性产品事实；内部依据字段不对外发布。",
         "required": [
             "subject", "bazi", "ziwei", "ziwei_daxian", "natal_chart_digest",
         ],
         "properties": {
             "subject": subject,
             "bazi": {
-                "description": "八字完整盘面事实。",
+                "description": "八字盘面产品事实。",
                 "$ref": "#/$defs/BaziChartOutput",
             },
             "ziwei": {
-                "description": "紫微完整盘面事实。",
+                "description": "紫微盘面产品事实。",
                 "$ref": "#/$defs/ZiweiChartOutput",
             },
             "ziwei_daxian": daxian,
@@ -159,40 +166,55 @@ def _natal_chart_schema() -> dict[str, Any]:
     }
 
 
-def natal_chart_view() -> JSONSchemaContract:
-    return JSONSchemaContract(_natal_chart_schema, schema_name="Counsel.natal_chart")
+def natal_chart_view() -> ProjectedJSONSchemaContract:
+    return ProjectedJSONSchemaContract(
+        lambda: _natal_chart_schema(False),
+        lambda: _natal_chart_schema(True),
+        project_value,
+        schema_name="Counsel.natal_chart",
+    )
 
 
-@lru_cache(maxsize=1)
-def _natal_bond_schema() -> dict[str, Any]:
+@lru_cache(maxsize=2)
+def _natal_bond_schema(public: bool) -> dict[str, Any]:
+    bazi = component_schema("BaziBondOutput")
+    ziwei = component_schema("ZiweiBondOutput")
+    if public:
+        bazi = project_schema(bazi)
+        ziwei = project_schema(ziwei)
     return {
         "type": "object",
         "additionalProperties": False,
-        "description": "跨人合盘确定性事实；关系断语不包含在此事实层。",
+        "description": "跨人合盘确定性产品事实；关系断语不包含在此事实层。",
         "required": ["bazi", "ziwei"],
         "properties": {
             "bazi": {
-                "description": "八字合盘领域事实。",
+                "description": "八字合盘产品事实。",
                 "$ref": "#/$defs/BaziBondOutput",
             },
             "ziwei": {
-                "description": "紫微合盘领域事实。",
+                "description": "紫微合盘产品事实。",
                 "$ref": "#/$defs/ZiweiBondOutput",
             },
         },
         "$defs": {
-            "BaziBondOutput": component_schema("BaziBondOutput"),
-            "ZiweiBondOutput": component_schema("ZiweiBondOutput"),
+            "BaziBondOutput": bazi,
+            "ZiweiBondOutput": ziwei,
         },
     }
 
 
-def natal_bond_view() -> JSONSchemaContract:
-    return JSONSchemaContract(_natal_bond_schema, schema_name="Counsel.natal_bond")
+def natal_bond_view() -> ProjectedJSONSchemaContract:
+    return ProjectedJSONSchemaContract(
+        lambda: _natal_bond_schema(False),
+        lambda: _natal_bond_schema(True),
+        project_value,
+        schema_name="Counsel.natal_bond",
+    )
 
 
-@lru_cache(maxsize=1)
-def _flow_schema() -> dict[str, Any]:
+@lru_cache(maxsize=2)
+def _flow_schema(public: bool) -> dict[str, Any]:
     scopes = (
         ("liu_nian", "LiuNian", "BaziLiunianOutput", "ZiweiLiunianOutput"),
         ("liu_yue", "LiuYue", "BaziLiuyueOutput", "ZiweiLiuyueOutput"),
@@ -203,10 +225,15 @@ def _flow_schema() -> dict[str, Any]:
     branches: list[dict[str, Any]] = []
     standard_time = component_schema("BaziLiunianInput")["properties"]["standard_time"]
     for scope, label, bazi_component, ziwei_component in scopes:
-        bazi_item = copy.deepcopy(component_schema(bazi_component)["properties"][scope]["items"])
+        bazi_item = copy.deepcopy(
+            component_schema(bazi_component)["properties"][scope]["items"]
+        )
         ziwei_item = copy.deepcopy(
             component_schema(ziwei_component)["properties"][scope]["items"]
         )
+        if public:
+            bazi_item = project_schema(bazi_item)
+            ziwei_item = project_schema(ziwei_item)
         bazi_name = f"Bazi{label}Item"
         ziwei_name = f"Ziwei{label}Item"
         definitions[bazi_name] = bazi_item
@@ -239,11 +266,16 @@ def _flow_schema() -> dict[str, Any]:
         )
     return {
         "type": "object",
-        "description": "八字 / 紫微成对流盘事实；scope 选择两条 canonical 序列。",
+        "description": "八字 / 紫微成对流盘产品事实；scope 选择两条 canonical 序列的产品投影。",
         "oneOf": branches,
         "$defs": definitions,
     }
 
 
-def natal_liupan_view() -> JSONSchemaContract:
-    return JSONSchemaContract(_flow_schema, schema_name="Counsel.natal_liupan")
+def natal_liupan_view() -> ProjectedJSONSchemaContract:
+    return ProjectedJSONSchemaContract(
+        lambda: _flow_schema(False),
+        lambda: _flow_schema(True),
+        project_value,
+        schema_name="Counsel.natal_liupan",
+    )

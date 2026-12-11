@@ -19,9 +19,10 @@ and judgment layers explicit.
 
 ## Fact / assertion boundary
 
-`natal_chart`, `natal_liupan`, and `natal_bond` return canonical domain facts.
-They must not return `assertions`, rule IDs, classic citations, or judgment
-counts. Currently the natal assertion layers are only:
+`natal_chart`, `natal_liupan`, and `natal_bond` return typed product projections
+of canonical domain facts. They must not return `assertions`, rule IDs, classic
+citations, or judgment counts. Internal derivation and provenance fields stay
+server-side. Currently the natal assertion layers are only:
 
 - `natal_query`: natal Bazi + Ziwei assertions.
 - `natal_liunian_query`: annual assertions.
@@ -51,6 +52,11 @@ Canonical MingliGo output schemas are synced from MingliGo's generated
 OpenAPI document. Product outputs may compose multiple canonical views behind a
 closed envelope, but they must not replace a canonical view with
 `dict[str, Any]` or silently accept undeclared fields.
+
+The product boundary uses one deterministic projection per public tool. It does
+not expose a `full` / `compact` switch: the projected schema is the tool's
+formal output contract, while the canonical source schema remains an internal
+validation gate.
 
 ## Current scope
 

@@ -84,7 +84,6 @@ def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
             if _name == "natal_chart":
                 return natal_chart(
                     subject=arguments["subject"],
-                    include_evidence=arguments.get("include_evidence", True),
                 )
             if _name == "natal_liupan":
                 return natal_liupan(

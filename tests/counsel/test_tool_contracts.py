@@ -483,8 +483,8 @@ def test_registration_publishes_a_copy_of_the_contract_schema():
 
 # ── natal tool closed-args & topic routing ──────────────────────────────────
 
-def test_natal_chart_supports_compact_evidence_projection(monkeypatch):
-    from counsel.natal.tools import chart_facts
+def test_product_projection_removes_internal_evidence_only():
+    from counsel.contracts.product_projection import project_value
 
     full = {
         "subject": {
@@ -499,21 +499,21 @@ def test_natal_chart_supports_compact_evidence_projection(monkeypatch):
         "ziwei": {"evidence": [{"id": "ziwei"}], "shi_er_gong": []},
         "natal_chart_digest": "a" * 64,
     }
-    monkeypatch.setattr(chart_facts, "_build_natal_chart", lambda _subject: full)
 
-    assert chart_facts.natal_chart({"subject": True}) == full
-    compact = chart_facts.natal_chart({"subject": True}, include_evidence=False)
-    assert compact["natal_chart_digest"] == full["natal_chart_digest"]
-    assert compact["bazi"]["pillars"]["nian"] == {"gan": "庚", "zhi": "午"}
-    assert "evidence" not in compact["bazi"]
-    assert "evidence" not in compact["ziwei"]
+    projected = project_value(full)
+    assert projected["subject"] == full["subject"]
+    assert projected["bazi"]["pillars"]["nian"] == {"gan": "庚", "zhi": "午"}
+    assert "evidence" not in projected["bazi"]
+    assert "evidence" not in projected["ziwei"]
+    assert projected["natal_chart_digest"] == full["natal_chart_digest"]
 
 
-def test_natal_chart_input_documents_evidence_projection():
-    field = CONTRACTS["natal_chart"].input_schema["properties"]["include_evidence"]
-    assert field["type"] == "boolean"
-    assert field["default"] is True
-    assert "digest" in field["description"]
+def test_natal_chart_input_has_one_public_surface():
+    properties = CONTRACTS["natal_chart"].input_schema["properties"]
+    assert set(properties) == {"subject"}
+    assert CONTRACTS["natal_chart"].input_schema["required"] == ["subject"]
+
+
 
 def test_natal_tools_have_closed_args():
     required = {

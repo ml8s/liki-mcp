@@ -17,28 +17,9 @@ def _stable_digest(value: object) -> str:
     return sha256(payload.encode("utf-8")).hexdigest()
 
 
-_EVIDENCE_KEYS = {"basis", "evidence"}
-
-
-def _without_evidence(value: object) -> object:
-    """Project a chart to compact facts while preserving the full-chart digest."""
-    if isinstance(value, list):
-        return [_without_evidence(item) for item in value]
-    if isinstance(value, dict):
-        return {
-            key: _without_evidence(item)
-            for key, item in value.items()
-            if key not in _EVIDENCE_KEYS
-        }
-    return value
-
-
-def natal_chart(subject: dict, include_evidence: bool = True) -> dict:
+def natal_chart(subject: dict) -> dict:
     """Subject -> canonical Bazi and Ziwei natal chart facts."""
-    result = _build_natal_chart(subject)
-    if not include_evidence:
-        return _without_evidence(result)
-    return result
+    return _build_natal_chart(subject)
 
 
 _ATOMIC_METHODS = {

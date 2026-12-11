@@ -8,6 +8,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from counsel.contracts import COUNSEL_TOOLS
+from counsel.contracts.product_projection import PRODUCT_DROP_FIELDS
 from counsel.contracts.upstream import source_identity
 from counsel.counsel_mcp import create_counsel_root_mcp
 
@@ -52,11 +53,39 @@ def test_snapshot_schemas_are_valid():
         ("time_now", "TimeNowOutput"),
         ("city_info", "CityInfoOutput"),
         ("subject_candidates", "SubjectCandidatesOutput"),
-        ("huangli_ask", "HuangliDaysOutput"),
     ],
 )
 def test_proxy_outputs_publish_mingligo_components_unchanged(tool, component):
     assert CONTRACTS[tool].output_schema == DOCUMENT["schemas"][component]
+
+
+def test_public_fact_schemas_remove_internal_derivation_fields():
+    from counsel.contracts.product_projection import PRODUCT_DROP_FIELDS, project_schema
+
+    tools = (
+        "huangli_ask",
+        "fengshui_ask",
+        "natal_chart",
+        "natal_liupan",
+        "natal_bond",
+    )
+
+    def walk(node):
+        if isinstance(node, dict):
+            properties = node.get("properties")
+            if isinstance(properties, dict):
+                assert not PRODUCT_DROP_FIELDS.intersection(properties)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    for tool in tools:
+        walk(CONTRACTS[tool].output_schema)
+    assert CONTRACTS["huangli_ask"].output_schema == project_schema(
+        DOCUMENT["schemas"]["HuangliDaysOutput"]
+    )
 
 
 def test_city_output_describes_the_real_boundary_fact():
@@ -144,7 +173,7 @@ def test_mingligo_backed_results_validate_published_contracts():
             "longitude": 116.4,
             "subject_gender": "male",
         },
-        "natal_chart": {"subject": subject, "include_evidence": False},
+        "natal_chart": {"subject": subject},
         "natal_liupan": {
             "subject": subject,
             "window": {
@@ -182,6 +211,17 @@ def test_mingligo_backed_results_validate_published_contracts():
         }
 
     results = asyncio.run(call_all())
+    projected_tools = {"huangli_ask", "fengshui_ask", "natal_chart", "natal_liupan", "natal_bond"}
+
+    def walk(node):
+        if isinstance(node, dict):
+            assert not PRODUCT_DROP_FIELDS.intersection(node)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
     for name, result in results.items():
         assert result.is_error is False, (name, result.content)
         schema = CONTRACTS[name].output_schema
@@ -192,3 +232,5 @@ def test_mingligo_backed_results_validate_published_contracts():
             )
         ]
         assert errors == [], name
+        if name in projected_tools:
+            walk(result.structured_content)

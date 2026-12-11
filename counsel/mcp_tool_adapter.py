@@ -181,7 +181,9 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
                 raise ToolError(f"mingligo_dependency_failed: {exc}") from exc
             if output is not None:
                 try:
-                    output.validate_python(result)
+                    validated = output.validate_python(result)
+                    if isinstance(output_adapter, JSONSchemaContract):
+                        result = validated
                 except (ValidationError, JSONSchemaContractValidationError) as exc:
                     if isinstance(exc, JSONSchemaContractValidationError):
                         details = "; ".join(exc.errors)
@@ -192,8 +194,8 @@ def add_contract_tool(server: MCPServer, contract: Any, invoke) -> None:
                         )
                     raise ToolError(f"invalid_result: {details}") from exc
             if isinstance(output_adapter, JSONSchemaContract):
-                # Keep the canonical upstream object untouched after schema
-                # validation; its serialization is already canonical JSON.
+                # JSON Schema contracts may return a deterministic product
+                # projection; it is already canonical JSON data.
                 serialized = output_adapter.dump_python(result)
             else:
                 serialized = (

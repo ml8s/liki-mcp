@@ -38,10 +38,11 @@ counsel-mcp
 
 MingliGo owns deterministic Chinese-metaphysics facts and canonical Views.
 It also owns the generated OpenAPI 3.1 / JSON Schema 2020-12 contract for those
-Views. Counsel syncs that generated contract as a reviewed snapshot, uses it to
-validate and publish canonical facts, and owns judgment composition, naming
-policy, divination answers, and MCP product envelopes. Domain rules do not move
-into prompts or deployment code.
+Views. Counsel syncs that generated contract as a reviewed snapshot, validates
+canonical facts against it, and publishes typed product projections derived
+from the same schemas. Counsel owns judgment composition, naming policy,
+divination answers, and MCP product envelopes. Domain rules do not move into
+prompts or deployment code.
 
 ## Repository boundaries
 
@@ -69,7 +70,9 @@ They must not return.
 MingliGo Go domain Views
   → generated OpenAPI 3.1 + JSON Schema 2020-12
   → tools/mingligo-contract-snapshot.json
-  → JSONSchemaContract publication + runtime validation
+  → canonical source validation
+  → deterministic product projection
+  → public outputSchema + runtime validation
   → MCP tools/list / tools/call
 ```
 

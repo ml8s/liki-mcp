@@ -147,6 +147,80 @@ class JSONSchemaContract:
         return value
 
 
+class ProjectedJSONSchemaContract(JSONSchemaContract):
+    """Project one canonical source schema into the public product schema.
+
+    The source schema is validated first so an upstream contract break remains
+    an error rather than being silently hidden by projection. The projected
+    value is then validated against the schema that MCP clients see.
+    """
+
+    def __init__(
+        self,
+        source_schema_provider: Any,
+        public_schema_provider: Any,
+        project: Any,
+        *,
+        schema_name: str,
+        description: str | None = None,
+    ):
+        super().__init__(
+            public_schema_provider,
+            schema_name=schema_name,
+            description=description,
+        )
+        self._source_schema_provider = source_schema_provider
+        self._project = project
+        self._source_validator: Draft202012Validator | None = None
+
+    def _source_contract_validator(self) -> Draft202012Validator:
+        if self._source_validator is None:
+            schema = self._source_schema_provider()
+            if not isinstance(schema, dict):
+                raise TypeError(
+                    f"{self._schema_name} source contract must be a JSON object schema"
+                )
+            Draft202012Validator.check_schema(schema)
+            self._source_validator = Draft202012Validator(
+                schema,
+                format_checker=FormatChecker(),
+            )
+        return self._source_validator
+
+    def validate_python(self, value: Any) -> Any:
+        source_errors = sorted(
+            self._source_contract_validator().iter_errors(value),
+            key=lambda error: [str(part) for part in error.absolute_path],
+        )
+        if source_errors:
+            details = [
+                f"{'.'.join(str(part) for part in error.absolute_path) or '$'}: "
+                f"{error.message}"
+                for error in source_errors
+            ]
+            raise JSONSchemaContractValidationError(
+                f"{self._schema_name}.source",
+                details,
+            )
+
+        projected = self._project(copy.deepcopy(value))
+        public_errors = sorted(
+            self._contract_validator().iter_errors(projected),
+            key=lambda error: [str(part) for part in error.absolute_path],
+        )
+        if public_errors:
+            details = [
+                f"{'.'.join(str(part) for part in error.absolute_path) or '$'}: "
+                f"{error.message}"
+                for error in public_errors
+            ]
+            raise JSONSchemaContractValidationError(
+                f"{self._schema_name}.public",
+                details,
+            )
+        return projected
+
+
 def _validate_rfc3339_fixed_offset(value: str) -> str:
     """Require the RFC3339 fixed-offset form promised by published schemas."""
     if _RFC3339_FIXED_OFFSET_PATTERN.fullmatch(value) is None:

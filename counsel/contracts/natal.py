@@ -265,10 +265,6 @@ class NatalChartInput(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     subject: NatalSubjectInput = Field(description="已考时归一化的出生主体。")
-    include_evidence: bool = Field(
-        default=True,
-        description="是否返回逐项 basis / evidence；false 可显著减小输出，digest 仍代表完整本命盘。",
-    )
 
 
 class NatalLiupanInput(BaseModel):
@@ -283,7 +279,7 @@ TOOL_NATAL_CHART_DESCRIPTION = (
     "schema 合法的已归一化出生主体 → 八字与紫微完整本命盘事实。"
     "subject 来自用户明确事实或 subject_candidates 候选；多候选须先确认。"
     "本方法只返回确定性盘面事实，不做断语。本命断语用 natal_query。"
-    "默认返回逐项依据；include_evidence=false 可取得紧凑盘面投影，输出 digest 仍锁定完整本命盘。"
+    "输出为产品事实投影：内部推导依据不发布，natal_chart_digest 仍锁定完整本命盘。"
 )
 
 TOOL_NATAL_LIUPAN_DESCRIPTION = (
