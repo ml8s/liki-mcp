@@ -9,8 +9,10 @@ BUILD_TIME ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 SKILLS_DIR ?= $(abspath ../liki/skills)
 AGENTGO_DIR ?= $(abspath ../agentgo)
 GO ?= go
+MCP_BENCHMARK_URL ?= http://127.0.0.1:18095/free/mcp
+BENCHMARK_OUTPUT ?= /tmp/liki-mcp-surface-benchmark.json
 
-.PHONY: help ci check contract-sync test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
+.PHONY: help ci check contract-sync benchmark-surface test-unit test-extra test test-counsel test-access test-boundaries test-expert test-release gate test-local image-counsel image-expert validate-expert run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
@@ -29,6 +31,9 @@ check: ## Static checks: compile sources and verify dependency parity
 contract-sync: ## Sync canonical schemas from a local ../mingligo checkout
 	$(MAKE) -C ../mingligo contract
 	$(PYTHON) scripts/sync_mingligo_contracts.py
+
+benchmark-surface: ## Benchmark token/context size and task-level facts against a running /free/mcp
+	PYTHONPATH=. $(PYTHON) scripts/benchmark_mcp_surface.py --url $(MCP_BENCHMARK_URL) --output $(BENCHMARK_OUTPUT)
 
 test: test-unit test-extra ## Run all service tests
 

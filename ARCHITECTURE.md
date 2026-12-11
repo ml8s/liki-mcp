@@ -85,3 +85,5 @@ Repeated flow-chart field schemas are shared through local JSON Schema
 `$defs`. Sharing is publication compaction only: it never changes a field,
 required set, enum, or runtime value.
 Repeated Bazi pillars and Ziwei bond palaces use the same mechanism.
+Context-cost and task-fact baselines are measured by the contract surface
+benchmark documented in `docs/design/contract-surface-benchmark.md`.
