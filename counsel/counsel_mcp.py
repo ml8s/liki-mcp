@@ -97,8 +97,8 @@ def make_counsel_app(policy: SurfacePolicy = FREE_POLICY):
         host="0.0.0.0",
     )
 
-    async def healthz(_request):
-        return JSONResponse({"status": "ok"})
+    async def livez(_request):
+        return JSONResponse({"status": "live"})
 
     async def readyz(_request):
         try:
@@ -178,7 +178,7 @@ def make_counsel_app(policy: SurfacePolicy = FREE_POLICY):
 
     return Starlette(
         routes=[
-            Route("/healthz", healthz, methods=["GET"]),
+            Route("/livez", livez, methods=["GET"]),
             Route("/readyz", readyz, methods=["GET"]),
             Route("/metrics", metrics, methods=["GET"]),
             # MCP 2026 has no standalone GET stream. Keep the SDK's POST

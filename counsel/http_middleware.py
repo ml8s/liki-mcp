@@ -41,7 +41,7 @@ class MetricsMiddleware:
 
 
 def http_route(path: str) -> str:
-    known = {"/healthz", "/readyz", "/metrics", "/mcp"}
+    known = {"/livez", "/readyz", "/metrics", "/mcp"}
     if path in known:
         return path
     return "unmatched"

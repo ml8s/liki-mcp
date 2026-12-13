@@ -22,7 +22,7 @@ services:
     networks:
       - mingligo_internal
     healthcheck:
-      test: ["CMD", "/usr/local/bin/mingligo-api", "-healthcheck"]
+      test: ["CMD", "/usr/local/bin/mingligo-api", "-livez"]
       interval: 30s
       timeout: 3s
       retries: 3
@@ -50,7 +50,7 @@ services:
       - mingligo_internal
       - counsel_internal
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8087/healthz', timeout=2)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8087/livez', timeout=2)"]
       interval: 30s
       timeout: 3s
       retries: 3

@@ -53,7 +53,7 @@ BASE_PATH=/mingligo/api ADDR="$HOST:$API_PORT" \
 api_pid="$!"
 
 for _ in $(seq 1 30); do
-  if curl -fsS "$API_ROOT/healthz" >/dev/null 2>&1; then
+  if curl -fsS "$API_ROOT/livez" >/dev/null 2>&1; then
     export MINGLIGO_API_URL="$API_URL"
     echo "MingliGo API is ready: $API_URL"
     echo "Starting the local Counsel MCP surface..."
@@ -67,7 +67,7 @@ for _ in $(seq 1 30); do
     mcp_pid="$!"
 
     for _ in $(seq 1 30); do
-      if curl -fsS "http://127.0.0.1:${COUNSEL_PORT}/healthz" >/dev/null 2>&1; then
+      if curl -fsS "http://127.0.0.1:${COUNSEL_PORT}/livez" >/dev/null 2>&1; then
         export MCP_BENCHMARK_URL="$MCP_URL"
         echo "Counsel MCP surface is ready: $MCP_URL"
         break
@@ -79,7 +79,7 @@ for _ in $(seq 1 30); do
       fi
       sleep 1
     done
-    if ! curl -fsS "http://127.0.0.1:${COUNSEL_PORT}/healthz" >/dev/null 2>&1; then
+    if ! curl -fsS "http://127.0.0.1:${COUNSEL_PORT}/livez" >/dev/null 2>&1; then
       echo "Timed out waiting for the Counsel MCP surface" >&2
       cat "$mcp_log" >&2
       exit 1

@@ -34,7 +34,7 @@ MINGLIGO_API_URL=http://127.0.0.1:18082/mingligo/api make run
 健康检查：
 
 ```bash
-curl http://127.0.0.1:8087/healthz
+curl http://127.0.0.1:8087/livez
 curl http://127.0.0.1:8087/readyz
 ```
 

@@ -444,14 +444,14 @@ def test_aggregate_mcp_uses_standard_starlette_composition():
     assert {route.path for route in routes} == {"/mcp"}
     assert all(isinstance(route, Route) for route in routes)
     assert not any(isinstance(route, Mount) for route in app.routes)
-    assert "/healthz" in {route.path for route in app.routes}
+    assert "/livez" in {route.path for route in app.routes}
 
 
 def test_counsel_mcp_http_surface():
-    """The composed ASGI app serves health and MCP paths without edge rewrites."""
-    status, raw = _http_request("/healthz")
+    """The composed ASGI app serves ops and MCP paths without edge rewrites."""
+    status, raw = _http_request("/livez")
     assert status == 200
-    assert json.loads(raw)["status"] == "ok"
+    assert json.loads(raw)["status"] == "live"
 
     payload = {
         "jsonrpc": "2.0",
@@ -516,15 +516,15 @@ def test_readyz_reports_mingligo_dependency(monkeypatch):
     assert json.loads(raw)["reason"] == "mingligo_dependency_not_ready"
 
 
-def test_healthz_remains_live_when_mingligo_dependency_is_down(monkeypatch):
+def test_livez_remains_live_when_mingligo_dependency_is_down(monkeypatch):
     monkeypatch.setattr(
         mingligo_client,
         "server_info",
         lambda **_: (_ for _ in ()).throw(MingligoAPIError("MingliGo unavailable")),
     )
-    status, raw = _http_request("/healthz")
+    status, raw = _http_request("/livez")
     assert status == 200
-    assert json.loads(raw)["status"] == "ok"
+    assert json.loads(raw)["status"] == "live"
 
 
 def test_readyz_rejects_invalid_timeout_configuration(monkeypatch):
@@ -651,9 +651,9 @@ def test_mingligo_client_records_terminal_status_metrics(monkeypatch):
     assert "liki_counsel_mingligo_request_duration_seconds" in text
 
 
-def test_counsel_mcp_is_public_without_locking_health():
+def test_counsel_mcp_is_public_without_locking_liveness():
     public_app = make_counsel_app()
-    status, _raw = _http_request("/healthz", asgi_app=public_app)
+    status, _raw = _http_request("/livez", asgi_app=public_app)
     assert status == 200
 
 

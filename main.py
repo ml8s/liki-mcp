@@ -65,8 +65,8 @@ class ProKeyMiddleware:
         await self.app(scope, receive, send)
 
 
-async def healthz(_: object) -> JSONResponse:
-    return JSONResponse({"status": "ok"})
+async def livez(_: object) -> JSONResponse:
+    return JSONResponse({"status": "live"})
 
 
 async def readyz(_: object) -> JSONResponse:
@@ -105,7 +105,7 @@ def create_app() -> Starlette:
     return Starlette(
         lifespan=lifespan,
         routes=[
-            Route("/healthz", healthz, methods=["GET"]),
+            Route("/livez", livez, methods=["GET"]),
             Route("/readyz", readyz, methods=["GET"]),
             Mount("/free", app=free_app),
             Mount("/pro", app=ProKeyMiddleware(pro_app, PRO_POLICY)),
