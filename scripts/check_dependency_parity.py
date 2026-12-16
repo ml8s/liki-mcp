@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static dependency parity checks migrated from liki-mingli."""
+"""Static dependency parity checks."""
 
 from __future__ import annotations
 
