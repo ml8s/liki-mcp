@@ -12,8 +12,11 @@ sharedState:
         status: idle
   toolProjections:
     - tool: counsel_natal_chart
-      target: /charts/natal
-      valuePointer: /output
+      target: /charts/natal/bazi
+      valuePointer: /output/bazi
+    - tool: counsel_natal_chart
+      target: /charts/natal/ziwei
+      valuePointer: /output/ziwei
     - tool: counsel_natal_liunian_query
       target: /charts/liunian
       valuePointer: /output
