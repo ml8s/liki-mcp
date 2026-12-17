@@ -6,7 +6,6 @@ skills:
 
 sharedState:
   initialState:
-    schemaVersion: 1
     charts: {}
     forms:
       birthTime:
