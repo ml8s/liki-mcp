@@ -10,6 +10,9 @@
 
 ### sync_ui 提案
 
+> 迁移中：排盘数据改为 AG-UI `STATE_SNAPSHOT` / `STATE_DELTA`；本节仅保留
+> birth-time calibration 的兼容路径。新的实现不得把 artifact 再挂到 `sync_ui`。
+
 `sync_ui` 是前端确认卡触发器，不直接写入档案。仅当全部满足时自动调用一次：
 
 1. 档案 `is_calibrated=false`。
