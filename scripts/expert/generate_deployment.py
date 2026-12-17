@@ -93,6 +93,7 @@ def build_agent(
         "instruction": {"path": f"agents/{name}/instruction.md"},
         "tools": tools,
         "skills": skills,
+        "sharedState": definition["sharedState"],
     }
     output_schema = definition.get("output_schema")
     if output_schema:
@@ -132,6 +133,8 @@ def main() -> int:
     name = agent_profile.get("name")
     if definition.get("name") != name:
         raise SystemExit(f"profile agent and definition name disagree: {name}")
+    if not isinstance(definition.get("sharedState"), dict):
+        raise SystemExit(f"agent has no shared-state projection contract: {name}")
     if profile.get("agents", [{}])[0].get("tools") and definition.get("tools"):
         # Prefer the profile's explicit override but require exact equality when both exist.
         if profile["agents"][0]["tools"] != definition.get("tools"):

@@ -40,6 +40,13 @@ class GenerateDeploymentTests(unittest.TestCase):
         self.assertEqual(document["metadata"], {"name": "liki-expert", "version": "a" * 12})
         self.assertEqual(document["spec"]["agents"][0]["name"], "liki")
         self.assertEqual(document["spec"]["agents"][0]["skills"]["root"], "/skills")
+        shared_state = document["spec"]["agents"][0]["sharedState"]
+        self.assertEqual(shared_state["initialState"], {"charts": {}, "forms": {"birthTime": {"status": "idle"}}})
+        self.assertIn({
+            "tool": "counsel_subject_candidates",
+            "target": "/forms/birthTime/candidates",
+            "valuePointer": "/output/candidates",
+        }, shared_state["toolProjections"])
         self.assertTrue((output / "agents/liki/instruction.md").is_file())
         instruction = (output / "agents/liki/instruction.md").read_text(encoding="utf-8")
         self.assertNotIn("propose_birth_time", instruction)
