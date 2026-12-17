@@ -17,6 +17,9 @@ sharedState:
     - tool: counsel_natal_chart
       target: /charts/natal/ziwei
       valuePointer: /output/ziwei
+    - tool: counsel_subject_candidates
+      target: /forms/birthTime/candidates
+      valuePointer: /output/candidates
 
 tools:
   allow:
