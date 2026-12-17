@@ -17,12 +17,6 @@ sharedState:
     - tool: counsel_natal_chart
       target: /charts/natal/ziwei
       valuePointer: /output/ziwei
-    - tool: counsel_natal_liunian_query
-      target: /charts/liunian
-      valuePointer: /output
-    - tool: counsel_natal_bond
-      target: /charts/hepan
-      valuePointer: /output
 
 tools:
   allow:
