@@ -41,7 +41,9 @@ class GenerateDeploymentTests(unittest.TestCase):
         self.assertEqual(document["spec"]["agents"][0]["name"], "liki")
         self.assertEqual(document["spec"]["agents"][0]["skills"]["root"], "/skills")
         self.assertTrue((output / "agents/liki/instruction.md").is_file())
-        self.assertIn("sync_ui", (output / "agents/liki/instruction.md").read_text(encoding="utf-8"))
+        instruction = (output / "agents/liki/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("propose_birth_time", instruction)
+        self.assertNotIn("sync_ui", instruction)
         shutil.rmtree(output, ignore_errors=True)
 
 
