@@ -126,6 +126,17 @@ def test_required_missing_path_fails_closed():
         profile.project_value({"name": "fact"})
 
 
+def test_nullable_array_item_path_is_skipped_without_partial_application():
+    profile = ProjectionProfile(
+        name="test.nullable-array",
+        drop_paths=(DropPath(("group", ARRAY, "basis"), optional=True),),
+    )
+
+    value = {"name": "fact", "group": None}
+    assert profile.project_value(value) == {"name": "fact", "group": None}
+    assert value["group"] is None
+
+
 def test_redundant_paths_are_rejected():
     with pytest.raises(ValueError, match="redundant drop paths"):
         ProjectionProfile(

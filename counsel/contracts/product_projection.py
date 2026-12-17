@@ -227,7 +227,7 @@ NATAL_CHART_PROFILE = ProjectionProfile(
         DropPath(("bazi", "yong_shen_qu_fa", "tiao_hou", "basis")),
         DropPath(("bazi", "yong_shen_qu_fa", "tiao_hou", "conditions", ARRAY, "basis")),
         DropPath(("ziwei", "evidence")),
-        DropPath(("ziwei", "ge_ju", ARRAY, "evidence")),
+        DropPath(("ziwei", "ge_ju", ARRAY, "evidence"), optional=True),
     ),
 )
 

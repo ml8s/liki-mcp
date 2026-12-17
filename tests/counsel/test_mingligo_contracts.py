@@ -188,6 +188,7 @@ def test_projection_profiles_are_path_scoped_and_explicit():
     assert len(NATAL_BOND_PROFILE.drop_paths) == 3
     assert len(NATAL_FLOW_PROFILE.drop_paths) == 1
     assert NATAL_FLOW_PROFILE.drop_paths[0].optional is True
+    assert NATAL_CHART_PROFILE.drop_paths[-1].optional is True
 
 
 def test_public_fact_schemas_remove_declared_internal_paths_only():
