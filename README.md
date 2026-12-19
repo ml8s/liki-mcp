@@ -105,15 +105,16 @@ make image-counsel  # build the counsel-mcp image
 - `mingligo` — pure domain computation and `/mingligo/api/*`.
 - `liki-mcp` — repository that hosts Liki product runtimes.
 - `counsel-mcp` — current product in this repository.
-- `liki` — installable Skill and user-facing distribution.
+- `liki` — installable Skill, user-facing distribution, and expert assembly.
 - `liki-deploy` — routing, secrets, immutable images, and deployment.
 
 See [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Contributing
 
-Keep domain rules in MingliGo, product policy in Counsel, and deployment policy
-in liki-deploy. Run `make gate` before submitting a change.
+Keep domain rules in MingliGo, capability contracts in Counsel, expert assembly
+in liki, and deployment policy in liki-deploy. Run `make gate` before submitting
+a change.
 
 ## License
 

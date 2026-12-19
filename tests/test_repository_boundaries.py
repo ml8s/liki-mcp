@@ -18,8 +18,12 @@ def repository_source_files():
 
 class RepositoryBoundaries(unittest.TestCase):
     def test_owns_product_boundaries(self):
-        for name in ("counsel", "counsel/access", "counsel/runtime", "expert", "scripts/release"):
+        for name in ("counsel", "counsel/access", "counsel/runtime", "tools/mcp-tool-catalog.json"):
             self.assertTrue((ROOT / name).exists(), f"missing product boundary: {name}")
+
+    def test_does_not_own_expert_assembly_or_system_release(self):
+        for name in ("expert", "scripts/expert", "scripts/release"):
+            self.assertFalse((ROOT / name).exists(), f"capability repo must not own: {name}")
 
     def test_does_not_import_mingligo_source(self):
         marker = "github.com/" + "ml8s/mingligo"

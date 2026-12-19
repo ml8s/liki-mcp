@@ -49,7 +49,9 @@ prompts or deployment code.
 - `mingligo` — pure domain computation and domain API.
 - `liki-mcp` — repository hosting Liki MCP products; current product is
   `counsel-mcp`.
-- `liki` — installable Skill and user-facing product distribution.
+- `liki` — installable Skill, user-facing distribution, and Liki expert
+  assembly. Counsel publishes capability contracts; it never assembles prompts,
+  skills, or AgentDeployment artifacts.
 - `liki-deploy` — deployment inputs, secrets, routing, and immutable image
   resolution.
 

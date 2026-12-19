@@ -522,6 +522,20 @@ def test_natal_chart_input_has_one_public_surface():
     assert CONTRACTS["natal_chart"].input_schema["required"] == ["subject"]
 
 
+@pytest.mark.parametrize(("name",), [
+    ("natal_chart",),
+    ("natal_liupan",),
+    ("natal_bond",),
+    ("liuyao_qigua",),
+    ("qimen_ask",),
+    ("fengshui_ask",),
+    ("huangli_ask",),
+])
+def test_chart_tools_do_not_widen_results_with_chart_input(name):
+    schema = CONTRACTS[name].output_schema or {}
+    assert '"chart_input"' not in json.dumps(schema, ensure_ascii=False)
+
+
 
 def test_natal_tools_have_closed_args():
     required = {
