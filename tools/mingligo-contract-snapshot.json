@@ -149,7 +149,7 @@
           "type": "object"
         },
         "evidence": {
-          "description": "命卦、大游年、紫白飞星规则出处或工程口径。",
+          "description": "命卦、方向分组与年度飞星的主体化依据。",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -179,12 +179,12 @@
                 ],
                 "type": "object"
               },
-              "id": {
+              "subject": {
                 "type": "string"
               }
             },
             "required": [
-              "id",
+              "subject",
               "evidence"
             ],
             "type": "object"
@@ -425,7 +425,7 @@
           "type": "string"
         },
         "evidence": {
-          "description": "门主灶规则出处或工程口径。",
+          "description": "东西四命、方向分组与门主灶的主体化依据。",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -455,12 +455,12 @@
                 ],
                 "type": "object"
               },
-              "id": {
+              "subject": {
                 "type": "string"
               }
             },
             "required": [
-              "id",
+              "subject",
               "evidence"
             ],
             "type": "object"
@@ -9766,12 +9766,12 @@
                       ],
                       "type": "object"
                     },
-                    "id": {
+                    "subject": {
                       "type": "string"
                     }
                   },
                   "required": [
-                    "id",
+                    "subject",
                     "evidence"
                   ],
                   "type": "object"
@@ -10584,12 +10584,12 @@
                     ],
                     "type": "object"
                   },
-                  "id": {
+                  "subject": {
                     "type": "string"
                   }
                 },
                 "required": [
-                  "id",
+                  "subject",
                   "evidence"
                 ],
                 "type": "object"
@@ -12833,12 +12833,12 @@
                     ],
                     "type": "object"
                   },
-                  "id": {
+                  "subject": {
                     "type": "string"
                   }
                 },
                 "required": [
-                  "id",
+                  "subject",
                   "evidence"
                 ],
                 "type": "object"
@@ -15782,12 +15782,12 @@
                 ],
                 "type": "object"
               },
-              "id": {
+              "subject": {
                 "type": "string"
               }
             },
             "required": [
-              "id",
+              "subject",
               "evidence"
             ],
             "type": "object"
@@ -16182,12 +16182,12 @@
                       ],
                       "type": "object"
                     },
-                    "id": {
+                    "subject": {
                       "type": "string"
                     }
                   },
                   "required": [
-                    "id",
+                    "subject",
                     "evidence"
                   ],
                   "type": "object"
@@ -17583,12 +17583,12 @@
                 ],
                 "type": "object"
               },
-              "id": {
+              "subject": {
                 "type": "string"
               }
             },
             "required": [
-              "id",
+              "subject",
               "evidence"
             ],
             "type": "object"
@@ -19898,6 +19898,6 @@
       "type": "object"
     }
   },
-  "source_commit": "ea684347c97edf3102bda979d9ca6cb7d4e6c3b4",
-  "source_sha256": "701690ecde2660d9d3db1f59a916e90ddd58b401f01701466ba7b830d149112b"
+  "source_commit": "2f7d029984a03725df13bfdc2032fb21f9b01197",
+  "source_sha256": "706b594f910878232f4d3a603900333e905bf9ab63b0f58f29557d982db4fe29"
 }
