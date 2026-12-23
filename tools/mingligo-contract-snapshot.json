@@ -180,6 +180,11 @@
                 "type": "object"
               },
               "subject": {
+                "enum": [
+                  "bazhai.direction_groups",
+                  "bazhai.ming_gua",
+                  "bazhai.year_stars"
+                ],
                 "type": "string"
               }
             },
@@ -456,6 +461,13 @@
                 "type": "object"
               },
               "subject": {
+                "enum": [
+                  "bazhai.layout.direction_groups",
+                  "bazhai.layout.dong_xi_si_ming",
+                  "bazhai.layout.door",
+                  "bazhai.layout.master",
+                  "bazhai.layout.stove"
+                ],
                 "type": "string"
               }
             },
@@ -9767,6 +9779,16 @@
                       "type": "object"
                     },
                     "subject": {
+                      "enum": [
+                        "huangli.cai_shen",
+                        "huangli.fu_shen",
+                        "huangli.huangdao",
+                        "huangli.jianchu",
+                        "huangli.mansions",
+                        "huangli.peng_zu",
+                        "huangli.shi_chen",
+                        "huangli.xi_shen"
+                      ],
                       "type": "string"
                     }
                   },
@@ -10585,6 +10607,15 @@
                     "type": "object"
                   },
                   "subject": {
+                    "enum": [
+                      "liuyao.casting_contract",
+                      "liuyao.najia",
+                      "liuyao.palace_and_world",
+                      "liuyao.timing_candidates",
+                      "liuyao.tomb_school",
+                      "liuyao.yong_shen_selection",
+                      "liuyao.zhou_yi_text"
+                    ],
                     "type": "string"
                   }
                 },
@@ -12834,6 +12865,17 @@
                     "type": "object"
                   },
                   "subject": {
+                    "enum": [
+                      "qimen.gan_interaction",
+                      "qimen.gong_facts",
+                      "qimen.ju_shu",
+                      "qimen.men_interaction",
+                      "qimen.method_catalog",
+                      "qimen.patterns_contract",
+                      "qimen.quarter_method",
+                      "qimen.xing_interaction",
+                      "qimen.zhi_run"
+                    ],
                     "type": "string"
                   }
                 },
@@ -15783,6 +15825,13 @@
                 "type": "object"
               },
               "subject": {
+                "enum": [
+                  "xuankong.four_situations",
+                  "xuankong.fu_yin_fan_yin",
+                  "xuankong.lower_plate_forward",
+                  "xuankong.shou_shan_chu_sha",
+                  "xuankong.star_combinations"
+                ],
                 "type": "string"
               }
             },
@@ -16183,6 +16232,9 @@
                       "type": "object"
                     },
                     "subject": {
+                      "enum": [
+                        "fengshui.annual_purple_white"
+                      ],
                       "type": "string"
                     }
                   },
@@ -17584,6 +17636,20 @@
                 "type": "object"
               },
               "subject": {
+                "enum": [
+                  "ziwei.da_xian_direction",
+                  "ziwei.lu_cun",
+                  "ziwei.main_brightness",
+                  "ziwei.ming_shen_zhu",
+                  "ziwei.minor_brightness",
+                  "ziwei.natal_placement",
+                  "ziwei.si_hua",
+                  "ziwei.tian_kui_tian_yue",
+                  "ziwei.tian_ma",
+                  "ziwei.xiaoxian_start",
+                  "ziwei.zhou_yi_borrowing",
+                  "ziwei.ziwei_start"
+                ],
                 "type": "string"
               }
             },
@@ -19898,6 +19964,6 @@
       "type": "object"
     }
   },
-  "source_commit": "abf0923e38b2b335c54ddce32d058167a6930526",
-  "source_sha256": "706b594f910878232f4d3a603900333e905bf9ab63b0f58f29557d982db4fe29"
+  "source_commit": "c57e47c81c6ac762f671cc775ec3b67ff1426955",
+  "source_sha256": "b77c0f1e96f6464a92bd20c50911f85819f5d1bc6d30fe73bd9034fa86caa55a"
 }
