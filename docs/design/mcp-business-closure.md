@@ -12,7 +12,7 @@ and judgment layers explicit.
 | --- | --- | --- |
 | Input helpers | `time_now`, `city_info`, `subject_candidates` | Normalize current time, place, and birth subject. `subject_candidates` is MingliGo-aligned by name and contract. |
 | Natal facts | `natal_chart`, `natal_liupan`, `natal_bond` | Deterministic chart facts only; no assertions. |
-| Natal judgment | `bazi_yongshen`, `natal_query`, `natal_liunian_query` | Deterministic useful-god and sourced assertion layers. |
+| Natal judgment | `bazi_yongshen`, `natal_query`, `natal_liunian_query`, `natal_report_pack` | Deterministic useful-god, sourced assertion layers, and an aggregate report envelope. |
 | Naming | `naming_surname`, `naming_pick`, `naming_character`, `naming_compose`, `naming_check` | Ordered naming workflow with user confirmation gates. |
 | Divination | `liuyao_qigua`, `liuyao_ask`, `qimen_ask` | Event creation and bounded readings. |
 | Calendar / Feng Shui | `huangli_ask`, `fengshui_ask` | Business-facing fact transactions. |
@@ -26,6 +26,9 @@ server-side. Currently the natal assertion layers are only:
 
 - `natal_query`: natal Bazi + Ziwei assertions.
 - `natal_liunian_query`: annual assertions.
+- `natal_report_pack`: an aggregate envelope over one chart, the unique useful-god
+  decision, the same public natal/annual assertion projections, stable evidence
+  indexes, and explicit degradation states. It performs no new semantic synthesis.
 
 `natal_liupan` returns paired `periods`; each Bazi/Ziwei period retains its own
 boundary facts. Flow month/day/hour and relationship compatibility must not

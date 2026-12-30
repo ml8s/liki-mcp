@@ -118,6 +118,38 @@ def _assertions_are_consistent(result: dict[str, Any]) -> list[str]:
     return failures
 
 
+def _report_pack_is_consistent(result: dict[str, Any]) -> list[str]:
+    failures: list[str] = []
+    digest = _require(result, ("natal_chart_digest",))
+    if digest != _require(result, ("chart", ("natal_chart_digest",))):
+        failures.append("chart digest mismatch")
+    if digest != _require(result, ("natal", ("natal_chart_digest",))):
+        failures.append("natal digest mismatch")
+    topics = [item.get("topic") for item in _require(result, ("evidence_index",))]
+    if topics != ["career", "wealth"]:
+        failures.append(f"unexpected evidence topics: {topics}")
+    for topic in _require(result, ("evidence_index",)):
+        natal_ids = {
+            side: len(topic[f"natal_{side}_assertion_ids"])
+            for side in ("bazi", "ziwei")
+        }
+        packed = {
+            side: len(
+                [
+                    item
+                    for item in _require(result, ("natal", (side, "assertions")))
+                    if topic["topic"] in item.get("life_topics", [])
+                ]
+            )
+            for side in ("bazi", "ziwei")
+        }
+        if natal_ids != packed:
+            failures.append(f"evidence index mismatch: {topic['topic']}")
+    if not isinstance(_require(result, ("degradations",)), list):
+        failures.append("degradations must be an array")
+    return failures
+
+
 TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
     "time_now": lambda calls: (
         _nonempty(_require(calls[0], ("local_standard_time",)), "local_standard_time")
@@ -163,6 +195,7 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
             }
         )
     ),
+    "natal_report_pack": _report_pack_is_consistent,
     "chart_fact": lambda calls: (
         _nonempty(_require(calls[0], ("bazi", "pillars")), "bazi.pillars")
         + (
@@ -317,6 +350,24 @@ SCENARIOS: tuple[dict[str, Any], ...] = (
                         "count": 1,
                     },
                     "life_topics": ["career"],
+                },
+            }
+        ],
+    },
+    {
+        "name": "natal_report_pack",
+        "task": "aggregate chart, useful god, assertions, and evidence index",
+        "steps": [
+            {
+                "tool": "natal_report_pack",
+                "arguments": {
+                    "subject": _SUBJECT,
+                    "window": {
+                        "scope": "liu_nian",
+                        "start": {"date": "2026-01-01", "timezone": "Asia/Shanghai"},
+                        "count": 1,
+                    },
+                    "life_topics": ["career", "wealth"],
                 },
             }
         ],
@@ -620,8 +671,8 @@ async def _run() -> dict[str, Any]:
     failures: list[str] = []
     async with Client(args.url) as client:
         tools = await client.list_tools()
-        if len(tools.tools) != 19:
-            failures.append(f"expected 19 tools, got {len(tools.tools)}")
+        if len(tools.tools) != 20:
+            failures.append(f"expected 20 tools, got {len(tools.tools)}")
         tool_metrics = [_tool_metrics(tool) for tool in tools.tools]
         schemas = {
             tool.name: tool.model_dump(by_alias=True, exclude_none=True, mode="json")

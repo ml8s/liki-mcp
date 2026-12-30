@@ -18,6 +18,7 @@ FREE_TOOL_NAMES = frozenset({
     "bazi_yongshen",
     "natal_query",
     "natal_liunian_query",
+    "natal_report_pack",
     "natal_chart",
     "natal_liupan",
     "natal_bond",

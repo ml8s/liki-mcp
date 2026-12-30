@@ -5,12 +5,15 @@
 """
 
 
-from typing import Annotated, Literal
+import copy
+from functools import lru_cache
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
 from counsel.contracts.common import FlowWindow
 from counsel.contracts.schema import (
+    JSONSchemaContract,
     RFC3339FixedOffsetDateTime,
     ToolContract,
     unique_list,
@@ -320,3 +323,202 @@ TOOL_NATAL_BOND = ToolContract(
 )
 
 NATAL_FACT_TOOLS = (TOOL_NATAL_CHART, TOOL_NATAL_LIUPAN, TOOL_NATAL_BOND)
+
+
+# ── natal_report_pack ──
+TOOL_NATAL_REPORT_PACK_DESCRIPTION = (
+    "schema 合法出生主体 + liu_nian 窗口 + 人生问题 → 命书报告包。"
+    "返回完整本命盘、唯一用神裁决、八字与紫微本命断语、逐年流年断语、"
+    "按主题索引的证据和结构化降级状态。只聚合确定性结果，不生成综合结论；"
+    "主题合参、冲突表述与现实建议由调用方按报告契约完成。"
+)
+
+
+class NatalReportPackInput(BaseModel):
+    """One deterministic report pack request."""
+
+    model_config = ConfigDict(extra="forbid")
+    subject: NatalSubjectInput = Field(description="已考时归一化的出生主体。")
+    window: FlowWindow = Field(description="统一流年时间窗口；scope 必须为 liu_nian。")
+    life_topics: LifeTopicList = Field(description="命书需要覆盖的人生问题域。")
+
+    @model_validator(mode="after")
+    def _require_annual_scope(self) -> "NatalReportPackInput":
+        if self.window.scope != "liu_nian":
+            raise ValueError("natal_report_pack 只支持 window.scope=liu_nian")
+        return self
+
+
+class ReportDegradation(BaseModel):
+    """A machine-readable reason why report confidence is reduced."""
+
+    model_config = ConfigDict(extra="forbid")
+    code: Literal[
+        "YONGSHEN_NOT_RESOLVED",
+        "ANNUAL_YEAR_FAILED",
+        "TOPIC_NO_ASSERTIONS",
+    ] = Field(description="降级原因闭集。")
+    detail: str = Field(description="降级范围或原因说明。")
+
+
+class ReportYearEvidence(BaseModel):
+    """Annual assertion IDs for one report topic and year."""
+
+    model_config = ConfigDict(extra="forbid")
+    year: int = Field(description="流年年号。")
+    bazi_assertion_ids: list[str] = Field(default_factory=list, description="八字流年断语 ID。")
+    ziwei_assertion_ids: list[str] = Field(default_factory=list, description="紫微流年断语 ID。")
+    error_code: Literal["ENGINE_UNAVAILABLE"] | None = Field(
+        default=None,
+        description="流年计算失败码；成功年为空。",
+    )
+
+
+class ReportTopicEvidence(BaseModel):
+    """Stable evidence index for one requested life topic."""
+
+    model_config = ConfigDict(extra="forbid")
+    topic: LifeTopic = Field(description="人生问题域。")
+    natal_bazi_assertion_ids: list[str] = Field(
+        default_factory=list,
+        description="八字本命断语 ID。",
+    )
+    natal_ziwei_assertion_ids: list[str] = Field(
+        default_factory=list,
+        description="紫微本命断语 ID。",
+    )
+    annual: list[ReportYearEvidence] = Field(
+        default_factory=list,
+        description="逐年流年证据索引。",
+    )
+
+
+def _merge_report_definitions(*schemas: dict[str, Any]) -> dict[str, Any]:
+    """Merge public $defs; identical shared definitions may appear once."""
+    definitions: dict[str, Any] = {}
+    for schema in schemas:
+        for name, definition in schema.get("$defs", {}).items():
+            existing = definitions.get(name)
+            if existing is not None and existing != definition:
+                raise ValueError(f"conflicting report schema definition: {name}")
+            definitions[name] = copy.deepcopy(definition)
+    return definitions
+
+
+def _report_envelope_definition(schema: dict[str, Any], description: str) -> dict[str, Any]:
+    """Lift a model root into a report $def while sharing its named $defs."""
+    definition = copy.deepcopy(schema)
+    definition.pop("$defs", None)
+    definition.pop("title", None)
+    definition["description"] = description
+    return definition
+
+
+@lru_cache(maxsize=1)
+def _natal_report_pack_output_schema() -> dict[str, Any]:
+    chart_schema = natal_chart_view().published_schema
+    yongshen_schema = SelectedYongShen.model_json_schema()
+    natal_schema = NatalQueryOutput.model_json_schema()
+    annual_schema = LiunianQueryOutput.model_json_schema()
+    degradation_schema = ReportDegradation.model_json_schema()
+    topic_schema = ReportTopicEvidence.model_json_schema()
+    definitions = _merge_report_definitions(
+        chart_schema,
+        yongshen_schema,
+        natal_schema,
+        annual_schema,
+    )
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "description": TOOL_NATAL_REPORT_PACK_DESCRIPTION,
+        "required": [
+            "natal_chart_digest",
+            "chart",
+            "yongshen",
+            "natal",
+            "years",
+            "evidence_index",
+            "degradations",
+        ],
+        "properties": {
+            "natal_chart_digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "完整本命盘 SHA-256 摘要。",
+            },
+            "chart": {
+                "description": "八字与紫微完整本命盘事实。",
+                "$ref": "#/$defs/NatalChartOutput",
+            },
+            "yongshen": {
+                "description": "唯一用神裁决结果。",
+                "$ref": "#/$defs/SelectedYongShen",
+            },
+            "natal": {
+                "description": "请求主题的八字与紫微本命断语。",
+                "$ref": "#/$defs/NatalQueryOutput",
+            },
+            "years": {
+                "type": "array",
+                "description": "请求主题的逐年八字与紫微流年断语。",
+                "items": {"$ref": "#/$defs/LiunianYearResult"},
+            },
+            "evidence_index": {
+                "type": "array",
+                "description": "按请求主题组织的本命与流年断语 ID 索引。",
+                "items": {"$ref": "#/$defs/ReportTopicEvidence"},
+            },
+            "degradations": {
+                "type": "array",
+                "description": "用神、流年或主题证据不足时的结构化降级状态。",
+                "items": {"$ref": "#/$defs/ReportDegradation"},
+            },
+        },
+        "$defs": {
+            **definitions,
+            "NatalChartOutput": _report_envelope_definition(
+                chart_schema,
+                "八字与紫微完整本命盘事实。",
+            ),
+            "SelectedYongShen": _report_envelope_definition(
+                yongshen_schema,
+                "唯一用神裁决结果。",
+            ),
+            "NatalQueryOutput": _report_envelope_definition(
+                natal_schema,
+                "请求主题的八字与紫微本命断语。",
+            ),
+            "LiunianYearResult": copy.deepcopy(
+                annual_schema["properties"]["years"]["items"],
+            ),
+            "ReportTopicEvidence": _report_envelope_definition(
+                topic_schema,
+                "按主题组织的证据索引。",
+            ),
+            "ReportDegradation": _report_envelope_definition(
+                degradation_schema,
+                "结构化降级状态。",
+            ),
+        },
+    }
+
+
+TOOL_NATAL_REPORT_PACK = ToolContract(
+    name="natal_report_pack",
+    description=TOOL_NATAL_REPORT_PACK_DESCRIPTION,
+    input=NatalReportPackInput,
+    output=JSONSchemaContract(
+        _natal_report_pack_output_schema,
+        schema_name="natal_report_pack.output",
+    ),
+    output_description="命书报告包：盘面、用神、断语、证据索引与降级状态。",
+)
+
+
+NATAL_TOOLS = (
+    TOOL_BAZI_YONGSHEN,
+    TOOL_NATAL_QUERY,
+    TOOL_LIUNIAN_QUERY,
+    TOOL_NATAL_REPORT_PACK,
+)

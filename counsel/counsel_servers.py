@@ -50,6 +50,7 @@ def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
         "bazi_yongshen",
         "natal_query",
         "natal_liunian_query",
+        "natal_report_pack",
         "natal_chart",
         "natal_liupan",
         "natal_bond",
@@ -74,6 +75,14 @@ def _add_natal_tools(server: MCPServer, policy: SurfacePolicy) -> None:
                     subject=arguments["subject"],
                     start_year=int(window.start.date[:4]),
                     year_count=window.count,
+                    life_topics=arguments["life_topics"],
+                )
+            if _name == "natal_report_pack":
+                from counsel.contracts.common import FlowWindow
+
+                return counsel.natal_report_pack(
+                    subject=arguments["subject"],
+                    window=FlowWindow.model_validate(arguments["window"]),
                     life_topics=arguments["life_topics"],
                 )
 

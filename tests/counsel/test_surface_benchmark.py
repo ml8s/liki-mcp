@@ -22,6 +22,7 @@ def test_scenarios_cover_representative_product_tasks():
         "bazi_unresolved",
         "bazi_career",
         "annual_career",
+        "natal_report_pack",
         "chart_fact",
         "day_flow",
         "compatibility",
@@ -44,6 +45,7 @@ def test_scenario_steps_cover_every_public_tool():
     assert used_tools == {
         "time_now", "city_info", "subject_candidates", "bazi_yongshen",
         "natal_query", "natal_liunian_query", "natal_chart", "natal_liupan",
+        "natal_report_pack",
         "natal_bond", "naming_surname", "naming_pick", "naming_character",
         "naming_compose", "naming_check", "liuyao_qigua", "liuyao_ask",
         "qimen_ask", "huangli_ask", "fengshui_ask",
@@ -54,6 +56,7 @@ def test_scenario_steps_use_known_tools_and_declared_markers():
     known_tools = {
         "time_now", "city_info", "subject_candidates", "bazi_yongshen",
         "natal_query", "natal_liunian_query", "natal_chart", "natal_liupan",
+        "natal_report_pack",
         "natal_bond", "naming_surname", "naming_pick", "naming_character",
         "naming_compose", "naming_check", "liuyao_qigua", "liuyao_ask",
         "qimen_ask", "huangli_ask", "fengshui_ask",

@@ -11,6 +11,7 @@ TOOL_WIRE_BUDGETS = {
     "bazi_yongshen": 10_000,
     "natal_query": 6_000,
     "natal_liunian_query": 8_000,
+    "natal_report_pack": 45_000,
     "natal_chart": 26_000,
     "natal_liupan": 26_000,
     "natal_bond": 16_000,
@@ -25,12 +26,12 @@ TOOL_WIRE_BUDGETS = {
     "huangli_ask": 6_000,
     "fengshui_ask": 14_000,
 }
-TOTAL_WIRE_BUDGET = 190_000
+TOTAL_WIRE_BUDGET = 225_000
 
 
 def test_published_tool_surface_has_stable_count():
     tools = asyncio.run(create_counsel_root_mcp().list_tools())
-    assert len(tools) == 19
+    assert len(tools) == 20
     assert {tool.name for tool in tools} == set(TOOL_WIRE_BUDGETS)
 
 

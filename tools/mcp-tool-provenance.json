@@ -40,6 +40,13 @@
       "window.count": {"source": "user"},
       "life_topics": {"source": "user_intent"}
     },
+    "natal_report_pack": {
+      "subject": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"},
+      "window.scope": {"source": "user_intent"},
+      "window.start": {"source": "user_or_tool", "tool": "time_now"},
+      "window.count": {"source": "user"},
+      "life_topics": {"source": "user_intent"}
+    },
     "natal_bond": {
       "subjects.a": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"},
       "subjects.b": {"source": "tool_output", "tool": "subject_candidates", "path": "candidates[].subject"}
