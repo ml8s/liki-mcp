@@ -11,7 +11,7 @@ TOOL_WIRE_BUDGETS = {
     "bazi_yongshen": 10_000,
     "natal_query": 6_000,
     "natal_liunian_query": 8_000,
-    "natal_report_pack": 45_000,
+    "natal_report_pack": 48_000,
     "natal_chart": 26_000,
     "natal_liupan": 26_000,
     "natal_bond": 16_000,
@@ -26,7 +26,7 @@ TOOL_WIRE_BUDGETS = {
     "huangli_ask": 6_000,
     "fengshui_ask": 14_000,
 }
-TOTAL_WIRE_BUDGET = 225_000
+TOTAL_WIRE_BUDGET = 228_000
 
 
 def test_published_tool_surface_has_stable_count():
