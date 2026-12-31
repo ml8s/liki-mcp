@@ -248,6 +248,15 @@ class QimenTimingRelation(BaseModel):
     role: Annotated[str, Field(min_length=1, description="关联角色。")]
 
 
+class QimenTimingDate(BaseModel):
+    """One deterministic trigger-date candidate."""
+
+    model_config = ConfigDict(extra="forbid")
+    trigger_date: Annotated[str, Field(min_length=1, description="应期候选公历日期。")]
+    zhi: str = Field(description="应期候选地支。")
+    match: str | None = Field(default=None, description="应期匹配机制。")
+
+
 class QimenTimingCandidate(BaseModel):
     """A qimen timing candidate with a stable published ID."""
 
@@ -256,6 +265,10 @@ class QimenTimingCandidate(BaseModel):
     ying_qi_kind: str | None = Field(default=None, description="应期机制；无明确机制时为 null。")
     palace: str | None = Field(default=None, description="候选相关宫位。")
     branch: str | None = Field(default=None, description="候选相关地支。")
+    dates: list[QimenTimingDate] = Field(
+        default_factory=list,
+        description="确定性应期日期候选；由 MingliGo 计算，不由模型推导。",
+    )
     related_to: list[QimenTimingRelation] | None = Field(
         default=None, description="候选关联主体。"
     )

@@ -170,6 +170,12 @@ def test_qimen_ask_returns_self_contained_reading():
     assert got["interpretation"]["headline"]
     assert got["evidence"]
     assert isinstance(got["timing_candidates"], list)
+    assert all(candidate.get("dates") is not None for candidate in got["timing_candidates"])
+    assert all(
+        date.get("trigger_date") and date.get("zhi") and date.get("match")
+        for candidate in got["timing_candidates"]
+        for date in candidate.get("dates", [])
+    )
     assert all(item["source_kind"] for item in got["evidence"])
     assert all(item["source_ref"] for item in got["evidence"])
     assert all(item["source_kind"] == "factor" for item in got["evidence"] if item["layer"] != "assertion")

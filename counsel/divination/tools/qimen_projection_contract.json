@@ -676,6 +676,28 @@
           "type": "string",
           "required": true
         },
+        "dates": {
+          "kind": "object_array",
+          "path": "dates",
+          "required": true,
+          "fields": {
+            "trigger_date": {
+              "path": "trigger_date",
+              "type": "string",
+              "required": true
+            },
+            "zhi": {
+              "path": "zhi",
+              "type": "string",
+              "required": true
+            },
+            "match": {
+              "path": "match",
+              "type": "string",
+              "required": true
+            }
+          }
+        },
         "related_to": {
           "path": "related_to",
           "type": "array",

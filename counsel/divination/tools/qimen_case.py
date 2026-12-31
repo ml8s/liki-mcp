@@ -102,6 +102,7 @@ def create(
             "ying_qi_kind": candidate.get("ying_qi_kind") or None,
             "palace": candidate.get("palace") or candidate.get("gong"),
             "branch": candidate.get("branch"),
+            "dates": candidate.get("dates") or [],
             "related_to": candidate.get("related_to"),
         }
         for candidate in factors.get("ying_qi", [])

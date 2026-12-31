@@ -252,6 +252,14 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
         _nonempty(_require(calls[0], ("evidence",)), "qimen evidence")
         + _nonempty(_require(calls[0], ("interpretation",)), "qimen interpretation")
         + _nonempty(_require(calls[0], ("safety_advisory",)), "qimen safety")
+        + [
+            failure
+            for candidate in _require(calls[0], ("timing_candidates",))
+            for failure in _nonempty(candidate.get("dates"), "qimen timing dates")
+            for date in candidate["dates"]
+            for field in ("trigger_date", "zhi", "match")
+            for failure in _nonempty(date.get(field), f"qimen timing date.{field}")
+        ]
     ),
     "qimen_missing_person": lambda calls: (
         _nonempty(_require(calls[0], ("special_assertions",)), "qimen special assertions")

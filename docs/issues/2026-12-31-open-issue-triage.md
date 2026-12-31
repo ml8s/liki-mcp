@@ -15,10 +15,10 @@
 | `natal_report_pack` runtime failure | New confirmed P0; fixed in this branch | Live deploy + smoke |
 | #186 assertion / yongshen consistency | Confirmed; key normalization fixed | Remaining coverage and consistency audits |
 | #184 calendar / shichen boundary | Confirmed; alias normalization fixed | Lunar/day-boundary and flow-year contract audits |
-| #188 QiMen timing | Partially stale | Decide whether timing candidates need dates |
-| #183 MCP availability | Mostly stale | Keep availability probe; investigate only new 502/TLS windows |
-| #185 MCP transport | No current server repro | Close unless client/version repro is supplied |
-| #182 AI Pay endpoint | Product decision required | Restore endpoint or close as retired |
+| #188 QiMen timing | Fixed: deterministic dates published | Deploy + verify `dates` in live smoke |
+| #183 MCP availability | Mostly stale | Use `make probe-surface`; investigate only new 502/TLS windows |
+| #185 MCP transport | No current server repro | Probe is regression coverage; close unless client/version repro is supplied |
+| #182 AI Pay endpoint | Stale: endpoint retired in current main | Close as retired and remove stale client/docs references |
 
 ## Fixed in this branch
 
@@ -99,6 +99,26 @@ On the golden subject, `natal_query` no longer returns `shi_109`.
 
 This prevents schema-documented user input from failing at MingliGo.
 
+### #188 QiMen timing dates
+
+MingliGo already returns deterministic trigger dates, but Counsel dropped the
+`dates` array during projection. Qimen timing candidates now preserve:
+
+```json
+{
+  "dates": [
+    {
+      "trigger_date": "...",
+      "zhi": "...",
+      "match": "..."
+    }
+  ]
+}
+```
+
+No model-side date guessing is allowed. Regression coverage requires every
+timing date to expose `trigger_date`, `zhi`, and `match`.
+
 ## Remaining work
 
 1. **#186 consistency audit**
@@ -114,17 +134,16 @@ This prevents schema-documented user input from failing at MingliGo.
    - Lichun versus lunar-year flow boundaries;
    - `natal_liupan` versus `natal_liunian_query` consistency.
 
-3. **#188 timing semantics**
-   Product decision required:
-   - either add deterministic dates/date ranges to timing candidates;
-   - or document that candidates are mechanism candidates, not dates.
+3. **#183 availability**
+   Use `make probe-surface` for scheduled initialize/tools/list probes. Existing
+   old-endpoint reports are stale; only new gateway failures require
+   investigation.
 
-4. **#183 availability**
-   Add scheduled initialize/tools/list probes. Existing old-endpoint reports are
-   stale; only new gateway failures require investigation.
+4. **#185 transport compatibility**
+   The standardized availability probe covers initialize, discovery, and the
+   required-tool contract on streamable HTTP. Close old reports unless a client
+   version and raw payload reproduce the failure.
 
-5. **#185 transport compatibility**
-   Close unless a client version and raw payload reproduce the failure.
-
-6. **#182 AI Pay**
-   Product decision required. Current main has retired the legacy endpoint.
+5. **#182 AI Pay**
+   Resolved as retired. Current main intentionally removed the legacy endpoint;
+   close stale reports and remove stale references.

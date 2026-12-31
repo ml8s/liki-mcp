@@ -7,6 +7,7 @@ GIT_COMMIT ?= $(shell git rev-parse HEAD)
 GIT_SHA ?= $(shell git rev-parse --short=12 HEAD)
 BUILD_TIME ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 MCP_BENCHMARK_URL ?= http://127.0.0.1:18095/free/mcp
+MCP_PROBE_URL ?= http://127.0.0.1:18095/free/mcp
 BENCHMARK_OUTPUT ?= /tmp/liki-mcp-surface-benchmark.json
 FIELD_AUDIT_JSON ?= /tmp/liki-surface-field-audit.json
 FIELD_AUDIT_MARKDOWN ?= /tmp/liki-surface-field-audit.md
@@ -33,6 +34,11 @@ contract-sync: ## Sync canonical schemas from a local ../mingligo checkout
 
 benchmark-surface: ## Benchmark token/context size and task-level facts against a running /free/mcp
 	PYTHONPATH=. $(PYTHON) scripts/benchmark_mcp_surface.py --url $(MCP_BENCHMARK_URL) --output $(BENCHMARK_OUTPUT)
+
+probe-surface: ## Probe a running /free/mcp for initialize, discovery, and required tools
+	PYTHONPATH=. $(PYTHON) scripts/probe_mcp_surface.py --url $(MCP_PROBE_URL) \
+		--require-tool natal_report_pack \
+		--require-tool qimen_ask
 
 audit-surface: ## Inventory public output fields against the latest benchmark report
 	PYTHONPATH=. $(PYTHON) scripts/audit_surface_fields.py --benchmark $(BENCHMARK_OUTPUT) --json $(FIELD_AUDIT_JSON) --markdown $(FIELD_AUDIT_MARKDOWN)
