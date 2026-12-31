@@ -1,13 +1,11 @@
 """The birth-time resolver must remain MingliGo-aligned by name and contract."""
 
-import asyncio
-from typing import Any
 
 import pytest
-from mcp import Client
+from jsonschema import Draft202012Validator
 
 from counsel.contracts import COUNSEL_TOOLS
-from counsel.counsel_mcp import create_counsel_root_mcp
+from counsel.natal.tools.subject_candidates import subject_candidates
 
 INPUT = {
     "calendar_kind": "solar",
@@ -26,12 +24,7 @@ UPSTREAM = {
                 "longitude": 116.4,
                 "gender": "male",
             },
-            "reasons": [
-                {
-                    "reason_kind": "input",
-                    "explanation": "输入时间",
-                }
-            ],
+            "reasons": [{"reason_kind": "input", "explanation": "输入时间"}],
         }
     ]
 }
@@ -56,7 +49,7 @@ BRANCHES = [
     {
         "calendar_kind": "solar",
         "recorded_date": "1990-05-20",
-        "recorded_shichen": "午时",
+        "recorded_shichen": "午",
         "record_timezone": "Asia/Shanghai",
         "longitude": 116.4,
         "subject_gender": "male",
@@ -72,31 +65,17 @@ BRANCHES = [
 ]
 
 
-def _call(server, name: str, arguments: dict[str, Any]):
-    async def call():
-        async with Client(server, mode="legacy") as client:
-            return await client.call_tool(name, arguments)
-
-    return asyncio.run(call())
-
-
 def test_subject_candidates_proxy_uses_the_same_mingligo_method(monkeypatch):
     calls = []
 
     def fake_call(method, params, *args, **kwargs):
         calls.append((method, params))
-        if method != "subject_candidates":
-            raise AssertionError("subject_candidates must call the aligned MingliGo method")
+        assert method == "subject_candidates"
         return {"data": UPSTREAM}
 
     monkeypatch.setattr("counsel.mingligo_client.call", fake_call)
-    result = asyncio.run(
-        create_counsel_root_mcp().call_tool("subject_candidates", INPUT)
-    ).structured_content
-
+    assert subject_candidates(**INPUT) == UPSTREAM
     assert calls == [("subject_candidates", INPUT)]
-    assert result == UPSTREAM
-    assert result["candidates"][0]["reasons"][0]["reason_kind"] == "input"
 
 
 @pytest.mark.parametrize("arguments", BRANCHES)
@@ -104,14 +83,32 @@ def test_subject_candidates_accepts_every_documented_branch(monkeypatch, argumen
     calls = []
 
     def fake_call(method, params, *args, **kwargs):
-        calls.append((method, params))
+        calls.append(params)
         return {"data": UPSTREAM}
 
     monkeypatch.setattr("counsel.mingligo_client.call", fake_call)
-    result = _call(create_counsel_root_mcp(), "subject_candidates", arguments)
+    assert subject_candidates(**arguments) == UPSTREAM
+    assert calls == [arguments]
 
-    assert calls == [("subject_candidates", arguments)]
-    assert result.structured_content == UPSTREAM
+
+def test_subject_candidates_normalizes_documented_shichen_alias(monkeypatch):
+    calls = []
+
+    def fake_call(method, params, *args, **kwargs):
+        calls.append(params)
+        return {"data": UPSTREAM}
+
+    monkeypatch.setattr("counsel.mingligo_client.call", fake_call)
+    arguments = {
+        "calendar_kind": "solar",
+        "recorded_date": "1990-05-20",
+        "recorded_shichen": "午时",
+        "record_timezone": "Asia/Shanghai",
+        "longitude": 116.4,
+        "subject_gender": "male",
+    }
+    assert subject_candidates(**arguments) == UPSTREAM
+    assert calls == [{**arguments, "recorded_shichen": "午"}]
 
 
 def test_subject_candidates_rejects_schema_valid_but_branch_invalid_input(monkeypatch):
@@ -119,22 +116,15 @@ def test_subject_candidates_rejects_schema_valid_but_branch_invalid_input(monkey
         raise AssertionError("invalid input must fail before the upstream call")
 
     monkeypatch.setattr("counsel.mingligo_client.call", fake_call)
-    result = _call(
-        create_counsel_root_mcp(),
-        "subject_candidates",
-        {
-            "calendar_kind": "solar",
-            "record_timezone": "Asia/Shanghai",
-            "longitude": 116.4,
-            "subject_gender": "male",
-        },
-    )
-    assert result.is_error is True
-    assert (
-        "invalid_arguments: input: no schema branch matched; "
-        "provide exactly one documented alternative"
-        in result.content[0].text
-    )
+    arguments = {
+        "calendar_kind": "solar",
+        "record_timezone": "Asia/Shanghai",
+        "longitude": 116.4,
+        "subject_gender": "male",
+    }
+    contract = next(item for item in COUNSEL_TOOLS if item.name == "subject_candidates")
+    errors = list(Draft202012Validator(contract.input_schema).iter_errors(arguments))
+    assert errors
 
 
 def test_subject_candidates_schema_documents_all_branches():

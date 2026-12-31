@@ -160,3 +160,35 @@ def enrich_facts(chart: dict, policy: dict) -> dict:
         "day_master_element": day_master_element,
         "stems": stems,
     }
+
+
+def normalize_bazi_view(chart: dict) -> dict:
+    """Normalize MingliGo REST aliases into yongshen policy field names.
+
+    MingliGo's bazi view still publishes 调候 as ``zhu/fu`` and 格局 metadata as
+    ``ge_ju_shen_*``. The table-driven policy consumes ``primary/secondary``
+    and ``pattern_god_*``. This is a projection boundary, not a rule decision.
+    """
+    normalized = dict(chart)
+    yongshen = dict(normalized.get("yong_shen_qu_fa") or {})
+
+    raw_tiao_hou = dict(yongshen.get("tiao_hou") or {})
+    raw_tiao_hou.setdefault("primary", raw_tiao_hou.get("zhu"))
+    raw_tiao_hou.setdefault("secondary", raw_tiao_hou.get("fu"))
+    raw_tiao_hou.setdefault("primary_wuxing", raw_tiao_hou.get("zhu_yong"))
+    raw_tiao_hou.setdefault("secondary_wuxing", raw_tiao_hou.get("fu_yong"))
+    yongshen["tiao_hou"] = raw_tiao_hou
+
+    raw_ge_ju = dict(yongshen.get("ge_ju") or {})
+    raw_ge_ju.setdefault(
+        "pattern_god_ten_god",
+        raw_ge_ju.get("ge_ju_shen_shi_shen"),
+    )
+    source = raw_ge_ju.get("ge_ju_shen_source")
+    raw_ge_ju.setdefault(
+        "pattern_god_source",
+        "main_qi" if source in {"main_qi", "中气"} else source,
+    )
+    yongshen["ge_ju"] = raw_ge_ju
+    normalized["yong_shen_qu_fa"] = yongshen
+    return normalized

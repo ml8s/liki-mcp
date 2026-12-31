@@ -3,9 +3,14 @@
 import asyncio
 import json
 
+import pytest
 from jsonschema import Draft202012Validator, FormatChecker
+from pydantic import ValidationError
 
 from counsel.contracts import COUNSEL_TOOLS  # noqa: E402
+from counsel.contracts.divination.liuyao import (
+    LiuyaoChartEvidence,
+)
 from counsel.counsel_mcp import create_counsel_root_mcp  # noqa: E402
 from counsel.divination.tools.divination_rpc import mingligo_data  # noqa: E402
 from counsel.divination.tools.liuyao_factors import project_factors  # noqa: E402
@@ -101,6 +106,32 @@ def test_liuyao_ask_uses_canonical_mingligo_coins_view():
     assert conditions
     assert all(item["state"] in {"strong", "weak", "conditional"} for item in conditions)
     assert got["interpretation"]["headline"]
+
+
+def test_liuyao_chart_evidence_matches_mingligo_subject_shape():
+    """MingliGo publishes subject/evidence, not legacy id/evidence."""
+    item = LiuyaoChartEvidence.model_validate({
+        "subject": "liuyao.casting_contract",
+        "evidence": {
+            "basis_kind": "classic_core",
+            "basis_source": "《增删卜易》",
+            "basis_quote": "固定卦例证据",
+            "review_status": "verified",
+        },
+    })
+    assert item.subject == "liuyao.casting_contract"
+    assert item.evidence.review_status == "verified"
+
+    with pytest.raises(ValidationError):
+        LiuyaoChartEvidence.model_validate({
+            "id": "legacy-id",
+            "evidence": {
+                "basis_kind": "classic_core",
+                "basis_source": "legacy",
+                "basis_quote": "legacy",
+                "review_status": "verified",
+            },
+        })
 
 
 def test_liuyao_projects_canonical_conflict_facts_directly():

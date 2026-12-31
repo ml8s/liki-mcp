@@ -422,10 +422,10 @@ class LiuyaoChartEvidenceDetail(BaseModel):
 
 
 class LiuyaoChartEvidence(BaseModel):
-    """One chart provenance item."""
+    """One MingliGo subject provenance item."""
 
     model_config = ConfigDict(extra="forbid")
-    id: str = Field(description="稳定 evidence ID。")
+    subject: str = Field(description="MingliGo canonical evidence subject。")
     evidence: LiuyaoChartEvidenceDetail = Field(description="依据内容。")
 
 

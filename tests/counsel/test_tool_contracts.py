@@ -542,6 +542,7 @@ def test_natal_tools_have_closed_args():
         "bazi_yongshen": ["subject"],
         "natal_query": ["subject", "life_topics"],
         "natal_liunian_query": ["subject", "window", "life_topics"],
+        "natal_report_pack": ["subject", "window", "life_topics"],
     }
     assert set(NATAL_FUNCTIONS) == set(required)
     for name, schema in NATAL_FUNCTIONS.items():

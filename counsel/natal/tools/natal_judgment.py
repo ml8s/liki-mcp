@@ -277,6 +277,7 @@ def _report_degradations(
 def natal_report_pack(subject: dict, window: dict, life_topics: list[str]) -> dict:
     """Build one deterministic pack from one chart, one yongshen, and one query set."""
     from counsel.contracts.common import FlowWindow
+    from counsel.contracts.upstream import natal_chart_view
     from counsel.natal.tools.analytics import _analyze_liunian
 
     subject = _validate_subject(subject, "subject")
@@ -314,9 +315,12 @@ def natal_report_pack(subject: dict, window: dict, life_topics: list[str]) -> di
         natal,
         annual["years"],
     )
+    # The runtime chart is canonical; the report pack publishes the product
+    # projection.  Keep the raw chart internally for digest/annual analysis.
+    published_chart = natal_chart_view().validate_python(chart)
     return {
         "natal_chart_digest": chart["natal_chart_digest"],
-        "chart": chart,
+        "chart": published_chart,
         "yongshen": yongshen,
         "natal": natal,
         "years": annual["years"],

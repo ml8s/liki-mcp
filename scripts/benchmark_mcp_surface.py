@@ -25,9 +25,9 @@ from mcp import Client
 _CJK = re.compile(r"[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]")
 _DEFAULT_URL = "http://127.0.0.1:18095/free/mcp"
 _SUBJECT = {
-    "standard_time": "1990-05-20T11:49:00+08:00",
-    "longitude": 116.4,
-    "gender": "male",
+    "standard_time": "2000-09-20T08:30:00+08:00",
+    "longitude": 118.5,
+    "gender": "female",
 }
 _SECOND_SUBJECT = {
     "standard_time": "1992-08-15T15:30:00+08:00",
@@ -121,9 +121,9 @@ def _assertions_are_consistent(result: dict[str, Any]) -> list[str]:
 def _report_pack_is_consistent(result: dict[str, Any]) -> list[str]:
     failures: list[str] = []
     digest = _require(result, ("natal_chart_digest",))
-    if digest != _require(result, ("chart", ("natal_chart_digest",))):
+    if digest != _require(result, ("chart", "natal_chart_digest")):
         failures.append("chart digest mismatch")
-    if digest != _require(result, ("natal", ("natal_chart_digest",))):
+    if digest != _require(result, ("natal", "natal_chart_digest")):
         failures.append("natal digest mismatch")
     topics = [item.get("topic") for item in _require(result, ("evidence_index",))]
     if topics != ["career", "wealth"]:
@@ -137,7 +137,7 @@ def _report_pack_is_consistent(result: dict[str, Any]) -> list[str]:
             side: len(
                 [
                     item
-                    for item in _require(result, ("natal", (side, "assertions")))
+                    for item in _require(result, ("natal", side, "assertions"))
                     if topic["topic"] in item.get("life_topics", [])
                 ]
             )
@@ -195,7 +195,7 @@ TASK_QUALITY: dict[str, Callable[[list[dict[str, Any]]], list[str]]] = {
             }
         )
     ),
-    "natal_report_pack": _report_pack_is_consistent,
+    "natal_report_pack": lambda calls: _report_pack_is_consistent(calls[0]),
     "chart_fact": lambda calls: (
         _nonempty(_require(calls[0], ("bazi", "pillars")), "bazi.pillars")
         + (

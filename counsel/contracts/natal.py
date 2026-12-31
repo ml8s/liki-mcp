@@ -427,6 +427,8 @@ def _natal_report_pack_output_schema() -> dict[str, Any]:
         yongshen_schema,
         natal_schema,
         annual_schema,
+        topic_schema,
+        degradation_schema,
     )
     return {
         "type": "object",
