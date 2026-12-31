@@ -9,7 +9,9 @@ counsel MCP 的 natal_query / natal_liunian_query 复用本模块的路由与展
 
 import json
 import os
+from datetime import UTC, date, datetime
 from functools import lru_cache
+from typing import Any
 
 from counsel.domain.natal.duanyu import yearly_range
 from counsel.domain.natal.duanyu.matching import GATED_RESULT_KEY
@@ -18,6 +20,11 @@ from counsel.natal.tools.factor_constants import load_constants
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 ROUTE_PATH = os.path.join(TOOLS_DIR, "topic_routes.json")
+
+# Adult-oriented topics are withheld from minors at the public assertion
+# projection. Chart facts and non-adult life topics remain available.
+ADULT_AGE = 18
+ADULT_ONLY_LIFE_TOPICS = frozenset({"marriage", "children", "career", "wealth"})
 
 
 def _side_pairs() -> list[tuple[str, str]]:
@@ -51,9 +58,17 @@ def _require_life_topics(life_topics: list[str]) -> list[tuple[str, dict]]:
 
 
 def _life_topics_for_row(
-    row: dict, selected: list[tuple[str, dict]], cross_cutting: frozenset[str] = frozenset()
+    row: dict,
+    selected: list[tuple[str, dict]],
+    cross_cutting: frozenset[str] = frozenset(),
+    routes: dict | None = None,
 ) -> list[str]:
-    """把断语行路由到所有命中的 topic；跨切域可同时归属多个已选 topic。"""
+    """把断语行路由到已选 topic；跨切域优先使用断语级受控主题映射。"""
+    if routes is not None:
+        override = routes.get("assertion_topics", {}).get(row.get("id"))
+        if override is not None:
+            allowed = set(override)
+            return [topic for topic, _route in selected if topic in allowed]
     domain = row.get("领域")
     is_cross = domain in cross_cutting
     return [topic_id for topic_id, route in selected if is_cross or domain in route["domains"]]
@@ -119,7 +134,7 @@ def _flatten_side_result(
             if not isinstance(row, dict):
                 continue
             counts[technique]["matched"] += 1
-            life_topics = _life_topics_for_row(row, selected, cross_cutting)
+            life_topics = _life_topics_for_row(row, selected, cross_cutting, routes)
             if not life_topics:
                 counts[technique]["topic_not_selected"] += 1
                 continue
@@ -150,6 +165,7 @@ def _public_counts(
     topic_not_selected: int,
     returned: int,
     condition_not_matched: int = 0,
+    age_scope: int = 0,
 ) -> dict:
     return {
         "matched": matched,
@@ -157,10 +173,94 @@ def _public_counts(
         "filtered": matched + condition_not_matched - returned,
         "filtered_by": {
             "topic_not_selected": topic_not_selected,
-            "deduplicated": matched - topic_not_selected - returned,
+            "deduplicated": matched - topic_not_selected - age_scope - returned,
             "condition_not_matched": condition_not_matched,
+            "age_scope": age_scope,
         },
     }
+
+
+def analysis_age_scope(
+    subject: dict,
+    life_topics: list[str],
+    *,
+    as_of_date: date | None = None,
+) -> dict[str, Any]:
+    """Return the explicit calendar-age projection for one assertion request."""
+    birth = datetime.fromisoformat(subject["standard_time"])
+    if birth.tzinfo is None:
+        raise ValueError("subject.standard_time must include a fixed offset")
+    if as_of_date is None:
+        as_of_date = datetime.now(UTC).astimezone(birth.tzinfo).date()
+    age = (
+        as_of_date.year
+        - birth.year
+        - ((as_of_date.month, as_of_date.day) < (birth.month, birth.day))
+    )
+    if age < 0:
+        raise ValueError("analysis date must not precede the subject birth date")
+    return {
+        "as_of_date": as_of_date.isoformat(),
+        "age_years": age,
+        "minor": age < ADULT_AGE,
+        "withheld_topics": [
+            topic
+            for topic in life_topics
+            if topic in ADULT_ONLY_LIFE_TOPICS
+        ]
+        if age < ADULT_AGE
+        else [],
+    }
+
+
+def apply_age_scope(
+    result: dict,
+    subject: dict,
+    life_topics: list[str],
+    *,
+    as_of_date: date | None = None,
+) -> dict:
+    """Project adult-only assertions out for a minor and keep counts auditable."""
+    age_scope = analysis_age_scope(subject, life_topics, as_of_date=as_of_date)
+    result["age_scope"] = age_scope
+    if not age_scope["withheld_topics"]:
+        return result
+
+    withheld = set(age_scope["withheld_topics"])
+    for technique in ("bazi", "ziwei"):
+        side = result[technique]
+        kept: list[dict] = []
+        age_filtered = 0
+        for item in side["assertions"]:
+            remaining = [
+                topic
+                for topic in item["life_topics"]
+                if topic not in withheld
+            ]
+            if not remaining:
+                age_filtered += 1
+                continue
+            item["life_topics"] = remaining
+            kept.append(item)
+        counts = side["counts"]
+        age_scope_count = (
+            counts["filtered_by"].get("age_scope", 0) + age_filtered
+        )
+        counts["returned"] = len(kept)
+        counts["filtered_by"]["deduplicated"] = (
+            counts["matched"]
+            - counts["filtered_by"]["topic_not_selected"]
+            - age_scope_count
+            - counts["returned"]
+        )
+        counts["filtered_by"]["age_scope"] = age_scope_count
+        counts["filtered"] = (
+            counts["matched"]
+            + counts["filtered_by"]["condition_not_matched"]
+            - counts["returned"]
+        )
+        side["assertions"] = kept
+    return result
 
 
 def _deduplicate(items: list[dict]) -> list[dict]:
@@ -195,9 +295,14 @@ def _gated_assertion_ids(
         for technique in ("bazi", "ziwei"):
             for record in audit.get(technique, []):
                 domain = record.get("domain") or record.get("领域") or ""
-                if not _life_topics_for_row({"领域": domain}, selected, cross_cutting):
-                    continue
                 assertion_id = record.get("assertion_id") or record.get("id")
+                if not _life_topics_for_row(
+                    {"id": assertion_id, "领域": domain},
+                    selected,
+                    cross_cutting,
+                    routes,
+                ):
+                    continue
                 if assertion_id:
                     ids[technique].add(assertion_id)
     return ids

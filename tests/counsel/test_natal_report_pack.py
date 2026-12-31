@@ -40,6 +40,11 @@ def test_report_pack_contract_is_a_deterministic_aggregate():
     assert output_schema["properties"]["chart"]["$ref"] == "#/$defs/NatalChartOutput"
     assert output_schema["properties"]["yongshen"]["$ref"] == "#/$defs/SelectedYongShen"
     assert output_schema["properties"]["natal"]["$ref"] == "#/$defs/NatalQueryOutput"
+    assert "AnalysisAgeScope" in output_schema["$defs"]
+    assert (
+        output_schema["$defs"]["NatalQueryOutput"]["required"]
+        == ["natal_chart_digest", "bazi", "ziwei", "age_scope"]
+    )
     assert "只聚合确定性结果，不生成综合结论" in TOOL_NATAL_REPORT_PACK.description
 
 
@@ -169,4 +174,34 @@ def test_degradations_only_report_coverage_failures():
             "code": "TOPIC_NO_ASSERTIONS",
             "detail": "主题 wealth 在当前请求范围内没有命中断语。",
         },
+    ]
+
+
+def test_minor_report_degrades_adult_topics_without_coverage_noise():
+    evidence = [
+        {
+            "topic": "career",
+            "natal_bazi_assertion_ids": [],
+            "natal_ziwei_assertion_ids": [],
+            "annual": [{"year": 2026, "bazi_assertion_ids": [], "ziwei_assertion_ids": []}],
+        },
+        {
+            "topic": "health",
+            "natal_bazi_assertion_ids": ["health-b1"],
+            "natal_ziwei_assertion_ids": [],
+            "annual": [{"year": 2026, "bazi_assertion_ids": [], "ziwei_assertion_ids": []}],
+        },
+    ]
+    degradations = _report_degradations(
+        {"status": "resolved"},
+        ["career", "health"],
+        evidence,
+        [],
+        {"withheld_topics": ["career"]},
+    )
+    assert degradations == [
+        {
+            "code": "AGE_SCOPE_FILTERED",
+            "detail": "主题 career 属成人域；未满 18 岁不输出断语。",
+        }
     ]

@@ -6,6 +6,7 @@
 
 
 import copy
+from datetime import date
 from functools import lru_cache
 from typing import Annotated, Any, Literal
 
@@ -73,6 +74,19 @@ LifeTopicList = Annotated[
     Field(min_length=1, max_length=16, description="受控人生问题域闭集。"),
 ]
 
+
+class AnalysisAgeScope(BaseModel):
+    """The explicit analysis-age boundary applied to assertions."""
+
+    model_config = ConfigDict(extra="forbid")
+    as_of_date: date = Field(description="断语年龄投影使用的分析日期（ISO 日期）。")
+    age_years: Annotated[int, Field(ge=0)] = Field(description="分析日周岁。")
+    minor: bool = Field(description="分析日是否未满 18 周岁。")
+    withheld_topics: list[LifeTopic] = Field(
+        default_factory=list,
+        description="未成年人被过滤的成人人生问题域。",
+    )
+
 class NatalQueryInput(BaseModel):
     """八字与紫微本命合参断语输入。"""
 
@@ -130,6 +144,10 @@ class AssertionFilteredBy(BaseModel):
     topic_not_selected: int = Field(ge=0, description="因所属领域未被选中而过滤的次数。")
     deduplicated: int = Field(ge=0, description="跨规则重复命中的去重次数。")
     condition_not_matched: int = Field(ge=0, description="因子前提未成立而未命中的候选断语数。")
+    age_scope: int = Field(
+        ge=0,
+        description="因分析年龄边界整条过滤的断语数。",
+    )
 
 
 class AssertionCounts(BaseModel):
@@ -157,6 +175,7 @@ class NatalQueryOutput(BaseModel):
     natal_chart_digest: Annotated[str, Field(pattern="^[a-f0-9]{64}$")] = Field(description="完整本命盘 SHA-256 摘要。")
     bazi: NatalSideResult = Field(description="八字本命断语。")
     ziwei: NatalSideResult = Field(description="紫微本命断语。")
+    age_scope: AnalysisAgeScope = Field(description="本次断语使用的年龄投影边界。")
 
 TOOL_NATAL_QUERY = ToolContract(
     name="natal_query",
@@ -228,6 +247,7 @@ class LiunianQueryOutput(BaseModel):
     years: list[LiunianYearResult] = Field(
         description="逐年流年结果。",
     )
+    age_scope: AnalysisAgeScope = Field(description="本次断语使用的年龄投影边界。")
 
 TOOL_LIUNIAN_QUERY = ToolContract(
     name="natal_liunian_query",
@@ -357,6 +377,7 @@ class ReportDegradation(BaseModel):
         "YONGSHEN_NOT_RESOLVED",
         "ANNUAL_YEAR_FAILED",
         "TOPIC_NO_ASSERTIONS",
+        "AGE_SCOPE_FILTERED",
     ] = Field(description="降级原因闭集。")
     detail: str = Field(description="降级范围或原因说明。")
 

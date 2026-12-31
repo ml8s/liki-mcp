@@ -106,6 +106,7 @@ def _natal_query_from_snapshots(
         _public_assertion,
         _public_counts,
         _require_life_topics,
+        apply_age_scope,
     )
     from counsel.natal.tools.factor_constants import load_constants
 
@@ -134,7 +135,10 @@ def _natal_query_from_snapshots(
 
     side_results = {}
     for technique in ("bazi", "ziwei"):
-        assertions = [_public_assertion(item) for item in _deduplicate(grouped[technique])]
+        assertions = [
+            _public_assertion(item)
+            for item in _deduplicate(grouped[technique])
+        ]
         side_results[technique] = {
             "assertions": assertions,
             "counts": _public_counts(
@@ -145,10 +149,15 @@ def _natal_query_from_snapshots(
             ),
             "gated_assertion_ids": sorted(gated_ids[technique]),
         }
-    return {
+    result = {
         "natal_chart_digest": factor_snapshots["bazi"]["provenance"]["natal_chart_digest"],
         **side_results,
     }
+    return apply_age_scope(
+        result,
+        factor_snapshots["bazi"]["provenance"]["subject"],
+        life_topics,
+    )
 
 
 def natal_query(subject: dict, life_topics: list[str]) -> dict:
@@ -168,7 +177,7 @@ def natal_liunian_query(subject: dict, start_year: int, year_count: int, life_to
         "selected": selected_yongshen["selected_yongshen"],
         "status": selected_yongshen["status"],
     }
-    return _analyze_liunian(
+    result = _analyze_liunian(
         natal_chart,
         {
             "life_topics": life_topics,
@@ -177,6 +186,9 @@ def natal_liunian_query(subject: dict, start_year: int, year_count: int, life_to
         },
         validate_pan=False,
     )
+    from counsel.natal.tools.analytics import apply_age_scope
+
+    return apply_age_scope(result, subject, life_topics)
 
 
 def _report_topic_evidence(
@@ -238,6 +250,7 @@ def _report_degradations(
     life_topics: list[str],
     evidence_index: list[dict],
     years: list[dict],
+    age_scope: dict | None = None,
 ) -> list[dict]:
     """Return only machine-checkable coverage failures; never invent a judgment."""
     degradations: list[dict] = []
@@ -257,6 +270,14 @@ def _report_degradations(
                 }
             )
     for topic, item in zip(life_topics, evidence_index, strict=True):
+        if age_scope and topic in age_scope["withheld_topics"]:
+            degradations.append(
+                {
+                    "code": "AGE_SCOPE_FILTERED",
+                    "detail": f"主题 {topic} 属成人域；未满 18 岁不输出断语。",
+                }
+            )
+            continue
         has_natal = bool(
             item["natal_bazi_assertion_ids"] or item["natal_ziwei_assertion_ids"]
         )
@@ -307,6 +328,9 @@ def natal_report_pack(subject: dict, window: dict, life_topics: list[str]) -> di
         },
         validate_pan=False,
     )
+    from counsel.natal.tools.analytics import apply_age_scope
+
+    annual = apply_age_scope(annual, subject, life_topics)
     if annual["natal_chart_digest"] != chart["natal_chart_digest"]:
         raise ValueError("annual report digest mismatch")
 
@@ -330,5 +354,6 @@ def natal_report_pack(subject: dict, window: dict, life_topics: list[str]) -> di
             life_topics,
             evidence_index,
             annual["years"],
+            annual.get("age_scope"),
         ),
     }
