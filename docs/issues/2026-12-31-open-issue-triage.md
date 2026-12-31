@@ -2,7 +2,7 @@
 
 ## Baseline
 
-- Live Counsel server: `d88e01d823f6`
+- Live Counsel server at audit time: `d88e01d823f6`; deployed and verified `acb4f5dd132e`
 - Live `/free/mcp`: initialize and `tools/list` pass
 - Live tools: 20
 - Verification method: current source + local MingliGo integration + live MCP calls
@@ -11,14 +11,14 @@
 
 | Issue | Disposition | Remaining work |
 | --- | --- | --- |
-| #187 LiuYao chain | Confirmed P0; fixed in this branch | Live deploy + smoke |
-| `natal_report_pack` runtime failure | New confirmed P0; fixed in this branch | Live deploy + smoke |
-| #186 assertion / yongshen consistency | Fixed: normalization, parent-star truth tables, attribution, and age scope | Live deploy + smoke |
-| #184 calendar / shichen boundary | Audited; alias and boundary facts covered by deterministic regressions | Close unless a dated live repro appears |
-| #188 QiMen timing | Fixed: deterministic dates published | Deploy + verify `dates` in live smoke |
-| #183 MCP availability | Mostly stale | Use `make probe-surface`; investigate only new 502/TLS windows |
-| #185 MCP transport | No current server repro | Probe is regression coverage; close unless client/version repro is supplied |
-| #182 AI Pay endpoint | Stale: endpoint retired in current main | Close as retired and remove stale client/docs references |
+| #187 LiuYao chain | Fixed and deployed; live smoke passed | Closed 2027-01-01 |
+| `natal_report_pack` runtime failure | Fixed and deployed; live benchmark passed | Closed 2027-01-01 |
+| #186 assertion / yongshen consistency | Fixed and deployed with regression coverage | Closed 2027-01-01 |
+| #184 calendar / shichen boundary | Audited; no dated repro remains | Closed 2027-01-01 |
+| #188 QiMen timing | Fixed and live benchmark passed | Closed 2027-01-01 |
+| #183 MCP availability | Fixed for current canonical endpoint; live probe passed | Closed 2027-01-01 |
+| #185 MCP transport | No repro; live streamable-HTTP probe passed | Closed 2027-01-01 |
+| #182 AI Pay endpoint | Retired; no stale package/Skill/Web/MCP references remain | Closed 2027-01-01 |
 
 ## Fixed in this branch
 
@@ -184,24 +184,20 @@ Counsel or the Skill.
 
 ## Remaining work
 
-1. **Deploy and live smoke**
-   Deploy current `liki-mcp` and verify `natal_report_pack`, LiuYao chain,
-   shichen aliases, QiMen dates, and minor `AGE_SCOPE_FILTERED` on live data.
-
-2. **#183 availability**
+1. **#183 availability**
    Use `make probe-surface` for scheduled initialize/tools/list probes. Existing
    old-endpoint reports are stale; only new gateway failures require
    investigation.
 
-3. **#185 transport compatibility**
+2. **#185 transport compatibility**
    The standardized availability probe covers initialize, discovery, and the
    required-tool contract on streamable HTTP. Close old reports unless a client
    version and raw payload reproduce the failure.
 
-4. **#182 AI Pay**
+3. **#182 AI Pay**
    Resolved as retired. Current main intentionally removed the legacy endpoint;
    close stale reports and remove stale references.
 
-5. **Issue housekeeping**
-   GitHub CLI auth is invalid. After re-auth, comment/close #182/#183/#185 and
-   attach this triage to #184/#186/#187/#188.
+4. **Historical issue housekeeping**
+   See `2027-01-01-open-issue-audit.md` for issue-by-issue evidence and the
+   contract issues that intentionally remain open.
