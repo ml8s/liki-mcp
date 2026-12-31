@@ -153,7 +153,15 @@ def enrich_facts(chart: dict, policy: dict) -> dict:
         "ge_ju": ge_ju,
         "atomic_facts": atomic,
         "element_states": elements,
-        "ten_god_states": [item for item in (chart.get("wang_shuai",{}).get("shi_shen_states") or []) if isinstance(item, dict)],
+        "ten_god_states": [
+            item
+            for item in (
+                chart.get("wang_shuai", {}).get("shi_shen")
+                or chart.get("wang_shuai", {}).get("shi_shen_states")
+                or []
+            )
+            if isinstance(item, dict)
+        ],
         "wuxing_count": counts,
         "month_zhi": month_zhi,
         "day_master_stem": day_master_stem,

@@ -49,9 +49,13 @@ _OP_NAMES = frozenset({
 def _ten_god_states_from_natal_chart(chart: dict) -> dict:
     """直读 MingliGo 十神状态，按十神名建立机械索引。"""
     full = chart.get("bazi", {}) or {}
+    wang_shuai = full.get("wang_shuai", {}) or {}
+    # MingliGo publishes the REST/view name as ``shi_shen``.  Some internal
+    # fixtures and older callers may still use ``shi_shen_states``; accept both.
+    raw_states = wang_shuai.get("shi_shen") or wang_shuai.get("shi_shen_states") or []
     return {
         item.get("shi_shen", ""): item
-        for item in full.get("wang_shuai",{}).get("shi_shen_states",[]) or []
+        for item in raw_states
         if isinstance(item, dict) and item.get("shi_shen")
     }
 
@@ -85,9 +89,11 @@ def _ten_god_state(base, ten: str) -> dict | None:
 def _element_states_from_natal_chart(chart: dict) -> dict:
     """直读 MingliGo 五行状态，按五行名建立机械索引。"""
     full = chart.get("bazi", {}) or {}
+    wang_shuai = full.get("wang_shuai", {}) or {}
+    raw_states = wang_shuai.get("wuxing") or wang_shuai.get("wuxing_states") or []
     return {
         item.get("wuxing", ""): item
-        for item in full.get("wang_shuai",{}).get("wuxing_states",[]) or []
+        for item in raw_states
         if isinstance(item, dict) and item.get("wuxing")
     }
 

@@ -236,7 +236,7 @@ def test_hidden_rooted_officer_breaks_cong_wang_verification():
         "basis": {**(fu_yi.get("basis") or {}), "yin_bi_shu_liang": 3},
     })
     _set_season(full, "火", "旺")
-    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
+    full["wang_shuai"]["shi_shen"] = full["ten_god_states"] = [
         {"shi_shen": "正印", "transparent": False, "rooted": True, "strength": "strong"},
         {"shi_shen": "比肩", "transparent": False, "rooted": True, "strength": "strong"},
         {"shi_shen": "劫财", "transparent": False, "rooted": True, "strength": "strong"},
@@ -261,7 +261,7 @@ def test_hidden_rooted_resource_breaks_cong_sha_verification():
         "basis": {**(fu_yi.get("basis") or {}), "ri_gan_gen": "none"},
     })
     _set_season(full, "火", "死")
-    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
+    full["wang_shuai"]["shi_shen"] = full["ten_god_states"] = [
         {"shi_shen": "正官", "transparent": True, "rooted": True, "strength": "strong"},
         {"shi_shen": "七杀", "transparent": True, "rooted": True, "strength": "strong"},
         {"shi_shen": "正印", "transparent": False, "rooted": True, "strength": "neutral"},
@@ -295,7 +295,7 @@ def test_congge_label_requires_matching_season_and_stem_evidence():
         "basis": {**(fu_yi.get("basis") or {}), "ri_gan_gen": "none"},
     })
     _set_season(full, "火", "旺")
-    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
+    full["wang_shuai"]["shi_shen"] = full["ten_god_states"] = [
         {"shi_shen": "正财", "transparent": True},
         {"shi_shen": "偏财", "transparent": True},
         {"shi_shen": "比肩", "transparent": False},
@@ -320,7 +320,7 @@ def test_verified_congge_selects_fuyi_cong_candidate():
         "basis": {**(fu_yi.get("basis") or {}), "ri_gan_gen": "none"},
     })
     _set_season(full, "火", "囚")
-    full["wang_shuai"]["shi_shen_states"] = full["ten_god_states"] = [
+    full["wang_shuai"]["shi_shen"] = full["ten_god_states"] = [
         {"shi_shen": "正财", "transparent": True},
         {"shi_shen": "偏财", "transparent": True},
         {"shi_shen": "比肩", "transparent": False},

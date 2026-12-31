@@ -77,6 +77,16 @@ degradation = YONGSHEN_NOT_RESOLVED
 The conflict is no longer silently hidden, and downstream naming tools reject
 it as required.
 
+### #186 Officer factor / `shi_109` fallback
+
+`natal_chart` publishes ten-god states as `wang_shuai.shi_shen`, but the factor
+evaluator read only `wang_shuai.shi_shen_states`. The evaluator therefore saw an
+empty officer state and incorrectly hit the `shi_109` fallback.
+
+The evaluator now accepts the canonical REST alias. Regression coverage asserts
+that transparent/rooted officer states hit `官杀透` and `官杀得令或有根`.
+On the golden subject, `natal_query` no longer returns `shi_109`.
+
 ### #184 Shichen alias
 
 `subject_candidates` now normalizes documented Chinese aliases:
