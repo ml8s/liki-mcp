@@ -52,7 +52,7 @@ class RepositoryBoundaries(unittest.TestCase):
             "compare_api_mcp",
         ):
             self.assertNotIn(marker, text)
-        self.assertIn("./examples/mingligo-api", text)
+        self.assertIn("./cmd/mingligo-api", text)
         self.assertIn("MINGLIGO_API_URL", text)
 
     def test_runtime_declares_one_mcp_product(self):

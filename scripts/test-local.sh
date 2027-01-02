@@ -44,11 +44,11 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 echo "Building the local MingliGo API..."
-go build -C "$MINGLIGO_DIR" -o "$api_binary" ./examples/mingligo-api
+go build -C "$MINGLIGO_DIR" -o "$api_binary" ./cmd/mingligo-api
 
 echo "Starting the local MingliGo API..."
 BASE_PATH=/mingligo/api ADDR="$HOST:$API_PORT" \
-  MINGLIGO_OPENAPI_PATH="$MINGLIGO_DIR/examples/mingligo-api/openapi.json" \
+  MINGLIGO_OPENAPI_PATH="$MINGLIGO_DIR/cmd/mingligo-api/openapi.json" \
   "$api_binary" >"$api_log" 2>&1 &
 api_pid="$!"
 
