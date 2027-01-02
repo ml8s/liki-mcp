@@ -12,12 +12,12 @@ BENCHMARK_OUTPUT ?= /tmp/liki-mcp-surface-benchmark.json
 FIELD_AUDIT_JSON ?= /tmp/liki-surface-field-audit.json
 FIELD_AUDIT_MARKDOWN ?= /tmp/liki-surface-field-audit.md
 
-.PHONY: help ci check contract-sync benchmark-surface audit-surface test-contract-surface test-unit test-extra test test-counsel test-access test-boundaries gate test-local image-counsel run
+.PHONY: help ci check contract-sync contract-snapshot contract-snapshot-check benchmark-surface audit-surface test-contract-surface test-unit test-extra test test-counsel test-access test-boundaries gate test-local image-counsel run
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-24s %s\n", $$1, $$2}'
 
-ci: check test-contract-surface test-unit ## CI-only checks with no service startup or cross-repo integration
+ci: check contract-snapshot-check test-contract-surface test-unit ## CI-only checks with no service startup or cross-repo integration
 
 test-unit: test-access test-boundaries ## Run repository-local unit and contract tests
 
@@ -31,6 +31,12 @@ check: ## Static checks: compile sources and verify dependency parity
 contract-sync: ## Sync canonical schemas from a local ../mingligo checkout
 	$(MAKE) -C ../mingligo contract
 	$(PYTHON) scripts/sync_mingligo_contracts.py
+
+contract-snapshot: ## Regenerate Counsel tool contract snapshot for consumers
+	PYTHONPATH=. $(PYTHON) scripts/generate_counsel_contract_snapshot.py
+
+contract-snapshot-check: ## Fail when generated Counsel contracts drift
+	PYTHONPATH=. $(PYTHON) scripts/generate_counsel_contract_snapshot.py --check
 
 benchmark-surface: ## Benchmark token/context size and task-level facts against a running /free/mcp
 	PYTHONPATH=. $(PYTHON) scripts/benchmark_mcp_surface.py --url $(MCP_BENCHMARK_URL) --output $(BENCHMARK_OUTPUT)
